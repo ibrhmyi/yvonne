@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Yvonne — Holo Card</title>
+<meta name="description" content="An identity card for Yvonne, girlfriend since August 2026. Tilt it and the foil catches the light, the hearts come up on the side you turned, and the photo flips its colours." />
+<style>
+  :root { --font-mori: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    font-family: var(--font-mori);
+    padding: 24px;
+  }
+  .stage { width: min(92vw, 880px); position: relative; z-index: 1; }
+  .ascii-bg {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 15px;
+    color: #000;
+    opacity: 0.25;
+    filter: blur(1px);
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  @media (max-width: 640px) {
+    html, body { overflow-x: hidden; }
+    body { padding: 12px; min-height: 100dvh; }
+    .stage { width: 100%; }
+    .host { touch-action: none; aspect-ratio: auto; width: 100%; overflow: visible; padding: 16px 0; }
+    .holo-card { width: min(96%, calc(70dvh * 1.55)) !important; height: auto !important; aspect-ratio: 1.55; }
+    .holo-name { font-size: clamp(14px, 5.5cqw, 26px); }
+    .holo-since { font-size: clamp(11px, 3.4cqw, 20px); }
+  }
+  .host {
+    position: relative;
+    display: flex;
+    aspect-ratio: 1344 / 620;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+    perspective: 1100px;
+  }
+
+  /* ===== Card (recovered from arlan.me/vault/holo) ===== */
+  .holo-card{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 1px 2px #10162824,0 18px 40px -18px #10162866;container-type:inline-size}
+  .holo-card>*{border-radius:inherit;pointer-events:none;position:absolute;inset:0}
+  .holo-body{background-image:var(--body-grad)}
+  .holo-pattern,.holo-pattern--lit{opacity:var(--reveal,0);background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M14%2026c-6-7.5-1-15.5%204.8-14.2%202.8.6%204.4%203%205.1%204.6%201-1.7%202.9-4%206-3.8%206.3.4%208.8%209%201.4%2015-3.3%202.7-6.4%204.6-8%206-1.7-1.5-5.5-4.6-9.3-7.6z%27%20transform%3D%27rotate%28-10%2025%2022%29%27%2F%3E%20%3Cpath%20d%3D%27M74%2018c-5.2-6.6-.6-13.6%204.6-12.3%202.5.6%203.9%202.7%204.5%204.2.9-1.5%202.7-3.5%205.4-3.2%205.6.6%207.6%208%20.9%2013.2-3%202.3-5.7%204-7.1%205.2-1.5-1.3-5-4-8.3-7.1z%27%20transform%3D%27rotate%2814%2084%2015%29%27%2F%3E%20%3Cpath%20d%3D%27M44%2066c-7-8.6-1.4-17.8%205.4-16.2%203.2.7%205%203.4%205.8%205.2%201.1-1.9%203.3-4.5%206.8-4.3%207.2.5%2010%2010.3%201.6%2017.2-3.8%203.1-7.3%205.3-9.1%206.9-1.9-1.7-6.3-5.3-10.5-8.8z%27%20transform%3D%27rotate%28-5%2055%2060%29%27%2F%3E%20%3Cpath%20d%3D%27M96%2074c-5.6-6.9-1-14.2%204.4-12.9%202.6.6%204%202.9%204.7%204.4%201-1.6%202.8-3.7%205.5-3.4%205.8.6%208%208.4%201.1%2013.8-3.1%202.4-5.9%204.2-7.3%205.4-1.6-1.3-5.2-4.2-8.4-7.3z%27%20transform%3D%27rotate%288%20105%2070%29%27%2F%3E%20%3Cpath%20d%3D%27M18%2096c-6.4-7.9-1.2-16.2%205-14.7%202.9.7%204.6%203.2%205.3%204.8%201.1-1.7%203.1-4.1%206.2-3.8%206.6.5%209.1%209.4%201.3%2015.7-3.5%202.8-6.7%204.8-8.4%206.2-1.8-1.6-5.8-4.9-9.4-8.2z%27%20transform%3D%27rotate%28-14%2029%2092%29%27%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E);background-repeat:repeat;background-size:21%}
+  .holo-pattern{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), #000 12%, #00000080 46%, transparent 62%);mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), #000 12%, #00000080 46%, transparent 62%);-webkit-mask-composite:source-in;mask-composite:intersect;background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23571034%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M14%2026c-6-7.5-1-15.5%204.8-14.2%202.8.6%204.4%203%205.1%204.6%201-1.7%202.9-4%206-3.8%206.3.4%208.8%209%201.4%2015-3.3%202.7-6.4%204.6-8%206-1.7-1.5-5.5-4.6-9.3-7.6z%27%20transform%3D%27rotate%28-10%2025%2022%29%27%2F%3E%20%3Cpath%20d%3D%27M74%2018c-5.2-6.6-.6-13.6%204.6-12.3%202.5.6%203.9%202.7%204.5%204.2.9-1.5%202.7-3.5%205.4-3.2%205.6.6%207.6%208%20.9%2013.2-3%202.3-5.7%204-7.1%205.2-1.5-1.3-5-4-8.3-7.1z%27%20transform%3D%27rotate%2814%2084%2015%29%27%2F%3E%20%3Cpath%20d%3D%27M44%2066c-7-8.6-1.4-17.8%205.4-16.2%203.2.7%205%203.4%205.8%205.2%201.1-1.9%203.3-4.5%206.8-4.3%207.2.5%2010%2010.3%201.6%2017.2-3.8%203.1-7.3%205.3-9.1%206.9-1.9-1.7-6.3-5.3-10.5-8.8z%27%20transform%3D%27rotate%28-5%2055%2060%29%27%2F%3E%20%3Cpath%20d%3D%27M96%2074c-5.6-6.9-1-14.2%204.4-12.9%202.6.6%204%202.9%204.7%204.4%201-1.6%202.8-3.7%205.5-3.4%205.8.6%208%208.4%201.1%2013.8-3.1%202.4-5.9%204.2-7.3%205.4-1.6-1.3-5.2-4.2-8.4-7.3z%27%20transform%3D%27rotate%288%20105%2070%29%27%2F%3E%20%3Cpath%20d%3D%27M18%2096c-6.4-7.9-1.2-16.2%205-14.7%202.9.7%204.6%203.2%205.3%204.8%201.1-1.7%203.1-4.1%206.2-3.8%206.6.5%209.1%209.4%201.3%2015.7-3.5%202.8-6.7%204.8-8.4%206.2-1.8-1.6-5.8-4.9-9.4-8.2z%27%20transform%3D%27rotate%28-14%2029%2092%29%27%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E)}
+  .holo-pattern--lit{mix-blend-mode:screen;opacity:calc(var(--reveal,0) * .85);-webkit-mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), transparent 38%, #00000080 54%, #000 88%);mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), transparent 38%, #00000080 54%, #000 88%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .holo-foil,.holo-foil--b,.holo-foil--c{background-repeat:repeat}
+  .holo-foil{background-image:var(--l1-img,none);background-size:var(--l1-size,400% 400%);background-position:var(--l1-x,50%) var(--l1-y,50%);background-blend-mode:var(--l1-bgblend,normal);mix-blend-mode:var(--l1-blend,overlay);filter:var(--l1-filter,none);opacity:var(--l1-o,0)}
+  .holo-foil--b{background-image:var(--l2-img,none);background-size:var(--l2-size,300% 300%);background-position:var(--l2-x,50%) var(--l2-y,50%);background-blend-mode:var(--l2-bgblend,normal);mix-blend-mode:var(--l2-blend,overlay);filter:var(--l2-filter,none);opacity:var(--l2-o,0)}
+  .holo-foil--c{background-image:var(--l3-img,none);background-size:var(--l3-size,200% 200%);background-position:var(--l3-x,50%) var(--l3-y,50%);background-blend-mode:var(--l3-bgblend,normal);mix-blend-mode:var(--l3-blend,overlay);filter:var(--l3-filter,none);opacity:var(--l3-o,0)}
+  [data-holo-lite] .holo-foil--c{opacity:calc(var(--l3-o,0) * .5)}
+  .holo-glare{background-image:radial-gradient(farthest-corner circle at var(--gx,50%) var(--gy,50%), #ffffffbf 10%, #ffffff8c 20%, #00000080 120%);mix-blend-mode:overlay;opacity:calc(var(--glare-o,.55) * (.93 + var(--breath,.5) * .07))}
+  .holo-sheen{box-shadow:inset 0 1px 0 rgba(255, 255, 255, calc(var(--edge-t,0) * .55 + .1)), inset 0 -1px 0 rgba(255, 255, 255, calc(var(--edge-b,0) * .5 + .06)), inset 1px 0 0 rgba(255, 255, 255, calc(var(--edge-l,0) * .5 + .06)), inset -1px 0 0 rgba(255, 255, 255, calc(var(--edge-r,0) * .5 + .06)), inset 0 -2px 4px rgba(90, 20, 55, calc(var(--edge-t,0) * .09)), inset 0 2px 4px rgba(90, 20, 55, calc(var(--edge-b,0) * .09)), inset 0 0 0 1px #ffffff24}
+  .holo-spot{background:radial-gradient(ellipse 130% 110% at var(--gx,50%) var(--gy,50%), #ffffff57 0%, #fff4fc24 38%, transparent 74%);mix-blend-mode:soft-light;opacity:calc(var(--spot,0) * .55)}
+  .holo-smear{background:linear-gradient(var(--smear-angle,0deg), transparent 26%, #ffffff4d 50%, transparent 74%);background-size:260% 260%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:soft-light;opacity:calc(var(--smear,0) * .3)}
+  .holo-noise{mix-blend-mode:overlay;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23p)' opacity='.5'/%3E%3C/svg%3E");background-size:26%}
+  .holo-content{z-index:2;isolation:isolate;color:#6b1a3d;justify-content:space-between;align-items:flex-start;gap:4%;padding:7% 7% 6%;display:flex}
+  .holo-text{min-width:0}
+  .holo-name,.holo-since{font-family:var(--font-mori);font-weight:600}
+  .holo-name{letter-spacing:-.015em;text-shadow:var(--emboss-x,0) var(--emboss-y,0) 0 #ffffff57, calc(var(--emboss-x,0) * -1) calc(var(--emboss-y,0) * -1) 1px #6e1e462b;font-size:clamp(13px,4.2cqw,34px);line-height:1.15}
+  .holo-since{color:#6b1a3db8;text-shadow:0 1px #fff6;margin-top:.2em;font-size:clamp(10px,2.7cqw,22px);font-weight:600;line-height:1.25}
+  .holo-tile{aspect-ratio:.86;background:var(--tile-dark,#8e3a63);width:27%;box-shadow:calc(var(--emboss-x,0) * -1.5) calc(var(--emboss-y,0) * -1.5 + 2px) 3px #7828502e, calc(var(--emboss-x,0) * -3) calc(var(--emboss-y,0) * -3 + 8px) 18px -8px #78285057, 0 0 0 1px #ffffff80 inset;transform:translate(calc(var(--emboss-x,0) * -1.1), calc(var(--emboss-y,0) * -1.1));border-radius:14px;flex:none;align-self:flex-end;position:relative;overflow:hidden}
+  .holo-tile>*{pointer-events:none;position:absolute;inset:0}
+  .holo-tile__photo,.holo-tile__photo--neg{background-image:var(--tile-src);background-repeat:no-repeat;background-size:132%;background-position:var(--tile-x,50%) 32%}
+  .holo-tile__photo{filter:grayscale()contrast(1.18)brightness(1.16)}
+  .holo-tile__photo--neg{filter:grayscale(1) contrast(1.42) brightness(.92) invert(1) sepia(.55) hue-rotate(var(--tile-hue,190deg)) saturate(2.1);-webkit-mask-image:linear-gradient(var(--tile-sweep-angle,90deg), #000 calc(var(--tile-invert,0) * 210% - 78%), #000000fa calc(var(--tile-invert,0) * 210% - 64%), #000000e8 calc(var(--tile-invert,0) * 210% - 50%), #000000bf calc(var(--tile-invert,0) * 210% - 36%), #00000080 calc(var(--tile-invert,0) * 210% - 22%), #00000040 calc(var(--tile-invert,0) * 210% - 8%), #00000017 calc(var(--tile-invert,0) * 210% + 6%), #00000005 calc(var(--tile-invert,0) * 210% + 20%), transparent calc(var(--tile-invert,0) * 210% + 34%));mask-image:linear-gradient(var(--tile-sweep-angle,90deg), #000 calc(var(--tile-invert,0) * 210% - 78%), #000000fa calc(var(--tile-invert,0) * 210% - 64%), #000000e8 calc(var(--tile-invert,0) * 210% - 50%), #000000bf calc(var(--tile-invert,0) * 210% - 36%), #00000080 calc(var(--tile-invert,0) * 210% - 22%), #00000040 calc(var(--tile-invert,0) * 210% - 8%), #00000017 calc(var(--tile-invert,0) * 210% + 6%), #00000005 calc(var(--tile-invert,0) * 210% + 20%), transparent calc(var(--tile-invert,0) * 210% + 34%));opacity:.94}
+  .holo-tile__grain{mix-blend-mode:overlay;opacity:.34;background-image:repeating-linear-gradient(63deg,#ffffff29 0,#fff0 1px,#00000021 2px,#fff0 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");background-size:auto,42%}
+  .holo-tile__wear{mix-blend-mode:soft-light;opacity:calc(.28 + var(--tile-invert,0) * .4);background-image:repeating-linear-gradient(28deg,#0000 0 9px,#ffffff17 9px 10px,#0000 10px 23px,#ffffff0d 23px 24px,#0000 24px 51px)}
+  .holo-tile__vignette{background:radial-gradient(78% 74% at 50% 42%,#0000 40%,#501e3c29 78%,#501e3c57 100%)}
+  .holo-tile__duo{background-image:linear-gradient(160deg, var(--tile-dark,#d81f6a), var(--tile-light,#6bb8dd));mix-blend-mode:color}
+  .holo-tile__tone{background-image:linear-gradient(160deg, var(--tile-dark,#d81f6a), var(--tile-light,#6bb8dd));mix-blend-mode:soft-light;opacity:.9}
+  .holo-tile__foil{background-image:repeating-linear-gradient(98deg,#ff8985 0%,#ffee70 3%,#b0ff70 6%,#8ffff8 9%,#8aa1ff 12%,#dc85ff 15%,#ff8985 18%);background-size:300% 300%;background-position:var(--tile-x,50%) calc(var(--tile-invert,0) * 100%);mix-blend-mode:color-dodge;filter:contrast(1.7)saturate(.85);opacity:calc(var(--tile-invert,0) * .5)}
+  .holo-tile__gloss{background-image:radial-gradient(farthest-corner circle at var(--gx,50%) var(--gy,50%), #ffffff42 0%, #ffffff0f 50%, #3c142d29 110%);mix-blend-mode:soft-light;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff57}
+
+  @media (prefers-reduced-motion: reduce) {
+    .holo-card { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+  <pre class="ascii-bg" id="spiral" aria-hidden="true"></pre>
+  <main class="stage">
+    <div class="host" id="host" data-holo-lite role="img"
+         aria-label="An identity card reading Yvonne, GF since August 2026, with a holographic foil surface that tilts and catches the light as the pointer moves across it">
+      <div class="holo-card" id="card" style="height:76%;aspect-ratio:1.55">
+        <div class="holo-body"></div>
+        <div class="holo-pattern"></div>
+        <div class="holo-pattern--lit"></div>
+        <div class="holo-foil"></div>
+        <div class="holo-foil--b"></div>
+        <div class="holo-foil--c"></div>
+        <div class="holo-smear"></div>
+        <div class="holo-spot"></div>
+        <div class="holo-noise"></div>
+        <div class="holo-glare"></div>
+        <div class="holo-sheen"></div>
+        <div class="holo-content">
+          <div class="holo-text">
+            <p class="holo-name">Yvonne</p>
+            <p class="holo-since">GF since August 2026</p>
+          </div>
+          <div class="holo-tile">
+            <div class="holo-tile__photo"></div>
+            <div class="holo-tile__photo--neg"></div>
+            <div class="holo-tile__duo"></div>
+            <div class="holo-tile__tone"></div>
+            <div class="holo-tile__foil"></div>
+            <div class="holo-tile__grain"></div>
+            <div class="holo-tile__wear"></div>
+            <div class="holo-tile__vignette"></div>
+            <div class="holo-tile__gloss"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script>
+// ASCII spin background — adapted from https://github.com/mattialoszach/ascii-animation-web (MIT)
+(function () {
+  const charset = ['.', ':', '+', '*', 'o', 'O', '#', '%', '@', '$'];
+  const spiralEl = document.getElementById("spiral");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0, height = 0;
+
+  function resize() {
+    // char cell ≈ 7.2px × 15px at 12px monospace
+    width = Math.max(40, Math.ceil(window.innerWidth / 7.2));
+    height = Math.max(20, Math.ceil(window.innerHeight / 15));
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function renderFrame() {
+    const t = performance.now();
+    const scale = 0.04;
+    let output = "";
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const fx = (x - width / 2) * scale;
+        const fy = (y - height / 2) * scale;
+        const r = Math.sqrt(fx * fx + fy * fy) + 0.0001;
+        const theta = Math.atan2(fy, fx);
+        const swirl = Math.sin(8 * theta - r * 3 - t * 0.0015);
+        const noise = (Math.random() - 0.5) * 0.2;
+        const value = swirl + noise;
+        let index = Math.floor(((value + 1) / 2) * (charset.length - 1));
+        index = Math.max(0, Math.min(index, charset.length - 1));
+        output += charset[index];
+      }
+      output += "\n";
+    }
+    spiralEl.textContent = output;
+    if (!reduced) requestAnimationFrame(renderFrame);
+  }
+  renderFrame();
+})();
+</script>
+
+<script>
+"use strict";
+
+/* ===== Engine (ported from arlan.me/vault/holo) ===== */
+
+const TILE_PHOTO = "yvonne.jpg";
+
+const SUNPILLARS = [
+  "hsl(2, 100%, 73%)",
+  "hsl(53, 100%, 69%)",
+  "hsl(93, 100%, 69%)",
+  "hsl(176, 100%, 76%)",
+  "hsl(228, 100%, 74%)",
+  "hsl(283, 100%, 73%)",
+];
+
+const S = SUNPILLARS;
+
+function rainbow(angle, space, hues = S) {
+  const stops = hues
+    .map((c, i) => `${c} calc(${space} * ${i + 1})`)
+    .concat(`${hues[0]} calc(${space} * ${hues.length + 1})`)
+    .join(", ");
+  return `repeating-linear-gradient(${angle}, ${stops})`;
+}
+
+const FOILS = [
+  {
+    key: "holo",
+    label: "Holo",
+    layers: [
+      {
+        img: rainbow("10deg", "8%"),
+        size: "380% 380%",
+        rate: 1,
+        blend: "overlay",
+        filter: "brightness(1.08) contrast(2.3) saturate(1.5)",
+        base: 0.26,
+        gain: 0.6,
+      },
+      {
+        img: rainbow("104deg", "13%"),
+        size: "300% 300%",
+        rate: -0.7,
+        blend: "color-dodge",
+        filter: "brightness(.82) contrast(2) saturate(1.7)",
+        base: 0.14,
+        gain: 0.34,
+      },
+      {
+        img:
+          "repeating-linear-gradient(96deg, rgba(255,255,255,.5) 0px, rgba(255,255,255,0) 2px, rgba(0,0,0,.16) 3px, rgba(255,255,255,0) 5px)",
+        size: "auto",
+        rate: 1.8,
+        blend: "overlay",
+        filter: "contrast(1.3)",
+        base: 0.1,
+        gain: 0.26,
+      },
+    ],
+    parallax: 0.26,
+    bloom: 0.55,
+    glare: 0.55,
+  },
+];
+
+const MAX_TILT = 14;
+
+function adjust(v, fromMin, fromMax, toMin, toMax) {
+  return toMin + ((toMax - toMin) * (v - fromMin)) / (fromMax - fromMin);
+}
+
+function clamp(v, min = -1, max = 1) {
+  return Math.min(Math.max(v, min), max);
+}
+
+class Follow {
+  constructor(stiffness) {
+    this.value = { x: 0, y: 0 };
+    this.target = { x: 0, y: 0 };
+    this.velocity = { x: 0, y: 0 };
+    this.speed = 0;
+    this.stiffness = stiffness;
+  }
+  step() {
+    const px = this.value.x;
+    const py = this.value.y;
+    this.value.x += (this.target.x - this.value.x) * this.stiffness;
+    this.value.y += (this.target.y - this.value.y) * this.stiffness;
+    this.velocity.x = this.value.x - px;
+    this.velocity.y = this.value.y - py;
+    const raw = Math.min(1, Math.hypot(this.velocity.x, this.velocity.y) * 14);
+    this.speed += (raw - this.speed) * (raw > this.speed ? 0.45 : 0.06);
+  }
+  get settled() {
+    return (
+      Math.abs(this.target.x - this.value.x) < 0.0006 &&
+      Math.abs(this.target.y - this.value.y) < 0.0006 &&
+      this.speed < 0.004
+    );
+  }
+}
+
+class Kick {
+  constructor() {
+    this.amount = { x: 0, y: 0 };
+    this.life = 0;
+  }
+  fire(v, gain = 2.6) {
+    const mag = Math.hypot(v.x, v.y);
+    if (mag < 0.002) return;
+    this.amount = { x: v.x * gain, y: v.y * gain };
+    this.life = 1;
+  }
+  step() {
+    if (this.life <= 0) return { x: 0, y: 0 };
+    this.life = Math.max(0, this.life - 0.035);
+    const e = Math.sin(this.life * Math.PI) * this.life;
+    return { x: this.amount.x * e, y: this.amount.y * e };
+  }
+  get active() {
+    return this.life > 0;
+  }
+}
+
+class Orientation {
+  constructor() {
+    this.base = null;
+    this.range = 15;
+  }
+  read(e) {
+    const beta = e.beta;
+    const gamma = e.gamma;
+    if (beta == null || gamma == null) return null;
+    if (!this.base) {
+      this.base = { beta, gamma };
+      return { x: 0, y: 0 };
+    }
+    return {
+      x: clamp((gamma - this.base.gamma) / this.range),
+      y: clamp((beta - this.base.beta) / this.range),
+    };
+  }
+  reset() {
+    this.base = null;
+  }
+}
+
+function fromPointer(rect, cx, cy) {
+  return {
+    x: clamp(((cx - rect.left) / rect.width) * 2 - 1),
+    y: clamp(((cy - rect.top) / rect.height) * 2 - 1),
+  };
+}
+
+const LAYER_SLOTS = 3;
+
+function applyFrame(card, tilt, sheet, foil, live, motion = {}) {
+  const { x, y } = tilt;
+  const s = card.style;
+
+  s.setProperty("--rx", `${(-y * MAX_TILT).toFixed(2)}deg`);
+  s.setProperty("--ry", `${(x * MAX_TILT).toFixed(2)}deg`);
+
+  const p = live.parallax;
+
+  for (let i = 0; i < LAYER_SLOTS; i++) {
+    const L = foil.layers[i];
+    if (!L) continue;
+    const t = p * L.rate;
+    const n = `--l${i + 1}`;
+    s.setProperty(`${n}-x`, `${adjust(sheet.x, -1, 1, 50 - t * 100, 50 + t * 100).toFixed(1)}%`);
+    s.setProperty(`${n}-y`, `${adjust(sheet.y, -1, 1, 50 - t * 100, 50 + t * 100).toFixed(1)}%`);
+  }
+
+  const off = Math.min(1, Math.hypot(x, y));
+  s.setProperty("--off", off.toFixed(3));
+
+  const softOff = Math.min(1, Math.hypot(sheet.x, sheet.y));
+  const HEART_FROM = 0.34;
+  const t = Math.max(0, Math.min(1, (softOff - HEART_FROM) / (1 - HEART_FROM)));
+  s.setProperty("--reveal", (t * t * (3 - 2 * t) * 0.9).toFixed(3));
+
+  const ang = Math.atan2(sheet.y, sheet.x) * (180 / Math.PI);
+  s.setProperty("--reveal-angle", `${(ang + 90).toFixed(0)}deg`);
+  s.setProperty("--reveal-x", `${adjust(sheet.x, -1, 1, 78, 22).toFixed(1)}%`);
+  s.setProperty("--reveal-y", `${adjust(sheet.y, -1, 1, 78, 22).toFixed(1)}%`);
+
+  const SPOT = { x: -0.42, y: -0.36 };
+  const dSpot = Math.hypot(sheet.x - SPOT.x, sheet.y - SPOT.y);
+  const hit = Math.max(0, 1 - dSpot / 0.34);
+  const spotBloom = hit * hit * (3 - 2 * hit);
+
+  const breathNow =
+    0.5 + 0.5 * Math.sin((motion.time ?? 0) * 0.5) * Math.cos((motion.time ?? 0) * 0.31);
+
+  for (let i = 0; i < LAYER_SLOTS; i++) {
+    const L = foil.layers[i];
+    if (!L) continue;
+    let o = Math.max(0, L.base + off * L.gain * (live.bloom / 0.5));
+    o *= 1 + spotBloom * 0.85;
+    o *= 0.94 + breathNow * 0.06;
+    s.setProperty(`--l${i + 1}-o`, Math.min(1, o).toFixed(3));
+  }
+
+  s.setProperty("--spin", `${(sheet.x * 90 + sheet.y * 45).toFixed(1)}deg`);
+  s.setProperty("--gx", `${adjust(x, -1, 1, 12, 88).toFixed(1)}%`);
+  s.setProperty("--gy", `${adjust(y, -1, 1, 12, 88).toFixed(1)}%`);
+  s.setProperty("--tile-x", `${adjust(sheet.x, -1, 1, 58, 42).toFixed(1)}%`);
+
+  const FLIP_FROM = 0.52;
+  const flip = Math.max(0, Math.min(1, (softOff - FLIP_FROM) / (1 - FLIP_FROM)));
+  s.setProperty("--tile-invert", flip.toFixed(3));
+  s.setProperty("--tile-hue", `${(150 + flip * 120).toFixed(0)}deg`);
+  s.setProperty(
+    "--tile-sweep-angle",
+    `${(Math.atan2(sheet.y, sheet.x) * (180 / Math.PI) + 90).toFixed(0)}deg`
+  );
+
+  const speed = motion.speed ?? 0;
+  const vel = motion.velocity ?? { x: 0, y: 0 };
+  s.setProperty("--speed", speed.toFixed(3));
+
+  const vmag = Math.hypot(vel.x, vel.y);
+  if (vmag > 0.0001) {
+    s.setProperty(
+      "--smear-angle",
+      `${(Math.atan2(vel.y, vel.x) * (180 / Math.PI)).toFixed(0)}deg`
+    );
+  }
+  s.setProperty("--smear", (Math.min(1, speed) * 0.8).toFixed(3));
+  s.setProperty("--spot", spotBloom.toFixed(3));
+  s.setProperty("--emboss-x", `${(-x * 0.9).toFixed(2)}px`);
+  s.setProperty("--emboss-y", `${(-y * 0.9).toFixed(2)}px`);
+  s.setProperty("--edge-l", Math.max(0, -x).toFixed(3));
+  s.setProperty("--edge-r", Math.max(0, x).toFixed(3));
+  s.setProperty("--edge-t", Math.max(0, -y).toFixed(3));
+  s.setProperty("--edge-b", Math.max(0, y).toFixed(3));
+  s.setProperty("--breath", breathNow.toFixed(3));
+}
+
+const BODY = ["#ffd9e8", "#fcc2dc", "#f7aecf", "#f9bcc9"];
+const TILE = ["#8e3a63", "#f0d3e2"];
+
+function applyFoil(card, foil) {
+  const s = card.style;
+  s.setProperty("--tile-src", `url("${TILE_PHOTO}")`);
+  s.setProperty("--body-grad", `linear-gradient(115deg, ${BODY.join(", ")})`);
+  s.setProperty("--tile-dark", TILE[0]);
+  s.setProperty("--tile-light", TILE[1]);
+  s.setProperty("--glare-o", `${foil.glare}`);
+
+  for (let i = 0; i < LAYER_SLOTS; i++) {
+    const n = `--l${i + 1}`;
+    const L = foil.layers[i];
+    if (!L) {
+      s.setProperty(`${n}-img`, "none");
+      s.setProperty(`${n}-o`, "0");
+      continue;
+    }
+    s.setProperty(`${n}-img`, L.img);
+    s.setProperty(`${n}-size`, L.size);
+    s.setProperty(`${n}-bgblend`, L.bgBlend ?? "normal");
+    s.setProperty(`${n}-blend`, L.blend);
+    s.setProperty(`${n}-filter`, L.filter);
+  }
+}
+
+/* ===== Driver ===== */
+
+const host = document.getElementById("host");
+const card = document.getElementById("card");
+const foil = FOILS[0];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+applyFoil(card, foil);
+
+const tilt = new Follow(0.16);
+const sheet = new Follow(0.09);
+const kick = new Kick();
+const t0 = performance.now();
+
+let raf = 0;
+let running = false;
+let onScreen = false;
+let hidden = false;
+let idle = 0;
+let touched = false;
+let release = 1;
+let handoff = { x: 0, y: 0 };
+let grab = 1;
+let grabFrom = { x: 0, y: 0 };
+let aim = { x: 0, y: 0 };
+let orientActive = false;
+
+function frame() {
+  raf = 0;
+
+  if (!touched && !orientActive) {
+    idle += 0.0042;
+    const drift = {
+      x: Math.sin(idle) * 0.28,
+      y: Math.cos(idle * 0.73) * 0.2,
+    };
+    release = Math.min(1, release + 0.016);
+    const k = release * release;
+    tilt.target = {
+      x: handoff.x + (drift.x - handoff.x) * k,
+      y: handoff.y + (drift.y - handoff.y) * k,
+    };
+  }
+
+  if (touched) {
+    grab = Math.min(1, grab + 0.018);
+    const k = grab * grab;
+    tilt.target = {
+      x: grabFrom.x + (aim.x - grabFrom.x) * k,
+      y: grabFrom.y + (aim.y - grabFrom.y) * k,
+    };
+  }
+
+  const k = kick.step();
+  if (k.x || k.y) {
+    tilt.target = { x: tilt.target.x + k.x, y: tilt.target.y + k.y };
+  }
+
+  tilt.step();
+  sheet.target = tilt.value;
+  sheet.step();
+
+  applyFrame(card, tilt.value, sheet.value, foil, foil, {
+    speed: sheet.speed,
+    velocity: sheet.velocity,
+    time: (performance.now() - t0) / 1000,
+  });
+
+  if (
+    running &&
+    (!touched || release < 1 || grab < 1 || kick.active || !tilt.settled || !sheet.settled)
+  ) {
+    raf = requestAnimationFrame(frame);
+  }
+}
+
+function wake() {
+  if (!running || raf) return;
+  raf = requestAnimationFrame(frame);
+}
+
+function onPointer(e) {
+  if (reduced) return;
+  aim = fromPointer(host.getBoundingClientRect(), e.clientX, e.clientY);
+  if (!touched) {
+    touched = true;
+    grabFrom = { x: tilt.value.x, y: tilt.value.y };
+    grab = 0;
+  }
+  release = 0;
+  wake();
+}
+
+function onLeave() {
+  touched = false;
+  handoff = { x: tilt.value.x, y: tilt.value.y };
+  release = 0;
+  grab = 1;
+  kick.fire(tilt.velocity);
+  wake();
+}
+
+function sync() {
+  const should = onScreen && !hidden && !reduced;
+  if (should === running) return;
+  running = should;
+  if (should) wake();
+  else if (raf) {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+}
+
+const io = new IntersectionObserver(
+  (es) => {
+    onScreen = es.some((e) => e.isIntersecting);
+    sync();
+  },
+  { rootMargin: "200px" }
+);
+io.observe(host);
+
+document.addEventListener("visibilitychange", () => {
+  hidden = document.hidden;
+  sync();
+});
+
+const orient = new Orientation();
+
+function onOrient(e) {
+  if (reduced) return;
+  const v = orient.read(e);
+  if (!v) return;
+  orientActive = true;
+  tilt.target = v;
+  release = 1;
+  wake();
+}
+
+function requestOrientationPermission() {
+  if (
+    typeof DeviceOrientationEvent !== "undefined" &&
+    typeof DeviceOrientationEvent.requestPermission === "function"
+  ) {
+    DeviceOrientationEvent.requestPermission().then((state) => {
+      if (state === "granted") {
+        window.addEventListener("deviceorientation", onOrient);
+      }
+    });
+  }
+}
+
+if (
+  typeof DeviceOrientationEvent !== "undefined" &&
+  typeof DeviceOrientationEvent.requestPermission === "function"
+) {
+  host.addEventListener("pointerdown", requestOrientationPermission, { once: true });
+  window.addEventListener("pointerdown", requestOrientationPermission, { once: true });
+} else {
+  window.addEventListener("deviceorientation", onOrient);
+}
+
+host.addEventListener("pointermove", onPointer);
+host.addEventListener("pointerleave", onLeave);
+</script>
+</body>
+</html>
