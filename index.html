@@ -591,11 +591,27 @@
     margin-top: 0.44em;
     font-family: var(--font-sans);
     font-weight: 500;
-    font-size: clamp(11px, 2.85cqw, 14.5px);
+    font-size: clamp(9.5px, 2.55cqw, 13.5px);
     letter-spacing: 0.005em;
     color: var(--ink-secondary);
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
     line-height: 1.15;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-nums {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.94em;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    opacity: 0.82;
+  }
+
+  .timer-sep {
+    opacity: 0.48;
+    padding: 0 0.12em;
   }
 
   /* Precision Dark-Crystal Filtered Portrait — Bottom-Aligned with Text */
@@ -886,7 +902,7 @@
 
               <div class="identity">
                 <h1 class="identity-name">Yvonne</h1>
-                <p class="identity-meta">GF since August 2026</p>
+                <p class="identity-meta" id="gf-timer">GF for <span class="timer-nums"><span id="t-d">0</span><span class="timer-sep">:</span><span id="t-h">00</span><span class="timer-sep">:</span><span id="t-m">00</span><span class="timer-sep">:</span><span id="t-s">00</span></span> days</p>
               </div>
             </div>
 
@@ -1461,6 +1477,29 @@
   const card = document.getElementById("card");
   const apertureSlit = document.getElementById("aperture-slit");
 
+  /* Live counter since August 18, 2026, 2:00 PM Iceland time (Atlantic/Reykjavik = UTC+0 year-round) */
+  const SINCE_MS = Date.UTC(2026, 7, 18, 14, 0, 0);
+  const elD = document.getElementById("t-d");
+  const elH = document.getElementById("t-h");
+  const elM = document.getElementById("t-m");
+  const elS = document.getElementById("t-s");
+  let lastSec = -1;
+
+  function updateTimer() {
+    const totalSec = Math.max(0, Math.floor((Date.now() - SINCE_MS) / 1000));
+    if (totalSec === lastSec) return;
+    lastSec = totalSec;
+    const days = Math.floor(totalSec / 86400);
+    const hrs = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    elD.textContent = String(days);
+    elH.textContent = String(hrs).padStart(2, "0");
+    elM.textContent = String(mins).padStart(2, "0");
+    elS.textContent = String(secs).padStart(2, "0");
+  }
+  updateTimer();
+
   const MAX_TILT = 17.5;
   let hidden = false;
   let simTime = 0;
@@ -1732,6 +1771,7 @@
   function render(now) {
     requestAnimationFrame(render);
     if (hidden) return;
+    updateTimer();
 
     const dt = Math.min(0.04, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
