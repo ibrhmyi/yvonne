@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#160711" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9ed2'/%3E%3Cstop offset='1' stop-color='%23c47bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 56C28 52 8 36 8 22c0-8 6-14 13.5-14 4.7 0 8.8 2.5 10.5 6.3C33.7 10.5 37.8 8 42.5 8 50 8 56 14 56 22c0 14-20 30-24 34z'/%3E%3C/svg%3E" />
 <title>Yvonne</title>
 <meta name="description" content="Yvonne — GF since August 2026." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -253,7 +254,6 @@
     overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    transform-style: preserve-3d;
     container-type: inline-size;
     isolation: isolate;
     box-shadow:
@@ -263,11 +263,11 @@
   }
 
   .holo-face--front {
-    transform: translateZ(2.5px);
+    transform: translateZ(1.5px);
   }
 
   .holo-face--back {
-    transform: rotateY(180deg) translateZ(2.5px);
+    transform: rotateY(180deg) translateZ(1.5px);
   }
 
   .holo-face > * {
@@ -448,7 +448,6 @@
     align-items: stretch;
     gap: 5%;
     padding: 7.2% 7.4% 6.6%;
-    transform: translateZ(14px);
     transition: color 500ms ease;
   }
 
@@ -516,7 +515,7 @@
     overflow: hidden;
     background: var(--tile-dark, #7a264d);
     transform:
-      translate3d(calc(var(--emboss-x, 0px) * -1.4), calc(var(--emboss-y, 0px) * -1.4), 18px);
+      translate3d(calc(var(--emboss-x, 0px) * -1.8), calc(var(--emboss-y, 0px) * -1.8), 0);
     box-shadow:
       calc(var(--emboss-x, 0px) * -1.8) calc(var(--emboss-y, 0px) * -1.8 + 3px) 6px rgba(62, 16, 40, 0.22),
       calc(var(--emboss-x, 0px) * -3.5) calc(var(--emboss-y, 0px) * -3.5 + 10px) 22px -8px rgba(48, 12, 32, 0.45),
@@ -607,7 +606,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 8% 9%;
-    transform: translateZ(14px);
     transition: color 500ms ease;
   }
 
@@ -830,7 +828,6 @@
           aria-label="Yvonne, GF since August 2026. Tap or press to shimmer, drag to tilt, double-tap to flip."
         >
           <div class="card-slab card-slab--1" aria-hidden="true"></div>
-          <div class="card-slab card-slab--2" aria-hidden="true"></div>
 
           <!-- FRONT FACE -->
           <div class="holo-face holo-face--front">
