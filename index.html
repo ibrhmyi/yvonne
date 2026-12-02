@@ -293,9 +293,9 @@
   /* 1. Multi-Tone Opalescent Rose-Quartz Satin Surface */
   .layer-body {
     background-image:
-      radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 255, 255, 0.85) 0%, transparent 62%),
+      radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 240, 248, 0.52) 0%, transparent 62%),
       radial-gradient(ellipse 75% 70% at 88% 88% var(--in-oklab), rgba(212, 184, 244, 0.42) 0%, transparent 64%),
-      linear-gradient(138deg var(--in-oklab), #fef8fb 0%, #f7e0ec 38%, #ecd0e3 72%, #e6c6df 100%);
+      linear-gradient(138deg var(--in-oklab), #fbeaf3 0%, #f5dce9 38%, #ecd0e3 72%, #e6c6df 100%);
   }
 
   /* 2. Micro-Beadblasted Crystal-Pearl Grain */
@@ -514,11 +514,10 @@
       linear-gradient(
         118deg,
         #ffffff 0%,
-        #ffffff 14%,
-        #cef2ff 32%,
-        #ffd8f2 50%,
-        #e2d4ff 68%,
-        #fff5d8 84%,
+        #b6ebff 24%,
+        #ffc2eb 48%,
+        #d2bfff 72%,
+        #ffebb8 88%,
         #ffffff 100%
       );
     background-size: 260% 260%;
@@ -1170,27 +1169,15 @@
         return mat2(c, -s, s, c);
       }
 
-      float smin(float a, float b, float k) {
-        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-        return mix(b, a, h) - k * h * (1.0 - h);
-      }
-
-      vec3 spectrum(float t) {
-        vec3 dayA = vec3(0.84, 0.76, 0.88);
-        vec3 dayB = vec3(0.24, 0.22, 0.24);
-        vec3 dayC = dayA + dayB * cos(6.28318 * (t + vec3(0.04, 0.28, 0.58)));
-
-        // Anniversary 24k champagne-gold & rose-diamond spectrum
-        vec3 annA = vec3(0.95, 0.78, 0.62);
-        vec3 annB = vec3(0.18, 0.16, 0.20);
-        vec3 annC = annA + annB * cos(6.28318 * (t + vec3(0.0, 0.14, 0.34)));
-
-        return mix(dayC, annC, uAnniv);
-      }
-
       float dot2(vec2 v) { return dot(v, v); }
 
-      // Exact Euclidean 2D Heart SDF (Lipschitz = 1.0 -> zero cuts or tears!)
+      float hash21(vec2 p) {
+        p = fract(p * vec2(127.1, 311.7));
+        p += dot(p, p + 34.5);
+        return fract(p.x * p.y);
+      }
+
+      // Exact smooth 2D Heart SDF
       float sdHeart2D(vec2 p) {
         p.x = abs(p.x);
         if (p.y + p.x > 1.0)
@@ -1201,213 +1188,173 @@
         )) * sign(p.x - p.y);
       }
 
-      // Sculpted continuous 3D Liquid-Glass Heart Ribbon (exact tube along heart curve)
-      float sdHeartRibbon(vec3 p, float sc, float tubeR) {
-        vec2 h2 = (p.xy / sc) + vec2(0.0, 0.58);
-        float d2 = abs(sdHeart2D(h2)) * sc;
-        return length(vec2(d2, p.z)) - tubeR;
+      // Iridescent thin-film mother-of-pearl / 24k rose-gold spectrum
+      vec3 spectrum(float t) {
+        vec3 dayC = vec3(0.86, 0.80, 0.90) + vec3(0.20, 0.17, 0.20) * cos(6.28318 * (t + vec3(0.02, 0.28, 0.58)));
+        vec3 annC = vec3(0.95, 0.74, 0.54) + vec3(0.20, 0.16, 0.22) * cos(6.28318 * (t + vec3(0.0, 0.14, 0.36)));
+        return mix(dayC, annC, uAnniv);
       }
 
-      // Plump smooth 3D Liquid-Glass Heart Droplet
-      float sdHeartDrop(vec3 p, float sc, float roundR) {
-        vec2 h2 = (p.xy / sc) + vec2(0.0, 0.58);
-        float d2 = sdHeart2D(h2) * sc;
-        vec2 w = vec2(max(d2, 0.0), max(abs(p.z) - roundR * 0.25, 0.0));
-        float ext = min(max(d2, abs(p.z) - roundR * 0.25), 0.0) + length(w);
-        return ext - roundR;
+      // Smooth 6-fold kaleidoscope mirror fold (C1 continuous, zero hard seams!)
+      vec2 kaleidoFold(vec2 p, float petals, float spin) {
+        float r = length(p);
+        float a = atan(p.y, p.x) + spin;
+        float seg = 6.2831853 / petals;
+        a = mod(a, seg);
+        // Smooth mirror fold across the wedge bisector
+        float halfSeg = seg * 0.5;
+        float folded = halfSeg - abs(a - halfSeg);
+        // Subtle cosine softening right on the mirror crease so liquids glide seamlessly
+        return vec2(cos(folded), sin(folded)) * r;
       }
 
-      float mapScene(vec3 p) {
-        vec3 q = p;
-        // Gentle orbital breathing + tilt/gyro parallax (keeps geometry safely clear of near plane)
-        q.xz *= rot(sin(uTime * 0.28) * 0.42 + uTilt.x * 0.52);
-        q.yz *= rot(cos(uTime * 0.21) * 0.22 - uTilt.y * 0.38);
+      // Flowing liquid-crystal heightfield woven with oscillating kaleidoscope heart waves
+      float liquidHeartField(vec2 p, float t) {
+        // Gentle parallax drift with tilt/gyro
+        vec2 q = p - uTilt * 0.18;
 
-        // Primary large sculptural Liquid-Glass Heart Ribbon framing the card
-        vec3 h1 = q;
-        h1.xy *= rot(sin(uTime * 0.24) * 0.14);
-        float dMain = sdHeartRibbon(h1, 2.38 + uFlash * 0.08, 0.22);
+        // 1. Primary 6-fold oscillating liquid kaleidoscope domain
+        float breathe = 1.0 + 0.12 * sin(t * 0.55);
+        vec2 k1 = kaleidoFold(q * breathe, 6.0, t * 0.09 + uTilt.x * 0.22);
 
-        // Secondary delicate counter-tilted Liquid-Glass Heart Ribbon for layered depth
-        vec3 h2 = q - vec3(0.0, 0.04, -0.45);
-        h2.xz *= rot(0.46 + cos(uTime * 0.2) * 0.24);
-        h2.xy *= rot(-0.22 + sin(uTime * 0.18) * 0.12);
-        float dInner = sdHeartRibbon(h2, 1.85, 0.125);
+        // Smooth multi-harmonic fluid advection (flowing liquid silk currents)
+        vec2 flow = vec2(
+          sin(k1.y * 4.2 + t * 0.72) + 0.5 * cos(k1.x * 3.4 - t * 0.54),
+          cos(k1.x * 4.0 - t * 0.65) + 0.5 * sin(k1.y * 3.6 + t * 0.48)
+        ) * 0.16;
+        vec2 kf = k1 + flow;
 
-        // Orbiting plump 3D Liquid-Glass Heart droplets gliding above & below the card
-        vec3 o1 = vec3(sin(uTime * 0.44) * 0.85, 1.42 + cos(uTime * 0.38) * 0.18, cos(uTime * 0.44) * 0.48);
-        vec3 p1 = q - o1;
-        p1.xy *= rot(sin(uTime * 0.5) * 0.25);
-        p1.xz *= rot(uTime * 0.35);
-        float dDrop1 = sdHeartDrop(p1, 0.54 + uFlash * 0.05, 0.14);
+        // 2. Heart motifs blooming inside each kaleidoscope petal (oriented radially outward!)
+        vec2 petalPos = (kf - vec2(0.46, 0.18)) * 2.15;
+        petalPos = rot(-0.52) * petalPos;
+        float hPetal = sdHeart2D(petalPos + vec2(0.0, 0.55));
 
-        vec3 o2 = vec3(-cos(uTime * 0.39) * 0.82, -1.38 - sin(uTime * 0.42) * 0.18, sin(uTime * 0.39) * 0.48);
-        vec3 p2 = q - o2;
-        p2.xy *= rot(-cos(uTime * 0.45) * 0.25);
-        p2.xz *= rot(-uTime * 0.3);
-        float dDrop2 = sdHeartDrop(p2, 0.46 + uFlash * 0.04, 0.12);
+        // Second outer ring of oscillating heart waves in the kaleidoscope
+        vec2 k2 = kaleidoFold(q * (1.15 - 0.1 * cos(t * 0.48)), 8.0, -t * 0.07 - uTilt.y * 0.2);
+        vec2 petalPos2 = (k2 + flow * 0.7 - vec2(0.76, 0.24)) * 1.75;
+        petalPos2 = rot(-0.4) * petalPos2;
+        float hOuter = sdHeart2D(petalPos2 + vec2(0.0, 0.55));
 
-        // Smooth seamless liquid-glass fusion (zero hard seams or clipping cuts!)
-        float d = smin(dMain, dInner, 0.32);
-        d = smin(d, dDrop1, 0.42);
-        d = smin(d, dDrop2, 0.42);
-        return d;
-      }
+        // 3. Central pulsing concentric heart wave echoing outward behind the card
+        vec2 hc = q * rot(sin(t * 0.26) * 0.16) * 1.35 + flow * 0.45;
+        float hCenter = sdHeart2D(hc + vec2(0.0, 0.56));
 
-      vec3 calcNormal(vec3 p) {
-        vec2 e = vec2(0.004, 0.0);
-        return normalize(vec3(
-          mapScene(p + e.xyy) - mapScene(p - e.xyy),
-          mapScene(p + e.yxy) - mapScene(p - e.yxy),
-          mapScene(p + e.yyx) - mapScene(p - e.yyx)
-        ));
-      }
+        // Oscillating interference waves from the heart SDFs + flowing liquid ripples
+        float waveCenter = sin(hCenter * 10.5 - t * 1.35) * exp(-abs(hCenter) * 1.15);
+        float wavePetal  = sin(hPetal  * 11.0 - t * 1.65) * exp(-max(hPetal, 0.0) * 1.6);
+        float waveOuter  = sin(hOuter  * 9.0  + t * 1.25) * exp(-max(hOuter, 0.0) * 1.4);
 
-      vec3 sampleStudioEnv(vec3 rd) {
-        float y = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
-        vec3 dayEnv = mix(vec3(0.56, 0.44, 0.56), vec3(0.92, 0.86, 0.91), smoothstep(0.05, 0.55, y));
-        dayEnv = mix(dayEnv, vec3(0.99, 0.97, 0.99), smoothstep(0.55, 0.98, y));
+        // Crisp sculptural liquid heart ridges where sdHeart ~= 0
+        float heartRidge1 = exp(-pow(hPetal * 4.4, 2.0));
+        float heartRidge2 = exp(-pow(hOuter * 3.8, 2.0));
+        float heartRidgeC = exp(-pow((hCenter - 0.12 * sin(t * 0.8)) * 3.6, 2.0));
 
-        // Midnight velvet-plum & molten gold studio reflections for Anniversary Mode
-        vec3 annEnv = mix(vec3(0.10, 0.05, 0.09), vec3(0.46, 0.28, 0.22), smoothstep(0.08, 0.58, y));
-        annEnv = mix(annEnv, vec3(1.0, 0.90, 0.74), smoothstep(0.58, 0.98, y));
+        // Silky fluid turbulence carrier
+        float liquid =
+          0.32 * sin(kf.x * 5.2 + sin(kf.y * 4.1 + t * 0.8)) +
+          0.24 * cos(kf.y * 5.8 - cos(kf.x * 3.8 - t * 0.7));
 
-        vec3 env = mix(dayEnv, annEnv, uAnniv);
-
-        float negFlag = smoothstep(0.45, 0.88, dot(rd, normalize(vec3(-0.35, -0.58, 0.72))));
-        env = mix(env, mix(vec3(0.32, 0.22, 0.34), vec3(0.04, 0.02, 0.05), uAnniv), negFlag * 0.62);
-
-        float box1 = smoothstep(0.80, 0.96, dot(rd, normalize(vec3(0.38 + uTilt.x * 0.32, 0.84, 0.38))));
-        float box2 = smoothstep(0.84, 0.98, dot(rd, normalize(vec3(-0.68, 0.46 - uTilt.y * 0.3, 0.56))));
-        float roseLight = smoothstep(0.45, 0.92, dot(rd, normalize(vec3(0.76, -0.22, -0.6))));
-        float opalLight = smoothstep(0.48, 0.92, dot(rd, normalize(vec3(-0.78, -0.18, -0.58))));
-
-        env += mix(vec3(1.0, 0.99, 1.0), vec3(1.0, 0.94, 0.80), uAnniv) * box1 * (0.76 + uFlash * 0.35);
-        env += mix(vec3(1.0, 0.92, 0.97), vec3(1.0, 0.84, 0.68), uAnniv) * box2 * 0.56;
-        env += mix(vec3(0.99, 0.62, 0.82), vec3(1.0, 0.72, 0.42), uAnniv) * roseLight * 0.62;
-        env += mix(vec3(0.58, 0.84, 1.0), vec3(1.0, 0.56, 0.76), uAnniv) * opalLight * 0.54;
-        return env;
-      }
-
-      float hash21(vec2 p) {
-        p = fract(p * vec2(127.1, 311.7));
-        p += dot(p, p + 34.5);
-        return fract(p.x * p.y);
+        return
+          0.36 * waveCenter +
+          0.34 * wavePetal +
+          0.26 * waveOuter +
+          0.52 * heartRidge1 +
+          0.36 * heartRidge2 +
+          0.34 * heartRidgeC +
+          0.32 * liquid;
       }
 
       void main() {
         vec2 uv = vUv;
         float aspect = uRes.x / max(uRes.y, 1.0);
-        vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+        // Normalize nicely for both tall portrait mobile & wide desktop
+        float normScale = mix(1.05, 1.32, smoothstep(0.45, 1.3, aspect));
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0) * normScale;
 
+        // Expanding tap-driven optical liquid shockwaves
         vec2 refractShift = vec2(0.0);
         vec3 causticBurst = vec3(0.0);
-
         for (int i = 0; i < 4; i++) {
           vec4 w = uWaves[i];
           float age = uTime - w.z;
-          if (age > 0.0 && age < 1.9 && w.w > 0.01) {
-            vec2 c = (w.xy - 0.5) * vec2(aspect, 1.0);
+          if (age > 0.0 && age < 2.0 && w.w > 0.01) {
+            vec2 c = (w.xy - 0.5) * vec2(aspect, 1.0) * normScale;
             vec2 d = p - c;
             float dist = length(d) + 0.0001;
-            float rad = age * 0.88;
-            float fade = exp(-age * 1.55) * w.w;
+            float rad = age * 1.05;
+            float fade = exp(-age * 1.5) * w.w;
 
-            float ring = exp(-pow((dist - rad) * 9.5, 2.0)) * fade;
-            refractShift += (d / dist) * ring * 0.075;
+            float ring = exp(-pow((dist - rad) * 8.0, 2.0)) * fade;
+            refractShift += (d / dist) * ring * 0.095;
 
-            float rCh = exp(-pow((dist - rad + 0.018) * 12.0, 2.0)) * fade;
-            float gCh = exp(-pow((dist - rad) * 12.0, 2.0)) * fade;
-            float bCh = exp(-pow((dist - rad - 0.018) * 12.0, 2.0)) * fade;
-            causticBurst += vec3(rCh * 1.0, gCh * 0.82, bCh * 1.08) * 0.36;
+            float rCh = exp(-pow((dist - rad + 0.022) * 10.5, 2.0)) * fade;
+            float gCh = exp(-pow((dist - rad) * 10.5, 2.0)) * fade;
+            float bCh = exp(-pow((dist - rad - 0.022) * 10.5, 2.0)) * fade;
+            causticBurst += vec3(rCh * 1.0, gCh * 0.84, bCh * 1.08) * 0.36;
           }
         }
 
         vec2 sp = p + refractShift;
-        vec3 dayBg = mix(
-          vec3(0.865, 0.825, 0.862),
-          vec3(0.968, 0.952, 0.966),
-          smoothstep(-0.68, 0.68, -sp.y + 0.14)
-        );
-        vec3 annBg = mix(
-          vec3(0.055, 0.028, 0.052),
-          vec3(0.155, 0.082, 0.115),
-          smoothstep(-0.68, 0.68, -sp.y + 0.2)
-        );
-        vec3 bg = mix(dayBg, annBg, uAnniv);
+        float t = uTime * 0.72;
 
-        float ribbonA = sin(sp.x * 3.1 - sp.y * 2.1 + uTime * 0.34 - uTilt.x * 1.2);
-        float ribbonB = cos(sp.x * 2.1 + sp.y * 2.7 - uTime * 0.26 + uTilt.y * 1.0);
-        float causticField = smoothstep(0.1, 0.96, 0.5 + 0.5 * ribbonA * ribbonB);
-        vec3 prismTint = spectrum(sp.x * 0.48 - sp.y * 0.34 + uTime * 0.08 + uTilt.x * 0.25);
-        bg = mix(bg, prismTint, causticField * (mix(0.26, 0.22, uAnniv) + uFlash * 0.18));
+        // Evaluate liquid-glass heart kaleidoscope heightfield & analytical 3D normal
+        float h = liquidHeartField(sp, t);
+        float eps = 0.008;
+        float hx = liquidHeartField(sp + vec2(eps, 0.0), t) - h;
+        float hy = liquidHeartField(sp + vec2(0.0, eps), t) - h;
+        vec3 n = normalize(vec3(-hx * 11.5, -hy * 11.5, 0.62));
 
-        // Subtle golden starlight shimmer in Anniversary Mode backdrop
+        vec3 viewDir = vec3(0.0, 0.0, 1.0);
+        vec3 l1 = normalize(vec3(0.45 + uTilt.x * 0.65, 0.68 - uTilt.y * 0.55, 0.72));
+        vec3 l2 = normalize(vec3(-0.62 - uTilt.x * 0.35, -0.45 + uTilt.y * 0.4, 0.68));
+
+        float diff1 = max(dot(n, l1), 0.0);
+        float diff2 = max(dot(n, l2), 0.0);
+        float spec1 = pow(max(dot(n, normalize(l1 + viewDir)), 0.0), 28.0);
+        float spec2 = pow(max(dot(n, normalize(l2 + viewDir)), 0.0), 16.0);
+        float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.2);
+
+        // Iridescent thin-film color shift along the liquid crystal waves
+        float iridPhase = h * 0.42 + length(sp) * 0.38 - uTime * 0.09 + (n.x - n.y) * 0.25 + uFlash * 0.3;
+        vec3 irid = spectrum(iridPhase);
+
+        // Daylight Pearl-Opal Kaleidoscope palette
+        vec3 dayBase = mix(vec3(0.895, 0.848, 0.908), vec3(0.985, 0.968, 0.985), smoothstep(-0.6, 0.9, h));
+        vec3 dayCol = mix(dayBase, irid, clamp(0.32 + fresnel * 0.55 + smoothstep(0.1, 0.95, h) * 0.26, 0.0, 0.88));
+        // Subtle rose-lilac valley depth so every liquid heart curve looks sculptural & 3D
+        dayCol = mix(dayCol, vec3(0.76, 0.66, 0.82), smoothstep(0.0, -0.85, h) * 0.32);
+        dayCol += vec3(1.0, 0.98, 1.0) * (spec1 * 0.58 + spec2 * 0.22) * (1.0 + uFlash * 0.45);
+        dayCol += mix(vec3(1.0, 0.82, 0.94), vec3(0.82, 0.94, 1.0), 0.5 + 0.5 * n.x) * fresnel * 0.28;
+
+        // Anniversary Midnight Velvet & Molten 24K Rose-Gold Kaleidoscope palette
+        vec3 annBase = mix(vec3(0.065, 0.028, 0.062), vec3(0.28, 0.14, 0.16), smoothstep(-0.6, 0.85, h));
+        vec3 annCol = mix(annBase, irid * (0.55 + diff1 * 0.65), clamp(0.26 + fresnel * 0.65 + smoothstep(0.05, 0.9, h) * 0.42, 0.0, 0.92));
+        annCol += vec3(1.0, 0.92, 0.76) * (spec1 * 0.95 + spec2 * 0.36) * (1.0 + uFlash * 0.45);
+        annCol += vec3(1.0, 0.68, 0.48) * fresnel * (0.42 + diff2 * 0.3);
+
+        vec3 col = mix(dayCol, annCol, uAnniv);
+
+        // Subtle golden starlight shimmer in Anniversary Mode
         if (uAnniv > 0.01) {
           vec2 sc = floor(uv * uRes * 0.055);
           vec2 sl = fract(uv * uRes * 0.055) - 0.5;
           float r = hash21(sc);
           if (r > 0.985) {
             float tw = 0.4 + 0.6 * sin(uTime * (1.3 + fract(r * 17.3) * 2.0) + r * 62.8);
-            float glw = smoothstep(0.24, 0.0, length(sl)) * tw * uAnniv;
-            bg += vec3(1.0, 0.88, 0.68) * glw * 0.65;
+            col += vec3(1.0, 0.9, 0.72) * smoothstep(0.24, 0.0, length(sl)) * tw * uAnniv * 0.75;
           }
         }
 
-        float camZ = mix(6.5, 4.95, smoothstep(0.45, 1.25, aspect));
-        vec3 ro = vec3(uTilt.x * 0.36, -uTilt.y * 0.3, camZ);
-        vec3 rd = normalize(vec3(sp * 1.04, -1.72));
+        // Expanding chromatic liquid tap caustics
+        col += causticBurst * mix(0.95, 1.25, uAnniv);
 
-        float t = 0.0;
-        float hit = 0.0;
-        for (int i = 0; i < 56; i++) {
-          vec3 pos = ro + rd * t;
-          float d = mapScene(pos);
-          if (d < 0.0025) { hit = 1.0; break; }
-          t += d * 0.72;
-          if (t > 16.0) break;
-        }
+        // Soft luminous gallery aura behind the floating card
+        float centerHalo = exp(-dot(p, p) * 2.1);
+        col += mix(vec3(1.0, 0.97, 0.99), vec3(1.0, 0.78, 0.52), uAnniv) * centerHalo * (mix(0.06, 0.14, uAnniv) + uFlash * 0.08);
 
-        vec3 col = bg;
-        if (hit > 0.5) {
-          vec3 pos = ro + rd * t;
-          vec3 n = calcNormal(pos);
-          vec3 viewDir = -rd;
-
-          float ndv = max(dot(n, viewDir), 0.0);
-          float fresnel = pow(1.0 - ndv, 2.8);
-
-          vec3 refR = sampleStudioEnv(refract(rd, n, 0.84));
-          vec3 refG = sampleStudioEnv(refract(rd, n, 0.885));
-          vec3 refB = sampleStudioEnv(refract(rd, n, 0.93));
-          vec3 refracted = vec3(refR.r, refG.g, refB.b);
-
-          vec3 refl = sampleStudioEnv(reflect(rd, n));
-          vec3 irid = spectrum(ndv * 1.65 + pos.y * 0.42 + pos.x * 0.32 + uTime * 0.09 + uFlash * 0.4);
-
-          vec3 dayTint = mix(vec3(0.95, 0.72, 0.86), vec3(0.76, 0.86, 0.99), 0.5 + 0.5 * n.x);
-          vec3 annTint = mix(vec3(1.0, 0.78, 0.48), vec3(0.99, 0.62, 0.78), 0.5 + 0.5 * n.x);
-          vec3 tint = mix(dayTint, annTint, uAnniv);
-          vec3 glassCol = mix(refracted * tint * 1.08, refl * irid * 1.1, clamp(0.3 + fresnel * 0.68, 0.0, 0.94));
-
-          vec3 l1 = normalize(vec3(0.45 + uTilt.x * 0.45, 0.8 - uTilt.y * 0.35, 0.58));
-          vec3 l2 = normalize(vec3(-0.68, 0.36, 0.62));
-          float spec1 = pow(max(dot(n, normalize(l1 + viewDir)), 0.0), 56.0);
-          float spec2 = pow(max(dot(n, normalize(l2 + viewDir)), 0.0), 26.0);
-          glassCol += mix(vec3(1.0, 0.99, 1.0), vec3(1.0, 0.94, 0.82), uAnniv) * (spec1 * 0.96 + spec2 * 0.38) * (1.0 + uFlash * 0.45);
-
-          glassCol += irid * fresnel * (mix(0.34, 0.58, uAnniv) + uFlash * 0.28);
-
-          col = mix(bg, glassCol, smoothstep(0.0, 0.25, ndv + fresnel * 0.7) * 0.94);
-        }
-
-        col += causticBurst;
-
-        float centerGlow = exp(-dot(p, p) * 2.4);
-        col += mix(vec3(1.0, 0.96, 0.99), vec3(1.0, 0.78, 0.52), uAnniv) * centerGlow * (mix(0.04, 0.16, uAnniv) + uFlash * 0.08);
-
-        float vig = 1.0 - dot(p, p) * 0.16;
-        col *= clamp(vig, 0.82, 1.0);
+        // Gentle photographic edge vignette
+        float vig = 1.0 - dot(p, p) * 0.14;
+        col *= clamp(vig, 0.80, 1.0);
 
         gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
       }
