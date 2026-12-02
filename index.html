@@ -9,7 +9,7 @@
 <meta name="description" content="Yvonne — GF since August 2026." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,25,500;9..144,25,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   @property --rim-angle {
     syntax: "<angle>";
@@ -18,7 +18,7 @@
   }
 
   :root {
-    --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --in-oklab: ;
@@ -298,15 +298,6 @@
       linear-gradient(138deg var(--in-oklab), #fef8fb 0%, #f7e0ec 38%, #ecd0e3 72%, #e6c6df 100%);
   }
 
-  /* Subtle luxury inset crystal frame hairline */
-  .layer-frame {
-    inset: 3.4%;
-    border-radius: clamp(13px, 3vw, 18px);
-    border: 0.75px solid rgba(255, 255, 255, 0.56);
-    box-shadow: inset 0 0 0 0.5px rgba(124, 64, 98, 0.08);
-    z-index: 3;
-  }
-
   /* 2. Micro-Beadblasted Crystal-Pearl Grain */
   .layer-grain {
     opacity: 0.2;
@@ -357,17 +348,11 @@
     opacity: calc(0.14 + var(--off, 0) * 0.48 + var(--tap-flash, 0) * 0.4);
   }
 
-  /* 6. Dual-Layer Hidden Laser-Etched Micro-Hearts (front + back BELOW swipe strip only!) */
+  /* 6. Dual-Layer Hidden Laser-Etched Micro-Hearts */
   .layer-hearts,
   .layer-hearts--spec {
     background-repeat: repeat;
     background-size: 19%;
-  }
-
-  /* Back face hearts are clipped strictly below the magnetic swipe strip so hearts NEVER show on the strip */
-  .card-face--back .layer-hearts,
-  .card-face--back .layer-hearts--spec {
-    clip-path: inset(28% 0 0 0);
   }
 
   .layer-hearts {
@@ -525,7 +510,7 @@
 
   /* Live glare sweep + diamond star glint on the crystal heart */
   .crystal-heart__glint {
-    transform-origin: 18px 13px;
+    transform-origin: 16.5px 12.4px;
     opacity: calc(0.58 + var(--off, 0) * 0.36 + var(--tap-flash, 0) * 0.42);
     transform: rotate(calc(var(--spin, 24deg) * 0.7)) scale(calc(0.84 + var(--off, 0) * 0.28 + var(--tap-flash, 0) * 0.45));
   }
@@ -534,7 +519,7 @@
     opacity: calc(0.32 + var(--off, 0) * 0.48 + var(--tap-flash, 0) * 0.55);
   }
 
-  /* Luxury High-Contrast Didone Foil Typography */
+  /* Modern Upright Sculpted Serif Foil Typography */
   .identity {
     min-width: 0;
     padding-bottom: 1px;
@@ -542,15 +527,14 @@
 
   .identity-name {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 600;
+    font-style: normal;
+    font-weight: 500;
     font-optical-sizing: auto;
-    letter-spacing: -0.025em;
-    font-size: clamp(29px, 10.2cqw, 56px);
+    font-variation-settings: "SOFT" 25, "WONK" 0;
+    letter-spacing: -0.03em;
+    font-size: clamp(29px, 10cqw, 54px);
     line-height: 0.94;
-    padding-right: 0.08em;
     text-wrap: balance;
-    /* Sculpted rose-obsidian metallic foil ink with live light sheen */
     background-image: linear-gradient(
       112deg,
       #220e1a 0%,
@@ -577,22 +561,22 @@
     line-height: 1.1;
   }
 
-  /* Precision Crystal-Filtered Sapphire Portrait — Bottom-Aligned with Text! */
+  /* Precision Dark-Crystal Filtered Portrait — Bottom-Aligned with Text */
   .portrait-frame {
     position: relative;
     flex: none;
     width: 31.5%;
     aspect-ratio: 0.82;
-    align-self: flex-end; /* Horizontally aligned at the bottom with the text block */
+    align-self: flex-end;
     border-radius: clamp(13px, 3.2cqw, 18px);
     overflow: hidden;
-    background: #d9bfd2;
+    background: #2b1a2d;
     transform: translate3d(calc(var(--etch-x, 0px) * -1.4), calc(var(--etch-y, 0px) * -1.4), 0);
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.9),
-      0 0 0 1.8px rgba(186, 134, 174, 0.24),
-      calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 6px) 18px -4px rgba(68, 26, 52, 0.24),
-      0 1px 2px rgba(0, 0, 0, 0.1);
+      0 0 0 1px rgba(255, 255, 255, 0.84),
+      0 0 0 1.8px rgba(142, 92, 134, 0.28),
+      calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 6px) 18px -4px rgba(48, 16, 40, 0.34),
+      0 1px 2px rgba(0, 0, 0, 0.16);
   }
 
   .portrait-frame > * {
@@ -601,50 +585,41 @@
     pointer-events: none;
   }
 
-  /* Dreamy ethereal crystal-filtered base portrait */
+  /* Moody dark crystal-filtered portrait base */
   .portrait-img {
     background-image: url("yvonne.jpg");
     background-repeat: no-repeat;
     background-size: 124%;
     background-position: var(--tile-x, 50%) var(--tile-y, 26%);
-    filter: contrast(1.06) brightness(1.08) saturate(0.72) hue-rotate(-8deg);
+    filter: contrast(1.18) brightness(0.86) saturate(0.76) hue-rotate(-10deg);
   }
 
-  /* Translucent opalescent rose-diamond & ice-cyan crystal color filter */
+  /* Deep amethyst-rose & dark sapphire crystal color grade */
   .portrait-crystal-tone {
     background:
       linear-gradient(
-        142deg,
-        rgba(255, 206, 238, 0.56) 0%,
-        rgba(220, 204, 255, 0.36) 45%,
-        rgba(176, 232, 255, 0.44) 100%
+        148deg,
+        rgba(154, 72, 138, 0.56) 0%,
+        rgba(84, 62, 146, 0.52) 48%,
+        rgba(46, 98, 142, 0.52) 100%
       );
     mix-blend-mode: color;
-    opacity: 0.48;
+    opacity: 0.62;
   }
 
-  /* Faceted cut-crystal prismatic light planes across the portrait */
+  /* Dark-crystal prism refraction & jewel-depth shading */
   .portrait-crystal-facets {
     background:
       linear-gradient(
-        calc(125deg + var(--ry, 0deg) * 1.4),
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(255, 190, 234, 0.24) 24%,
-        transparent 46%,
-        rgba(176, 232, 255, 0.28) 68%,
-        rgba(224, 188, 255, 0.3) 86%,
-        rgba(255, 255, 255, 0.32) 100%
-      ),
-      conic-gradient(
-        from var(--spin, 24deg) at 30% 25%,
-        rgba(255, 255, 255, 0.22) 0deg,
-        rgba(255, 184, 228, 0.2) 85deg,
-        rgba(178, 236, 255, 0.22) 180deg,
-        rgba(222, 186, 255, 0.2) 275deg,
-        rgba(255, 255, 255, 0.22) 360deg
+        calc(128deg + var(--ry, 0deg) * 1.4),
+        rgba(255, 214, 244, 0.22) 0%,
+        rgba(124, 56, 114, 0.28) 32%,
+        rgba(38, 22, 58, 0.32) 60%,
+        rgba(128, 204, 255, 0.24) 84%,
+        rgba(220, 178, 255, 0.24) 100%
       );
-    mix-blend-mode: soft-light;
-    opacity: calc(0.68 + var(--off, 0) * 0.25 + var(--tap-flash, 0) * 0.25);
+    mix-blend-mode: multiply;
+    opacity: 0.56;
   }
 
   /* Moving specular crystal glass sweep on tilt & tap */
@@ -653,26 +628,26 @@
       var(--tap-angle, 124deg),
       transparent calc(var(--tap-sweep, -0.35) * 100% - 22%),
       rgba(255, 198, 238, 0.34) calc(var(--tap-sweep, -0.35) * 100% - 9%),
-      rgba(255, 255, 255, 0.76) calc(var(--tap-sweep, -0.35) * 100%),
-      rgba(178, 236, 255, 0.34) calc(var(--tap-sweep, -0.35) * 100% + 9%),
+      rgba(255, 255, 255, 0.78) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(174, 234, 255, 0.36) calc(var(--tap-sweep, -0.35) * 100% + 9%),
       transparent calc(var(--tap-sweep, -0.35) * 100% + 22%)
     );
     mix-blend-mode: screen;
-    opacity: calc(0.2 + var(--tap-flash, 0) * 0.8 + var(--off, 0) * 0.18);
+    opacity: calc(0.18 + var(--tap-flash, 0) * 0.82 + var(--off, 0) * 0.2);
   }
 
-  /* Beveled crystal glass rim glow */
+  /* Beveled dark-crystal glass rim & subtle shadow vignette */
   .portrait-rim {
     border-radius: inherit;
     background: radial-gradient(
       farthest-corner circle at var(--gx, 50%) var(--gy, 50%),
-      rgba(255, 255, 255, 0.34) 0%,
-      transparent 56%,
-      rgba(92, 42, 76, 0.16) 100%
+      rgba(255, 255, 255, 0.26) 0%,
+      transparent 52%,
+      rgba(28, 10, 32, 0.42) 100%
     );
     box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-      inset 0 2px 10px rgba(255, 224, 246, 0.32);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.68),
+      inset 0 2px 10px rgba(226, 184, 255, 0.26);
   }
 
   /* ===== Back Face (Opaque Holographic Swipe Strip + Prominent Sculpted Infinity Symbol) ===== */
@@ -755,42 +730,25 @@
 
   .back-title {
     font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(22px, 6.4cqw, 36px);
+    font-style: normal;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 25, "WONK" 0;
+    font-size: clamp(22px, 6.2cqw, 35px);
     line-height: 0.95;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--ink-primary);
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
   }
 
   .back-sub {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.48em;
     font-family: var(--font-mono);
     font-weight: 400;
-    font-size: clamp(8.5px, 2.2cqw, 11.5px);
+    font-size: clamp(9px, 2.25cqw, 12px);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-mono);
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
-  }
-
-  /* Sculpted, Prominent Infinity Symbol */
-  .back-infinity {
-    font-family: var(--font-display);
-    font-style: normal;
-    font-weight: 500;
-    font-size: clamp(20px, 5.4cqw, 31px);
-    line-height: 0.72;
-    letter-spacing: 0;
-    color: var(--ink-primary);
-    opacity: 0.86;
-    transform: translateY(-0.04em);
-    text-shadow:
-      0 1px 0 var(--ink-etch-hi),
-      0 0 calc(4px + var(--tap-flash, 0) * 8px) rgba(255, 255, 255, 0.7);
   }
 
   .back-right {
@@ -800,16 +758,8 @@
     gap: 0.35em;
   }
 
-  .back-crystal-heart {
+  .crystal-heart--back {
     width: clamp(22px, 5.8cqw, 32px);
-    aspect-ratio: 1.08 / 1;
-    filter: drop-shadow(0 1.5px 4px rgba(128, 66, 114, 0.22));
-  }
-
-  .back-crystal-heart svg {
-    display: block;
-    width: 100%;
-    height: 100%;
   }
 
   .back-serial {
@@ -870,80 +820,33 @@
           <div class="layer-tap-glare"></div>
           <div class="layer-tap-core"></div>
           <div class="layer-tap-spot"></div>
-          <div class="layer-frame"></div>
           <div class="layer-rim"></div>
           <div class="layer-chamfer"></div>
 
           <div class="front-layout">
             <div class="front-col">
-              <!-- Multi-Faceted Diamond-Crystal Heart Jewel -->
+              <!-- Smooth Iridescent Crystal-Gradient Heart (identical on front & back, zero facet lines) -->
               <div class="crystal-heart" aria-hidden="true">
                 <svg viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="dh-base" x1="4" y1="2" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="crystal-heart-grad" x1="3" y1="3" x2="41" y2="37" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#ffffff"/>
-                      <stop offset="24%" stop-color="#b8f0ff"/>
-                      <stop offset="52%" stop-color="#ffc2ea"/>
-                      <stop offset="78%" stop-color="#cfb8ff"/>
-                      <stop offset="100%" stop-color="#fff4d6"/>
+                      <stop offset="22%" stop-color="#9ee8ff"/>
+                      <stop offset="50%" stop-color="#ffb4e6"/>
+                      <stop offset="76%" stop-color="#bda6ff"/>
+                      <stop offset="100%" stop-color="#ffe7c2"/>
                     </linearGradient>
-                    <linearGradient id="dh-f1" x1="6" y1="4" x2="22" y2="18" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
-                      <stop offset="100%" stop-color="#9fe8ff" stop-opacity="0.72"/>
-                    </linearGradient>
-                    <linearGradient id="dh-f2" x1="22" y1="6" x2="40" y2="20" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#ffd2f0" stop-opacity="0.95"/>
-                      <stop offset="100%" stop-color="#b89cff" stop-opacity="0.78"/>
-                    </linearGradient>
-                    <linearGradient id="dh-f3" x1="8" y1="16" x2="22" y2="38" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#b4dcff" stop-opacity="0.88"/>
-                      <stop offset="100%" stop-color="#f2a6d8" stop-opacity="0.92"/>
-                    </linearGradient>
-                    <linearGradient id="dh-f4" x1="36" y1="16" x2="22" y2="38" gradientUnits="userSpaceOnUse">
+                    <radialGradient id="crystal-heart-sheen" cx="34%" cy="28%" r="58%">
                       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-                      <stop offset="55%" stop-color="#d4b8ff" stop-opacity="0.85"/>
-                      <stop offset="100%" stop-color="#98e6ff" stop-opacity="0.9"/>
-                    </linearGradient>
-                    <linearGradient id="dh-table" x1="12" y1="11" x2="32" y2="27" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-                      <stop offset="48%" stop-color="#e4f6ff" stop-opacity="0.65"/>
-                      <stop offset="100%" stop-color="#ffdbf2" stop-opacity="0.88"/>
-                    </linearGradient>
-                    <clipPath id="dh-clip">
-                      <path d="M22 37.5L5.5 21C1.8 17.2 1.8 10.6 5.8 6.8C9.6 3.2 15.8 3.6 19.6 7.8L22 10.5L24.4 7.8C28.2 3.6 34.4 3.2 38.2 6.8C42.2 10.6 42.2 17.2 38.5 21L22 37.5Z"/>
-                    </clipPath>
+                      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </radialGradient>
                   </defs>
-
-                  <g clip-path="url(#dh-clip)">
-                    <rect width="44" height="40" fill="url(#dh-base)"/>
-                    <!-- Faceted diamond crown & pavilion geometry -->
-                    <polygon points="22,10.5 11,4 2,14 14,19" fill="url(#dh-f1)"/>
-                    <polygon points="22,10.5 33,4 42,14 30,19" fill="url(#dh-f2)"/>
-                    <polygon points="2,14 14,19 22,37.5" fill="url(#dh-f3)"/>
-                    <polygon points="42,14 30,19 22,37.5" fill="url(#dh-f4)"/>
-                    <!-- Center table facet -->
-                    <polygon points="22,10.5 14,19 22,28 30,19" fill="url(#dh-table)"/>
-                    <polygon points="14,19 22,28 22,37.5" fill="#c4b2ff" fill-opacity="0.45"/>
-                    <polygon points="30,19 22,28 22,37.5" fill="#9ae8ff" fill-opacity="0.42"/>
-                    <!-- Crisp white facet ridge highlights -->
-                    <g stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.85">
-                      <line x1="22" y1="10.5" x2="14" y2="19"/>
-                      <line x1="22" y1="10.5" x2="30" y2="19"/>
-                      <line x1="14" y1="19" x2="22" y2="28"/>
-                      <line x1="30" y1="19" x2="22" y2="28"/>
-                      <line x1="22" y1="28" x2="22" y2="37.5"/>
-                      <line x1="2" y1="14" x2="14" y2="19"/>
-                      <line x1="42" y1="14" x2="30" y2="19"/>
-                    </g>
-                    <!-- Specular crystal sheen overlay -->
-                    <polygon class="crystal-heart__shine" points="8,4 24,4 12,34 0,26" fill="#ffffff" fill-opacity="0.48"/>
-                  </g>
-
-                  <!-- Outer crisp diamond rim -->
-                  <path d="M22 37.5L5.5 21C1.8 17.2 1.8 10.6 5.8 6.8C9.6 3.2 15.8 3.6 19.6 7.8L22 10.5L24.4 7.8C28.2 3.6 34.4 3.2 38.2 6.8C42.2 10.6 42.2 17.2 38.5 21L22 37.5Z"
-                        stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.94"/>
-                  <!-- Live 4-point glaring diamond star sparkle -->
-                  <path class="crystal-heart__glint" d="M18 3.5L19.1 11.4L27 12.5L19.1 13.6L18 21.5L16.9 13.6L9 12.5L16.9 11.4L18 3.5Z" fill="#ffffff"/>
+                  <path d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
+                        fill="url(#crystal-heart-grad)"/>
+                  <path class="crystal-heart__shine" d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
+                        fill="url(#crystal-heart-sheen)"/>
+                  <path class="crystal-heart__glint" d="M16.5 4.5L17.5 11.4L24.4 12.4L17.5 13.4L16.5 20.3L15.5 13.4L8.6 12.4L15.5 11.4L16.5 4.5Z" fill="#ffffff"/>
                 </svg>
               </div>
 
@@ -953,7 +856,7 @@
               </div>
             </div>
 
-            <!-- Bottom-Aligned Crystal-Filtered Portrait -->
+            <!-- Bottom-Aligned Dark-Crystal Filtered Portrait -->
             <div class="portrait-frame" aria-hidden="true">
               <div class="portrait-img"></div>
               <div class="portrait-crystal-tone"></div>
@@ -977,7 +880,6 @@
           <div class="layer-tap-glare"></div>
           <div class="layer-tap-core"></div>
           <div class="layer-tap-spot"></div>
-          <div class="layer-frame"></div>
           <div class="layer-rim"></div>
           <div class="layer-chamfer"></div>
 
@@ -987,18 +889,31 @@
             <div class="back-footer">
               <div class="back-engraving">
                 <span class="back-title">Yvonne</span>
-                <span class="back-sub">
-                  <span>August 2026 &mdash;</span>
-                  <span class="back-infinity">&infin;</span>
-                </span>
+                <span class="back-sub">August 2026 &mdash; &infin;</span>
               </div>
 
               <div class="back-right">
-                <div class="back-crystal-heart">
+                <div class="crystal-heart crystal-heart--back">
                   <svg viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 37.5L5.5 21C1.8 17.2 1.8 10.6 5.8 6.8C9.6 3.2 15.8 3.6 19.6 7.8L22 10.5L24.4 7.8C28.2 3.6 34.4 3.2 38.2 6.8C42.2 10.6 42.2 17.2 38.5 21L22 37.5Z"
-                          fill="url(#dh-base)" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.92"/>
-                    <polygon points="22,10.5 14,19 22,28 30,19" fill="#ffffff" fill-opacity="0.52"/>
+                    <defs>
+                      <linearGradient id="crystal-heart-grad-b" x1="3" y1="3" x2="41" y2="37" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="22%" stop-color="#9ee8ff"/>
+                        <stop offset="50%" stop-color="#ffb4e6"/>
+                        <stop offset="76%" stop-color="#bda6ff"/>
+                        <stop offset="100%" stop-color="#ffe7c2"/>
+                      </linearGradient>
+                      <radialGradient id="crystal-heart-sheen-b" cx="34%" cy="28%" r="58%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                        <stop offset="45%" stop-color="#ffffff" stop-opacity="0.18"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <path d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
+                          fill="url(#crystal-heart-grad-b)"/>
+                    <path class="crystal-heart__shine" d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
+                          fill="url(#crystal-heart-sheen-b)"/>
+                    <path class="crystal-heart__glint" d="M16.5 4.5L17.5 11.4L24.4 12.4L17.5 13.4L16.5 20.3L15.5 13.4L8.6 12.4L15.5 11.4L16.5 4.5Z" fill="#ffffff"/>
                   </svg>
                 </div>
                 <span class="back-serial">01 / 01</span>
