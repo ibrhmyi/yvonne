@@ -3,616 +3,2283 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Yvonne — Holo Card</title>
-<meta name="description" content="An identity card for Yvonne, girlfriend since August 2026. Tilt it and the foil catches the light, the hearts come up on the side you turned, and the photo flips its colours." />
+<meta name="theme-color" content="#160711" />
+<title>Yvonne</title>
+<meta name="description" content="Yvonne — GF since August 2026." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-  :root { --font-mori: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100dvh;
-    font-family: var(--font-mori);
-    padding: 24px;
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --in-oklab: ;
+    --in-oklch: ;
+    --target-size: 36px;
+
+    /* Dynamic theme tokens (updated by JS when switching foil finishes) */
+    --bg-fallback-1: #1a0814;
+    --bg-fallback-2: #2d0f23;
+    --bg-fallback-3: #0f050c;
+    --aura-1: rgba(255, 166, 210, 0.58);
+    --aura-2: rgba(255, 222, 240, 0.45);
+    --aura-3: rgba(168, 126, 255, 0.36);
+    --ink-primary: #4c112d;
+    --ink-secondary: rgba(76, 17, 45, 0.78);
+    --ink-micro: rgba(76, 17, 45, 0.54);
+    --ink-highlight: rgba(255, 255, 255, 0.58);
+    --ink-shadow: rgba(76, 17, 45, 0.24);
+    --card-border-tint: rgba(255, 255, 255, 0.48);
+    --dock-bg: rgba(28, 12, 22, 0.42);
+    --dock-border: rgba(255, 225, 240, 0.2);
+    --dock-ink: rgba(255, 240, 248, 0.9);
+    --focus-ring: #ffd6ec;
   }
-  .stage { width: min(92vw, 880px); position: relative; z-index: 1; }
-  .ascii-bg {
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --in-oklab: in oklab;
+      --in-oklch: in oklch;
+    }
+  }
+
+  @media (pointer: coarse) {
+    :root { --target-size: 44px; }
+  }
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    height: 100%;
+    background: var(--bg-fallback-3);
+    color: var(--dock-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* ===== Ambient WebGL Liquid Silk + 3D Particle Layers ===== */
+  .backdrop {
     position: fixed;
     inset: 0;
-    margin: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
-    line-height: 15px;
-    color: #000;
-    opacity: 0.25;
-    filter: blur(1px);
-    pointer-events: none;
     z-index: 0;
-    user-select: none;
-    -webkit-user-select: none;
+    overflow: clip;
+    background:
+      radial-gradient(ellipse 85% 75% at 24% 22% var(--in-oklab), var(--bg-fallback-2), transparent 70%),
+      radial-gradient(ellipse 80% 70% at 78% 78% var(--in-oklab), var(--bg-fallback-1), transparent 72%),
+      var(--bg-fallback-3);
+    transition: background 900ms ease;
   }
-  @media (max-width: 640px) {
-    html, body { overflow-x: hidden; }
-    body { padding: 12px; min-height: 100dvh; overflow-y: auto; }
-    .stage { width: 100%; }
-    .host { touch-action: none; aspect-ratio: auto; width: 100%; overflow: visible; padding: 16px 0; min-height: calc(100dvh - 24px); display: flex; align-items: center; justify-content: center; }
-    .holo-card { width: min(100%, calc((100dvh - 96px) * 1.55)) !important; max-width: 100%; height: auto !important; max-height: calc(100dvh - 96px) !important; aspect-ratio: 1.55; }
-    .holo-name { font-size: clamp(14px, 5.5cqw, 26px); }
-    .holo-since { font-size: clamp(11px, 3.4cqw, 20px); }
-  }
-  .host {
-    position: relative;
-    display: flex;
-    aspect-ratio: 1344 / 620;
+
+  #silk-canvas,
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  #silk-canvas {
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #silk-canvas.ready { opacity: 1; }
+
+  #fx-canvas {
+    z-index: 4;
+  }
+
+  /* Subtle vignette for gallery spotlight focus */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 78% 72% at 50% 48%,
+      transparent 35%,
+      rgba(6, 2, 8, 0.42) 100%
+    );
+  }
+
+  /* ===== Main Stage ===== */
+  .app {
+    position: relative;
+    z-index: 2;
+    min-height: 100dvh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    justify-items: center;
+    padding-top: max(16px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    border-radius: 12px;
+    touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-    perspective: 1100px;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
   }
 
-  /* ===== Card (recovered from arlan.me/vault/holo) ===== */
-  .holo-card{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 1px 2px #10162824,0 18px 40px -18px #10162866;container-type:inline-size}
-  .holo-card>*{border-radius:inherit;pointer-events:none;position:absolute;inset:0}
-  .holo-body{background-image:var(--body-grad)}
-  .holo-pattern,.holo-pattern--lit{opacity:var(--reveal,0);background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M14%2026c-6-7.5-1-15.5%204.8-14.2%202.8.6%204.4%203%205.1%204.6%201-1.7%202.9-4%206-3.8%206.3.4%208.8%209%201.4%2015-3.3%202.7-6.4%204.6-8%206-1.7-1.5-5.5-4.6-9.3-7.6z%27%20transform%3D%27rotate%28-10%2025%2022%29%27%2F%3E%20%3Cpath%20d%3D%27M74%2018c-5.2-6.6-.6-13.6%204.6-12.3%202.5.6%203.9%202.7%204.5%204.2.9-1.5%202.7-3.5%205.4-3.2%205.6.6%207.6%208%20.9%2013.2-3%202.3-5.7%204-7.1%205.2-1.5-1.3-5-4-8.3-7.1z%27%20transform%3D%27rotate%2814%2084%2015%29%27%2F%3E%20%3Cpath%20d%3D%27M44%2066c-7-8.6-1.4-17.8%205.4-16.2%203.2.7%205%203.4%205.8%205.2%201.1-1.9%203.3-4.5%206.8-4.3%207.2.5%2010%2010.3%201.6%2017.2-3.8%203.1-7.3%205.3-9.1%206.9-1.9-1.7-6.3-5.3-10.5-8.8z%27%20transform%3D%27rotate%28-5%2055%2060%29%27%2F%3E%20%3Cpath%20d%3D%27M96%2074c-5.6-6.9-1-14.2%204.4-12.9%202.6.6%204%202.9%204.7%204.4%201-1.6%202.8-3.7%205.5-3.4%205.8.6%208%208.4%201.1%2013.8-3.1%202.4-5.9%204.2-7.3%205.4-1.6-1.3-5.2-4.2-8.4-7.3z%27%20transform%3D%27rotate%288%20105%2070%29%27%2F%3E%20%3Cpath%20d%3D%27M18%2096c-6.4-7.9-1.2-16.2%205-14.7%202.9.7%204.6%203.2%205.3%204.8%201.1-1.7%203.1-4.1%206.2-3.8%206.6.5%209.1%209.4%201.3%2015.7-3.5%202.8-6.7%204.8-8.4%206.2-1.8-1.6-5.8-4.9-9.4-8.2z%27%20transform%3D%27rotate%28-14%2029%2092%29%27%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E);background-repeat:repeat;background-size:21%}
-  .holo-pattern{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), #000 12%, #00000080 46%, transparent 62%);mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), #000 12%, #00000080 46%, transparent 62%);-webkit-mask-composite:source-in;mask-composite:intersect;background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%20%3Cg%20fill%3D%27none%27%20stroke%3D%27%23571034%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%20%3Cpath%20d%3D%27M14%2026c-6-7.5-1-15.5%204.8-14.2%202.8.6%204.4%203%205.1%204.6%201-1.7%202.9-4%206-3.8%206.3.4%208.8%209%201.4%2015-3.3%202.7-6.4%204.6-8%206-1.7-1.5-5.5-4.6-9.3-7.6z%27%20transform%3D%27rotate%28-10%2025%2022%29%27%2F%3E%20%3Cpath%20d%3D%27M74%2018c-5.2-6.6-.6-13.6%204.6-12.3%202.5.6%203.9%202.7%204.5%204.2.9-1.5%202.7-3.5%205.4-3.2%205.6.6%207.6%208%20.9%2013.2-3%202.3-5.7%204-7.1%205.2-1.5-1.3-5-4-8.3-7.1z%27%20transform%3D%27rotate%2814%2084%2015%29%27%2F%3E%20%3Cpath%20d%3D%27M44%2066c-7-8.6-1.4-17.8%205.4-16.2%203.2.7%205%203.4%205.8%205.2%201.1-1.9%203.3-4.5%206.8-4.3%207.2.5%2010%2010.3%201.6%2017.2-3.8%203.1-7.3%205.3-9.1%206.9-1.9-1.7-6.3-5.3-10.5-8.8z%27%20transform%3D%27rotate%28-5%2055%2060%29%27%2F%3E%20%3Cpath%20d%3D%27M96%2074c-5.6-6.9-1-14.2%204.4-12.9%202.6.6%204%202.9%204.7%204.4%201-1.6%202.8-3.7%205.5-3.4%205.8.6%208%208.4%201.1%2013.8-3.1%202.4-5.9%204.2-7.3%205.4-1.6-1.3-5.2-4.2-8.4-7.3z%27%20transform%3D%27rotate%288%20105%2070%29%27%2F%3E%20%3Cpath%20d%3D%27M18%2096c-6.4-7.9-1.2-16.2%205-14.7%202.9.7%204.6%203.2%205.3%204.8%201.1-1.7%203.1-4.1%206.2-3.8%206.6.5%209.1%209.4%201.3%2015.7-3.5%202.8-6.7%204.8-8.4%206.2-1.8-1.6-5.8-4.9-9.4-8.2z%27%20transform%3D%27rotate%28-14%2029%2092%29%27%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E)}
-  .holo-pattern--lit{mix-blend-mode:screen;opacity:calc(var(--reveal,0) * .85);-webkit-mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), transparent 38%, #00000080 54%, #000 88%);mask-image:radial-gradient(ellipse 82% 96% at var(--reveal-x,50%) var(--reveal-y,50%), #000 0%, #000c 38%, transparent 76%), linear-gradient(var(--reveal-angle,90deg), transparent 38%, #00000080 54%, #000 88%);-webkit-mask-composite:source-in;mask-composite:intersect}
-  .holo-foil,.holo-foil--b,.holo-foil--c{background-repeat:repeat}
-  .holo-foil{background-image:var(--l1-img,none);background-size:var(--l1-size,400% 400%);background-position:var(--l1-x,50%) var(--l1-y,50%);background-blend-mode:var(--l1-bgblend,normal);mix-blend-mode:var(--l1-blend,overlay);filter:var(--l1-filter,none);opacity:var(--l1-o,0)}
-  .holo-foil--b{background-image:var(--l2-img,none);background-size:var(--l2-size,300% 300%);background-position:var(--l2-x,50%) var(--l2-y,50%);background-blend-mode:var(--l2-bgblend,normal);mix-blend-mode:var(--l2-blend,overlay);filter:var(--l2-filter,none);opacity:var(--l2-o,0)}
-  .holo-foil--c{background-image:var(--l3-img,none);background-size:var(--l3-size,200% 200%);background-position:var(--l3-x,50%) var(--l3-y,50%);background-blend-mode:var(--l3-bgblend,normal);mix-blend-mode:var(--l3-blend,overlay);filter:var(--l3-filter,none);opacity:var(--l3-o,0)}
-  [data-holo-lite] .holo-foil--c{opacity:calc(var(--l3-o,0) * .5)}
-  .holo-glare{background-image:radial-gradient(farthest-corner circle at var(--gx,50%) var(--gy,50%), #ffffffbf 10%, #ffffff8c 20%, #00000080 120%);mix-blend-mode:overlay;opacity:calc(var(--glare-o,.55) * (.93 + var(--breath,.5) * .07))}
-  .holo-sheen{box-shadow:inset 0 1px 0 rgba(255, 255, 255, calc(var(--edge-t,0) * .55 + .1)), inset 0 -1px 0 rgba(255, 255, 255, calc(var(--edge-b,0) * .5 + .06)), inset 1px 0 0 rgba(255, 255, 255, calc(var(--edge-l,0) * .5 + .06)), inset -1px 0 0 rgba(255, 255, 255, calc(var(--edge-r,0) * .5 + .06)), inset 0 -2px 4px rgba(90, 20, 55, calc(var(--edge-t,0) * .09)), inset 0 2px 4px rgba(90, 20, 55, calc(var(--edge-b,0) * .09)), inset 0 0 0 1px #ffffff24}
-  .holo-spot{background:radial-gradient(ellipse 130% 110% at var(--gx,50%) var(--gy,50%), #ffffff57 0%, #fff4fc24 38%, transparent 74%);mix-blend-mode:soft-light;opacity:calc(var(--spot,0) * .55)}
-  .holo-smear{background:linear-gradient(var(--smear-angle,0deg), transparent 26%, #ffffff4d 50%, transparent 74%);background-size:260% 260%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:soft-light;opacity:calc(var(--smear,0) * .3)}
-  .holo-noise{mix-blend-mode:overlay;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23p)' opacity='.5'/%3E%3C/svg%3E");background-size:26%}
-  .holo-content{z-index:2;isolation:isolate;color:#6b1a3d;justify-content:space-between;align-items:flex-start;gap:4%;padding:7% 7% 6%;display:flex}
-  .holo-text{min-width:0}
-  .holo-name,.holo-since{font-family:var(--font-mori);font-weight:600}
-  .holo-name{letter-spacing:-.015em;text-shadow:var(--emboss-x,0) var(--emboss-y,0) 0 #ffffff57, calc(var(--emboss-x,0) * -1) calc(var(--emboss-y,0) * -1) 1px #6e1e462b;font-size:clamp(13px,4.2cqw,34px);line-height:1.15}
-  .holo-since{color:#6b1a3db8;text-shadow:0 1px #fff6;margin-top:.2em;font-size:clamp(10px,2.7cqw,22px);font-weight:600;line-height:1.25}
-  .holo-tile{aspect-ratio:.86;background:var(--tile-dark,#8e3a63);width:27%;box-shadow:calc(var(--emboss-x,0) * -1.5) calc(var(--emboss-y,0) * -1.5 + 2px) 3px #7828502e, calc(var(--emboss-x,0) * -3) calc(var(--emboss-y,0) * -3 + 8px) 18px -8px #78285057, 0 0 0 1px #ffffff80 inset;transform:translate(calc(var(--emboss-x,0) * -1.1), calc(var(--emboss-y,0) * -1.1));border-radius:14px;flex:none;align-self:flex-end;position:relative;overflow:hidden}
-  .holo-tile>*{pointer-events:none;position:absolute;inset:0}
-  .holo-tile__photo,.holo-tile__photo--neg{background-image:var(--tile-src);background-repeat:no-repeat;background-size:132%;background-position:var(--tile-x,50%) 32%}
-  .holo-tile__photo{filter:grayscale()contrast(1.18)brightness(1.16)}
-  .holo-tile__photo--neg{filter:grayscale(1) contrast(1.42) brightness(.92) invert(1) sepia(.55) hue-rotate(var(--tile-hue,190deg)) saturate(2.1);-webkit-mask-image:linear-gradient(var(--tile-sweep-angle,90deg), #000 calc(var(--tile-invert,0) * 210% - 78%), #000000fa calc(var(--tile-invert,0) * 210% - 64%), #000000e8 calc(var(--tile-invert,0) * 210% - 50%), #000000bf calc(var(--tile-invert,0) * 210% - 36%), #00000080 calc(var(--tile-invert,0) * 210% - 22%), #00000040 calc(var(--tile-invert,0) * 210% - 8%), #00000017 calc(var(--tile-invert,0) * 210% + 6%), #00000005 calc(var(--tile-invert,0) * 210% + 20%), transparent calc(var(--tile-invert,0) * 210% + 34%));mask-image:linear-gradient(var(--tile-sweep-angle,90deg), #000 calc(var(--tile-invert,0) * 210% - 78%), #000000fa calc(var(--tile-invert,0) * 210% - 64%), #000000e8 calc(var(--tile-invert,0) * 210% - 50%), #000000bf calc(var(--tile-invert,0) * 210% - 36%), #00000080 calc(var(--tile-invert,0) * 210% - 22%), #00000040 calc(var(--tile-invert,0) * 210% - 8%), #00000017 calc(var(--tile-invert,0) * 210% + 6%), #00000005 calc(var(--tile-invert,0) * 210% + 20%), transparent calc(var(--tile-invert,0) * 210% + 34%));opacity:.94}
-  .holo-tile__grain{mix-blend-mode:overlay;opacity:.34;background-image:repeating-linear-gradient(63deg,#ffffff29 0,#fff0 1px,#00000021 2px,#fff0 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");background-size:auto,42%}
-  .holo-tile__wear{mix-blend-mode:soft-light;opacity:calc(.28 + var(--tile-invert,0) * .4);background-image:repeating-linear-gradient(28deg,#0000 0 9px,#ffffff17 9px 10px,#0000 10px 23px,#ffffff0d 23px 24px,#0000 24px 51px)}
-  .holo-tile__vignette{background:radial-gradient(78% 74% at 50% 42%,#0000 40%,#501e3c29 78%,#501e3c57 100%)}
-  .holo-tile__duo{background-image:linear-gradient(160deg, var(--tile-dark,#d81f6a), var(--tile-light,#6bb8dd));mix-blend-mode:color}
-  .holo-tile__tone{background-image:linear-gradient(160deg, var(--tile-dark,#d81f6a), var(--tile-light,#6bb8dd));mix-blend-mode:soft-light;opacity:.9}
-  .holo-tile__foil{background-image:repeating-linear-gradient(98deg,#ff8985 0%,#ffee70 3%,#b0ff70 6%,#8ffff8 9%,#8aa1ff 12%,#dc85ff 15%,#ff8985 18%);background-size:300% 300%;background-position:var(--tile-x,50%) calc(var(--tile-invert,0) * 100%);mix-blend-mode:color-dodge;filter:contrast(1.7)saturate(.85);opacity:calc(var(--tile-invert,0) * .5)}
-  .holo-tile__gloss{background-image:radial-gradient(farthest-corner circle at var(--gx,50%) var(--gy,50%), #ffffff42 0%, #ffffff0f 50%, #3c142d29 110%);mix-blend-mode:soft-light;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff57}
+  /* Entrance float container */
+  .card-entrance {
+    position: relative;
+    width: min(92vw, 560px);
+    aspect-ratio: 1.56 / 1;
+    max-height: calc(100dvh - 170px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+    transition:
+      opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
+  @media (max-height: 540px) {
+    .card-entrance {
+      width: min(86vw, calc((100dvh - 124px) * 1.56));
+    }
+  }
+
+  .card-entrance.entered {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Dynamic tilt-reactive caustic floor glow behind the card */
+  .card-aura {
+    position: absolute;
+    inset: -14%;
+    border-radius: 36px;
+    pointer-events: none;
+    z-index: -2;
+    background:
+      radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), var(--aura-2) 0%, transparent 56%),
+      radial-gradient(ellipse 75% 65% at 32% 38%, var(--aura-1) 0%, transparent 66%),
+      radial-gradient(ellipse 70% 65% at 72% 68%, var(--aura-3) 0%, transparent 68%);
+    filter: blur(36px) saturate(1.35);
+    opacity: calc(0.5 + var(--off, 0) * 0.32 + var(--tap-flash, 0) * 0.42);
+    transform:
+      translate3d(calc(var(--tx, 0) * -22px), calc(var(--ty, 0) * -18px + 18px), -80px)
+      scale(calc(0.94 + var(--tap-flash, 0) * 0.14));
+    will-change: transform, opacity;
+  }
+
+  /* Real-time floating shadow plate */
+  .card-shadow {
+    position: absolute;
+    inset: 4% 3% -4%;
+    border-radius: 26px;
+    pointer-events: none;
+    z-index: -1;
+    background: rgba(6, 2, 10, 0.62);
+    filter: blur(28px);
+    opacity: calc(0.68 - var(--press, 0) * 0.22);
+    transform:
+      translate3d(calc(var(--tx, 0) * -18px), calc(var(--ty, 0) * -14px + 22px), -60px)
+      scale(calc(0.94 - var(--press, 0) * 0.04));
+    will-change: transform, opacity;
+  }
+
+  /* ===== 3D Interactive Card Shell ===== */
+  .holo-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: clamp(18px, 4.2vw, 26px);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    outline: none;
+    transform:
+      translate3d(0, calc(var(--float-y, 0px)), calc(var(--lift-z, 0px) - var(--press, 0) * 18px))
+      rotateX(var(--rx, 0deg))
+      rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg)))
+      scale(calc(1 - var(--press, 0) * 0.022));
+    will-change: transform;
+  }
+
+  .holo-shell:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 8px;
+  }
+
+  /* Subtle milled metallic edge thickness layers for 3D flip realism */
+  .card-slab {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(255, 196, 224, 0.35) 35%,
+      rgba(120, 76, 118, 0.55) 70%,
+      rgba(255, 240, 250, 0.68) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.36);
+  }
+  .card-slab--1 { transform: translateZ(0px); }
+  .card-slab--2 { transform: translateZ(-1px); opacity: 0.72; }
+
+  /* ===== Shared Card Face ===== */
+  .holo-face {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    container-type: inline-size;
+    isolation: isolate;
+    box-shadow:
+      0 1px 2px rgba(10, 6, 16, 0.35),
+      0 22px 48px -18px rgba(8, 4, 16, 0.65),
+      0 0 0 1px var(--card-border-tint);
+  }
+
+  .holo-face--front {
+    transform: translateZ(2.5px);
+  }
+
+  .holo-face--back {
+    transform: rotateY(180deg) translateZ(2.5px);
+  }
+
+  .holo-face > * {
+    border-radius: inherit;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Base iridescent body */
+  .holo-body {
+    background-color: var(--body-base, #e88bb8);
+    background-image: var(--body-grad);
+    transition: background-color 500ms ease, background-image 500ms ease;
+  }
+
+  /* Subtle guilloché luxury micro-wave engraving */
+  .holo-guilloche {
+    opacity: calc(0.14 + var(--off, 0) * 0.24 + var(--tap-flash, 0) * 0.28);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.75' opacity='0.75'%3E%3Cpath d='M0 30 Q 25 6 50 30 T 100 30 T 150 30 T 200 30'/%3E%3Cpath d='M0 30 Q 25 54 50 30 T 100 30 T 150 30 T 200 30'/%3E%3Cpath d='M0 20 Q 25 0 50 20 T 100 20 T 150 20 T 200 20' opacity='0.5'/%3E%3Cpath d='M0 40 Q 25 60 50 40 T 100 40 T 150 40 T 200 40' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 38%;
+    background-position: calc(var(--l1-x, 50%) * 0.45) calc(var(--l1-y, 50%) * 0.45);
+  }
+
+  /* Hidden hearts foil pattern (multiply shadow + screen highlight) */
+  .holo-pattern,
+  .holo-pattern--lit {
+    opacity: var(--reveal, 0);
+    background-repeat: repeat;
+    background-size: 21%;
+  }
+
+  .holo-pattern {
+    mix-blend-mode: multiply;
+    -webkit-mask-image:
+      radial-gradient(ellipse 84% 96% at var(--reveal-x, 50%) var(--reveal-y, 50%), #000 0%, rgba(0, 0, 0, 0.8) 42%, transparent 78%),
+      linear-gradient(var(--reveal-angle, 90deg), #000 12%, rgba(0, 0, 0, 0.52) 48%, transparent 66%);
+    mask-image:
+      radial-gradient(ellipse 84% 96% at var(--reveal-x, 50%) var(--reveal-y, 50%), #000 0%, rgba(0, 0, 0, 0.8) 42%, transparent 78%),
+      linear-gradient(var(--reveal-angle, 90deg), #000 12%, rgba(0, 0, 0, 0.52) 48%, transparent 66%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23571034' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 26c-6-7.5-1-15.5 4.8-14.2 2.8.6 4.4 3 5.1 4.6 1-1.7 2.9-4 6-3.8 6.3.4 8.8 9 1.4 15-3.3 2.7-6.4 4.6-8 6-1.7-1.5-5.5-4.6-9.3-7.6z' transform='rotate(-10 25 22)'/%3E%3Cpath d='M74 18c-5.2-6.6-.6-13.6 4.6-12.3 2.5.6 3.9 2.7 4.5 4.2.9-1.5 2.7-3.5 5.4-3.2 5.6.6 7.6 8 .9 13.2-3 2.3-5.7 4-7.1 5.2-1.5-1.3-5-4-8.3-7.1z' transform='rotate(14 84 15)'/%3E%3Cpath d='M44 66c-7-8.6-1.4-17.8 5.4-16.2 3.2.7 5 3.4 5.8 5.2 1.1-1.9 3.3-4.5 6.8-4.3 7.2.5 10 10.3 1.6 17.2-3.8 3.1-7.3 5.3-9.1 6.9-1.9-1.7-6.3-5.3-10.5-8.8z' transform='rotate(-5 55 60)'/%3E%3Cpath d='M96 74c-5.6-6.9-1-14.2 4.4-12.9 2.6.6 4 2.9 4.7 4.4 1-1.6 2.8-3.7 5.5-3.4 5.8.6 8 8.4 1.1 13.8-3.1 2.4-5.9 4.2-7.3 5.4-1.6-1.3-5.2-4.2-8.4-7.3z' transform='rotate(8 105 70)'/%3E%3Cpath d='M18 96c-6.4-7.9-1.2-16.2 5-14.7 2.9.7 4.6 3.2 5.3 4.8 1.1-1.7 3.1-4.1 6.2-3.8 6.6.5 9.1 9.4 1.3 15.7-3.5 2.8-6.7 4.8-8.4 6.2-1.8-1.6-5.8-4.9-9.4-8.2z' transform='rotate(-14 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .holo-pattern--lit {
+    mix-blend-mode: screen;
+    opacity: calc(var(--reveal, 0) * 0.95);
+    -webkit-mask-image:
+      radial-gradient(ellipse 84% 96% at var(--reveal-x, 50%) var(--reveal-y, 50%), #000 0%, rgba(0, 0, 0, 0.8) 42%, transparent 78%),
+      linear-gradient(var(--reveal-angle, 90deg), transparent 34%, rgba(0, 0, 0, 0.55) 54%, #000 88%);
+    mask-image:
+      radial-gradient(ellipse 84% 96% at var(--reveal-x, 50%) var(--reveal-y, 50%), #000 0%, rgba(0, 0, 0, 0.8) 42%, transparent 78%),
+      linear-gradient(var(--reveal-angle, 90deg), transparent 34%, rgba(0, 0, 0, 0.55) 54%, #000 88%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 26c-6-7.5-1-15.5 4.8-14.2 2.8.6 4.4 3 5.1 4.6 1-1.7 2.9-4 6-3.8 6.3.4 8.8 9 1.4 15-3.3 2.7-6.4 4.6-8 6-1.7-1.5-5.5-4.6-9.3-7.6z' transform='rotate(-10 25 22)'/%3E%3Cpath d='M74 18c-5.2-6.6-.6-13.6 4.6-12.3 2.5.6 3.9 2.7 4.5 4.2.9-1.5 2.7-3.5 5.4-3.2 5.6.6 7.6 8 .9 13.2-3 2.3-5.7 4-7.1 5.2-1.5-1.3-5-4-8.3-7.1z' transform='rotate(14 84 15)'/%3E%3Cpath d='M44 66c-7-8.6-1.4-17.8 5.4-16.2 3.2.7 5 3.4 5.8 5.2 1.1-1.9 3.3-4.5 6.8-4.3 7.2.5 10 10.3 1.6 17.2-3.8 3.1-7.3 5.3-9.1 6.9-1.9-1.7-6.3-5.3-10.5-8.8z' transform='rotate(-5 55 60)'/%3E%3Cpath d='M96 74c-5.6-6.9-1-14.2 4.4-12.9 2.6.6 4 2.9 4.7 4.4 1-1.6 2.8-3.7 5.5-3.4 5.8.6 8 8.4 1.1 13.8-3.1 2.4-5.9 4.2-7.3 5.4-1.6-1.3-5.2-4.2-8.4-7.3z' transform='rotate(8 105 70)'/%3E%3Cpath d='M18 96c-6.4-7.9-1.2-16.2 5-14.7 2.9.7 4.6 3.2 5.3 4.8 1.1-1.7 3.1-4.1 6.2-3.8 6.6.5 9.1 9.4 1.3 15.7-3.5 2.8-6.7 4.8-8.4 6.2-1.8-1.6-5.8-4.9-9.4-8.2z' transform='rotate(-14 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Multi-layer parallax rainbow foil */
+  .holo-foil,
+  .holo-foil--b,
+  .holo-foil--c {
+    background-repeat: repeat;
+  }
+
+  .holo-foil {
+    background-image: var(--l1-img, none);
+    background-size: var(--l1-size, 380% 380%);
+    background-position: var(--l1-x, 50%) var(--l1-y, 50%);
+    mix-blend-mode: var(--l1-blend, overlay);
+    filter: var(--l1-filter, none);
+    opacity: var(--l1-o, 0);
+  }
+
+  .holo-foil--b {
+    background-image: var(--l2-img, none);
+    background-size: var(--l2-size, 300% 300%);
+    background-position: var(--l2-x, 50%) var(--l2-y, 50%);
+    mix-blend-mode: var(--l2-blend, color-dodge);
+    filter: var(--l2-filter, none);
+    opacity: var(--l2-o, 0);
+  }
+
+  .holo-foil--c {
+    background-image: var(--l3-img, none);
+    background-size: var(--l3-size, auto);
+    background-position: var(--l3-x, 50%) var(--l3-y, 50%);
+    mix-blend-mode: var(--l3-blend, overlay);
+    filter: var(--l3-filter, none);
+    opacity: var(--l3-o, 0);
+  }
+
+  /* Specular spotlight, motion smear, and micro-sparkle grain */
+  .holo-smear {
+    background: linear-gradient(var(--smear-angle, 115deg), transparent 24%, rgba(255, 255, 255, 0.48) 50%, transparent 76%);
+    background-size: 260% 260%;
+    background-position: var(--gx, 50%) var(--gy, 50%);
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--smear, 0) * 0.45);
+  }
+
+  .holo-spot {
+    background: radial-gradient(ellipse 130% 110% at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.56) 0%, rgba(255, 240, 252, 0.22) 40%, transparent 74%);
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--spot, 0) * 0.65);
+  }
+
+  .holo-noise {
+    mix-blend-mode: overlay;
+    opacity: 0.14;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23p)' opacity='.5'/%3E%3C/svg%3E");
+    background-size: 26%;
+  }
+
+  /* Primary specular glare (responds to tilt, drag, gyro, AND tap impulses!) */
+  .holo-glare {
+    background-image: radial-gradient(
+      farthest-corner circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 240, 250, 0.34) 16%,
+      rgba(255, 210, 240, 0.08) 38%,
+      rgba(12, 4, 22, 0.34) 120%
+    );
+    mix-blend-mode: overlay;
+    opacity: calc((var(--glare-o, 0.52) + var(--tap-flash, 0) * 0.28) * (0.94 + var(--breath, 0.5) * 0.06));
+  }
+
+  /* Dedicated Tap-to-Glare Sweeping Prism Knife + Expanding Liquid Ring */
+  .holo-tap-sweep {
+    background:
+      linear-gradient(
+        var(--tap-sweep-angle, 122deg),
+        transparent calc(var(--tap-sweep, -0.4) * 100% - 14%),
+        rgba(255, 168, 226, 0.32) calc(var(--tap-sweep, -0.4) * 100% - 6%),
+        rgba(255, 255, 255, 0.94) calc(var(--tap-sweep, -0.4) * 100%),
+        rgba(148, 232, 255, 0.38) calc(var(--tap-sweep, -0.4) * 100% + 5.5%),
+        rgba(220, 176, 255, 0.24) calc(var(--tap-sweep, -0.4) * 100% + 10%),
+        transparent calc(var(--tap-sweep, -0.4) * 100% + 16%)
+      );
+    mix-blend-mode: overlay;
+    opacity: calc(var(--tap-flash, 0) * 0.98);
+  }
+
+  .holo-tap-ripple {
+    background:
+      radial-gradient(
+        circle at var(--tap-x, 50%) var(--tap-y, 50%),
+        transparent calc(var(--tap-ring, 0) * 115% - 9%),
+        rgba(255, 255, 255, 0.72) calc(var(--tap-ring, 0) * 115% - 1.5%),
+        rgba(255, 186, 236, 0.42) calc(var(--tap-ring, 0) * 115% + 1.5%),
+        transparent calc(var(--tap-ring, 0) * 115% + 9%)
+      );
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--tap-ring-o, 0) * 0.95);
+  }
+
+  /* Directional metallic chamfer edge highlight */
+  .holo-sheen {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, calc(var(--edge-t, 0) * 0.7 + 0.16 + var(--tap-flash, 0) * 0.25)),
+      inset 0 -1.5px 0 rgba(255, 255, 255, calc(var(--edge-b, 0) * 0.62 + 0.08)),
+      inset 1.5px 0 0 rgba(255, 255, 255, calc(var(--edge-l, 0) * 0.65 + 0.1)),
+      inset -1.5px 0 0 rgba(255, 255, 255, calc(var(--edge-r, 0) * 0.65 + 0.1)),
+      inset 0 -3px 6px rgba(70, 14, 42, calc(var(--edge-t, 0) * 0.14)),
+      inset 0 3px 6px rgba(70, 14, 42, calc(var(--edge-b, 0) * 0.14)),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  }
+
+  /* ===== Front Content (Minimal & Sculpted) ===== */
+  .holo-content {
+    z-index: 3;
+    isolation: isolate;
+    color: var(--ink-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 5%;
+    padding: 7.2% 7.4% 6.6%;
+    transform: translateZ(14px);
+    transition: color 500ms ease;
+  }
+
+  .holo-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .holo-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-size: clamp(26px, 9.6cqw, 56px);
+    line-height: 0.96;
+    text-wrap: balance;
+    text-shadow:
+      var(--emboss-x, 0px) var(--emboss-y, 0px) 0 var(--ink-highlight),
+      calc(var(--emboss-x, 0px) * -1) calc(var(--emboss-y, 0px) * -1) 2px var(--ink-shadow);
+  }
+
+  .holo-since {
+    margin-top: 0.38em;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: clamp(10px, 2.75cqw, 16px);
+    letter-spacing: 0.02em;
+    color: var(--ink-secondary);
+    text-shadow: 0 1px 0 var(--ink-highlight);
+  }
+
+  /* Quiet luxury foil serial / seal at bottom-left */
+  .holo-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-size: clamp(8.5px, 2cqw, 11.5px);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-micro);
+    text-shadow: 0 1px 0 var(--ink-highlight);
+  }
+
+  .holo-seal__heart {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    fill: currentColor;
+    opacity: calc(0.7 + var(--tap-flash, 0) * 0.3);
+    filter: drop-shadow(0 0 calc(2px + var(--tap-flash, 0) * 6px) rgba(255, 255, 255, 0.7));
+  }
+
+  /* ===== 3D Portrait Tile ===== */
+  .holo-tile {
+    position: relative;
+    flex: none;
+    width: 30%;
+    aspect-ratio: 0.82;
+    align-self: flex-end;
+    border-radius: clamp(10px, 2.5cqw, 16px);
+    overflow: hidden;
+    background: var(--tile-dark, #7a264d);
+    transform:
+      translate3d(calc(var(--emboss-x, 0px) * -1.4), calc(var(--emboss-y, 0px) * -1.4), 18px);
+    box-shadow:
+      calc(var(--emboss-x, 0px) * -1.8) calc(var(--emboss-y, 0px) * -1.8 + 3px) 6px rgba(62, 16, 40, 0.22),
+      calc(var(--emboss-x, 0px) * -3.5) calc(var(--emboss-y, 0px) * -3.5 + 10px) 22px -8px rgba(48, 12, 32, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.62) inset;
+  }
+
+  .holo-tile > * {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  .holo-tile__photo,
+  .holo-tile__photo--neg {
+    background-image: var(--tile-src);
+    background-repeat: no-repeat;
+    background-size: 126%;
+    background-position: var(--tile-x, 50%) var(--tile-y, 26%);
+  }
+
+  .holo-tile__photo {
+    filter: contrast(1.06) brightness(1.03) saturate(0.88);
+  }
+
+  /* Prismatic holographic sheen sweep across her portrait (flattering luminous glass reflection, never ghostly inversion) */
+  .holo-tile__photo--neg {
+    background-image:
+      linear-gradient(
+        var(--tile-sweep-angle, 120deg),
+        transparent calc(var(--tile-invert, 0) * 145% - 38%),
+        rgba(255, 198, 236, 0.34) calc(var(--tile-invert, 0) * 145% - 16%),
+        rgba(255, 255, 255, 0.68) calc(var(--tile-invert, 0) * 145%),
+        rgba(176, 236, 255, 0.36) calc(var(--tile-invert, 0) * 145% + 14%),
+        transparent calc(var(--tile-invert, 0) * 145% + 34%)
+      );
+    mix-blend-mode: screen;
+    opacity: calc(0.16 + var(--tile-invert, 0) * 0.58 + var(--tap-flash, 0) * 0.32);
+  }
+
+  .holo-tile__duo {
+    background-image: linear-gradient(155deg, var(--tile-dark, #8e3a63), var(--tile-light, #f0d3e2));
+    mix-blend-mode: soft-light;
+    opacity: 0.42;
+  }
+
+  .holo-tile__tone {
+    background-image: linear-gradient(155deg, var(--tile-dark, #8e3a63), var(--tile-light, #f0d3e2));
+    mix-blend-mode: color;
+    opacity: 0.24;
+  }
+
+  .holo-tile__foil {
+    background-image: repeating-linear-gradient(108deg, #ff85b3 0%, #ffe680 4%, #9affc4 8%, #8ae8ff 12%, #a899ff 16%, #f08cff 20%, #ff85b3 24%);
+    background-size: 320% 320%;
+    background-position: var(--tile-x, 50%) calc(var(--tile-invert, 0) * 100%);
+    mix-blend-mode: overlay;
+    filter: contrast(1.4) saturate(1.15);
+    opacity: calc(0.14 + var(--tile-invert, 0) * 0.42 + var(--tap-flash, 0) * 0.22);
+  }
+
+  .holo-tile__grain {
+    mix-blend-mode: overlay;
+    opacity: 0.3;
+    background-image:
+      repeating-linear-gradient(63deg, rgba(255, 255, 255, 0.16) 0, transparent 1px, rgba(0, 0, 0, 0.12) 2px, transparent 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+    background-size: auto, 42%;
+  }
+
+  .holo-tile__vignette {
+    background: radial-gradient(78% 74% at 50% 38%, transparent 44%, rgba(60, 18, 42, 0.26) 80%, rgba(45, 12, 32, 0.52) 100%);
+  }
+
+  .holo-tile__gloss {
+    background-image: radial-gradient(farthest-corner circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(48, 16, 36, 0.22) 112%);
+    mix-blend-mode: soft-light;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+  }
+
+  /* ===== Back Face (Sculpted Foil Crest) ===== */
+  .holo-back-content {
+    z-index: 3;
+    isolation: isolate;
+    color: var(--ink-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8% 9%;
+    transform: translateZ(14px);
+    transition: color 500ms ease;
+  }
+
+  .holo-back-content::before {
+    content: "";
+    position: absolute;
+    inset: 4.8%;
+    border-radius: clamp(12px, 3vw, 18px);
+    border: 1px solid currentColor;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .back-meta {
+    font-size: clamp(9px, 2.2cqw, 12px);
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    text-shadow: 0 1px 0 var(--ink-highlight);
+  }
+
+  .back-crest {
+    width: clamp(64px, 23cqw, 124px);
+    height: auto;
+    color: var(--ink-primary);
+    opacity: 0.94;
+    transform: translate(calc(var(--emboss-x, 0px) * -1.4), calc(var(--emboss-y, 0px) * -1.4));
+    filter:
+      drop-shadow(var(--emboss-x, 0px) var(--emboss-y, 0px) 0 var(--ink-highlight))
+      drop-shadow(0 6px 14px var(--ink-shadow));
+  }
+
+  .back-sign {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(14px, 4.2cqw, 24px);
+    letter-spacing: 0.05em;
+    color: var(--ink-primary);
+    text-shadow: 0 1px 0 var(--ink-highlight);
+  }
+
+  /* ===== Ultra-Minimal Floating Control Dock ===== */
+  .footer-zone {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+  }
+
+  .whisper {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 240, 248, 0.56);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 700ms ease, transform 700ms ease;
+    pointer-events: none;
+  }
+
+  .whisper.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--dock-bg);
+    border: 1px solid var(--dock-border);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    box-shadow:
+      0 10px 30px -10px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 420ms,
+      transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 420ms,
+      background 500ms ease,
+      border-color 500ms ease;
+  }
+
+  .dock.entered {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dock-divider {
+    width: 1px;
+    height: 18px;
+    margin: 0 3px;
+    background: rgba(255, 255, 255, 0.16);
+    flex: none;
+  }
+
+  .dock-btn {
+    position: relative;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--dock-ink);
+    min-width: var(--target-size);
+    min-height: var(--target-size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .dock-btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .dock-btn:active {
+    transform: scale(0.91);
+  }
+
+  .dock-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Jewel Swatch Orbs */
+  .orb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: block;
+    position: relative;
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.72),
+      0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  }
+
+  .dock-btn[aria-pressed="true"] .orb {
+    transform: scale(1.18);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
+      0 0 0 2px rgba(18, 8, 16, 0.6),
+      0 0 0 3.5px rgba(255, 255, 255, 0.92),
+      0 0 14px rgba(255, 220, 240, 0.65);
+  }
+
+  .orb--rose {
+    background: radial-gradient(circle at 30% 30%, #fff0f7 0%, #f99ac7 48%, #9e356a 100%);
+  }
+  .orb--opal {
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d4e8ff 42%, #f4c8ff 72%, #8ca8d8 100%);
+  }
+  .orb--gold {
+    background: radial-gradient(circle at 30% 30%, #fff8e6 0%, #f5c98e 46%, #a36634 100%);
+  }
+  .orb--midnight {
+    background: radial-gradient(circle at 30% 30%, #f7b8ff 0%, #7d52c9 48%, #1e1342 100%);
+  }
+
+  .dock-icon {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dock-btn.flipped .dock-icon {
+    transform: rotate(180deg);
+  }
+
+  /* ===== Reduced Motion ===== */
   @media (prefers-reduced-motion: reduce) {
-    .holo-card { transform: none !important; }
+    .card-entrance,
+    .dock {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .holo-shell {
+      transform: rotateY(var(--flip, 0deg)) !important;
+      transition: transform 350ms ease;
+    }
   }
 </style>
 </head>
 <body>
-  <pre class="ascii-bg" id="spiral" aria-hidden="true"></pre>
-  <main class="stage">
-    <div class="host" id="host" data-holo-lite role="img"
-         aria-label="An identity card reading Yvonne, GF since August 2026, with a holographic foil surface that tilts and catches the light as the pointer moves across it">
-      <div class="holo-card" id="card" style="height:76%;aspect-ratio:1.55">
-        <div class="holo-body"></div>
-        <div class="holo-pattern"></div>
-        <div class="holo-pattern--lit"></div>
-        <div class="holo-foil"></div>
-        <div class="holo-foil--b"></div>
-        <div class="holo-foil--c"></div>
-        <div class="holo-smear"></div>
-        <div class="holo-spot"></div>
-        <div class="holo-noise"></div>
-        <div class="holo-glare"></div>
-        <div class="holo-sheen"></div>
-        <div class="holo-content">
-          <div class="holo-text">
-            <p class="holo-name">Yvonne</p>
-            <p class="holo-since">GF since August 2026</p>
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="silk-canvas"></canvas>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <section class="stage" id="stage" aria-label="Interactive 3D holographic card for Yvonne">
+      <div class="card-entrance" id="card-entrance">
+        <div class="card-aura" id="card-aura" aria-hidden="true"></div>
+        <div class="card-shadow" id="card-shadow" aria-hidden="true"></div>
+
+        <div
+          class="holo-shell"
+          id="card"
+          role="button"
+          tabindex="0"
+          aria-label="Yvonne, GF since August 2026. Tap or press to shimmer, drag to tilt, double-tap to flip."
+        >
+          <div class="card-slab card-slab--1" aria-hidden="true"></div>
+          <div class="card-slab card-slab--2" aria-hidden="true"></div>
+
+          <!-- FRONT FACE -->
+          <div class="holo-face holo-face--front">
+            <div class="holo-body"></div>
+            <div class="holo-guilloche"></div>
+            <div class="holo-pattern"></div>
+            <div class="holo-pattern--lit"></div>
+            <div class="holo-foil"></div>
+            <div class="holo-foil--b"></div>
+            <div class="holo-foil--c"></div>
+            <div class="holo-smear"></div>
+            <div class="holo-spot"></div>
+            <div class="holo-noise"></div>
+            <div class="holo-glare"></div>
+            <div class="holo-tap-sweep"></div>
+            <div class="holo-tap-ripple"></div>
+            <div class="holo-sheen"></div>
+
+            <div class="holo-content">
+              <div class="holo-left">
+                <div>
+                  <h1 class="holo-name">Yvonne</h1>
+                  <p class="holo-since">GF since August 2026</p>
+                </div>
+                <div class="holo-seal" aria-hidden="true">
+                  <svg class="holo-seal__heart" viewBox="0 0 24 24">
+                    <path d="M12 20.6C10.9 19.6 3.5 13.7 3.5 8.5c0-2.9 2.2-5 4.9-5 1.6 0 3 .8 3.6 2.1.6-1.3 2-2.1 3.6-2.1 2.7 0 4.9 2.1 4.9 5 0 5.2-7.4 11.1-8.5 12.1z" />
+                  </svg>
+                  <span>№ 001</span>
+                </div>
+              </div>
+
+              <div class="holo-tile" aria-hidden="true">
+                <div class="holo-tile__photo"></div>
+                <div class="holo-tile__photo--neg"></div>
+                <div class="holo-tile__duo"></div>
+                <div class="holo-tile__tone"></div>
+                <div class="holo-tile__foil"></div>
+                <div class="holo-tile__grain"></div>
+                <div class="holo-tile__vignette"></div>
+                <div class="holo-tile__gloss"></div>
+              </div>
+            </div>
           </div>
-          <div class="holo-tile">
-            <div class="holo-tile__photo"></div>
-            <div class="holo-tile__photo--neg"></div>
-            <div class="holo-tile__duo"></div>
-            <div class="holo-tile__tone"></div>
-            <div class="holo-tile__foil"></div>
-            <div class="holo-tile__grain"></div>
-            <div class="holo-tile__wear"></div>
-            <div class="holo-tile__vignette"></div>
-            <div class="holo-tile__gloss"></div>
+
+          <!-- BACK FACE -->
+          <div class="holo-face holo-face--back" aria-hidden="true">
+            <div class="holo-body"></div>
+            <div class="holo-guilloche"></div>
+            <div class="holo-pattern"></div>
+            <div class="holo-pattern--lit"></div>
+            <div class="holo-foil"></div>
+            <div class="holo-foil--b"></div>
+            <div class="holo-foil--c"></div>
+            <div class="holo-smear"></div>
+            <div class="holo-spot"></div>
+            <div class="holo-noise"></div>
+            <div class="holo-glare"></div>
+            <div class="holo-tap-sweep"></div>
+            <div class="holo-tap-ripple"></div>
+            <div class="holo-sheen"></div>
+
+            <div class="holo-back-content">
+              <span class="back-meta">Edition 001 / 001</span>
+
+              <svg class="back-crest" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Outer luminous halo -->
+                  <path d="M60 76C45 64 20 46 20 27.5C20 15.8 29.1 8 39.8 8C47.7 8 54.7 12.6 60 19.6C65.3 12.6 72.3 8 80.2 8C90.9 8 100 15.8 100 27.5C100 46 75 64 60 76Z" stroke-width="1.6" opacity="0.9"/>
+                  <!-- Inner faceted heart -->
+                  <path d="M60 66.5C48.5 57 30 43.2 30 29C30 20.8 36.4 15.5 43.8 15.5C49.9 15.5 55.4 19.2 60 25.2C64.6 19.2 70.1 15.5 76.2 15.5C83.6 15.5 90 20.8 90 29C90 43.2 71.5 57 60 66.5Z" stroke-width="1.05" opacity="0.48"/>
+                  <!-- 4-point star sparkle center -->
+                  <path d="M60 29L62.6 38.4L72 41L62.6 43.6L60 53L57.4 43.6L48 41L57.4 38.4L60 29Z" fill="currentColor" stroke="none" opacity="0.88"/>
+                  <!-- Orbiting fine stardust dots -->
+                  <circle cx="14" cy="40" r="1.4" fill="currentColor" stroke="none" opacity="0.65"/>
+                  <circle cx="106" cy="40" r="1.4" fill="currentColor" stroke="none" opacity="0.65"/>
+                  <circle cx="60" cy="83" r="1.2" fill="currentColor" stroke="none" opacity="0.5"/>
+                </g>
+              </svg>
+
+              <span class="back-sign">Yvonne &middot; Aug 2026 &mdash; &infin;</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <footer class="footer-zone">
+      <p class="whisper" id="whisper" aria-hidden="true">Tap to glare &middot; Drag &middot; Double-tap to flip</p>
+      <nav class="dock" id="dock" aria-label="Card finish and controls">
+        <button class="dock-btn" type="button" data-theme="0" aria-label="Rose Quartz finish" aria-pressed="true">
+          <span class="orb orb--rose"></span>
+        </button>
+        <button class="dock-btn" type="button" data-theme="1" aria-label="Opal Prism finish" aria-pressed="false">
+          <span class="orb orb--opal"></span>
+        </button>
+        <button class="dock-btn" type="button" data-theme="2" aria-label="Champagne Gold finish" aria-pressed="false">
+          <span class="orb orb--gold"></span>
+        </button>
+        <button class="dock-btn" type="button" data-theme="3" aria-label="Midnight Aura finish" aria-pressed="false">
+          <span class="orb orb--midnight"></span>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <button class="dock-btn" type="button" id="btn-flip" aria-label="Flip card">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 0 1 15.4-6.36L21 8" />
+            <path d="M21 3v5h-5" />
+            <path d="M21 12a9 9 0 0 1-15.4 6.36L3 16" />
+            <path d="M3 21v-5h5" />
+          </svg>
+        </button>
+
+        <button class="dock-btn" type="button" id="btn-motion" aria-label="Pause ambient motion">
+          <svg class="dock-icon" id="icon-motion" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="9" y1="6" x2="9" y2="18" />
+            <line x1="15" y1="6" x2="15" y2="18" />
+          </svg>
+        </button>
+      </nav>
+    </footer>
   </main>
 
 <script>
-// ASCII spin background — adapted from https://github.com/mattialoszach/ascii-animation-web (MIT)
-(function () {
-  const charset = ['.', ':', '+', '*', 'o', 'O', '#', '%', '@', '$'];
-  const spiralEl = document.getElementById("spiral");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let width = 0, height = 0;
+(() => {
+  "use strict";
 
-  function resize() {
-    // char cell ≈ 7.2px × 15px at 12px monospace
-    width = Math.max(40, Math.ceil(window.innerWidth / 7.2));
-    height = Math.max(20, Math.ceil(window.innerHeight / 15));
+  /* ================================================================
+     1. CURATED LUXURY FOIL FINISHES & SHADER PALETTES
+  ================================================================ */
+  const TILE_PHOTO = "yvonne.jpg";
+
+  function makeRainbow(angle, space, hues) {
+    const stops = hues
+      .map((c, i) => `${c} calc(${space} * ${i + 1})`)
+      .concat(`${hues[0]} calc(${space} * ${hues.length + 1})`)
+      .join(", ");
+    return `repeating-linear-gradient(${angle}, ${stops})`;
   }
-  resize();
-  window.addEventListener("resize", resize);
 
-  function renderFrame() {
-    const t = performance.now();
-    const scale = 0.04;
-    let output = "";
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        const fx = (x - width / 2) * scale;
-        const fy = (y - height / 2) * scale;
-        const r = Math.sqrt(fx * fx + fy * fy) + 0.0001;
-        const theta = Math.atan2(fy, fx);
-        const swirl = Math.sin(8 * theta - r * 3 - t * 0.0015);
-        const noise = (Math.random() - 0.5) * 0.2;
-        const value = swirl + noise;
-        let index = Math.floor(((value + 1) / 2) * (charset.length - 1));
-        index = Math.max(0, Math.min(index, charset.length - 1));
-        output += charset[index];
-      }
-      output += "\n";
-    }
-    spiralEl.textContent = output;
-    if (!reduced) requestAnimationFrame(renderFrame);
-  }
-  renderFrame();
-})();
-</script>
+  const SUNPILLARS = [
+    "hsl(2, 100%, 74%)",
+    "hsl(48, 100%, 72%)",
+    "hsl(110, 96%, 74%)",
+    "hsl(182, 100%, 76%)",
+    "hsl(232, 100%, 76%)",
+    "hsl(292, 100%, 75%)",
+  ];
 
-<script>
-"use strict";
+  const OPAL_HUES = [
+    "hsl(330, 100%, 84%)",
+    "hsl(204, 100%, 82%)",
+    "hsl(166, 100%, 82%)",
+    "hsl(54, 100%, 82%)",
+    "hsl(276, 100%, 84%)",
+    "hsl(352, 100%, 84%)",
+  ];
 
-/* ===== Engine (ported from arlan.me/vault/holo) ===== */
+  const GOLD_HUES = [
+    "hsl(34, 100%, 76%)",
+    "hsl(48, 100%, 82%)",
+    "hsl(14, 96%, 76%)",
+    "hsl(338, 92%, 80%)",
+    "hsl(44, 100%, 74%)",
+    "hsl(22, 96%, 74%)",
+  ];
 
-const TILE_PHOTO = "yvonne.jpg";
+  const COSMIC_HUES = [
+    "hsl(312, 100%, 74%)",
+    "hsl(258, 100%, 76%)",
+    "hsl(196, 100%, 74%)",
+    "hsl(344, 100%, 76%)",
+    "hsl(216, 100%, 74%)",
+    "hsl(286, 100%, 75%)",
+  ];
 
-const SUNPILLARS = [
-  "hsl(2, 100%, 73%)",
-  "hsl(53, 100%, 69%)",
-  "hsl(93, 100%, 69%)",
-  "hsl(176, 100%, 76%)",
-  "hsl(228, 100%, 74%)",
-  "hsl(283, 100%, 73%)",
-];
-
-const S = SUNPILLARS;
-
-function rainbow(angle, space, hues = S) {
-  const stops = hues
-    .map((c, i) => `${c} calc(${space} * ${i + 1})`)
-    .concat(`${hues[0]} calc(${space} * ${hues.length + 1})`)
-    .join(", ");
-  return `repeating-linear-gradient(${angle}, ${stops})`;
-}
-
-const FOILS = [
-  {
-    key: "holo",
-    label: "Holo",
-    layers: [
-      {
-        img: rainbow("10deg", "8%"),
-        size: "380% 380%",
-        rate: 1,
-        blend: "overlay",
-        filter: "brightness(1.08) contrast(2.3) saturate(1.5)",
-        base: 0.26,
-        gain: 0.6,
+  const THEMES = [
+    {
+      name: "Rose Quartz",
+      metaColor: "#180712",
+      bodyBase: "#ea8cb9",
+      body: ["#f6b7d4", "#ed94be", "#e077ab", "#f2a4c6"],
+      tile: ["#7a2750", "#f4d2e4"],
+      inkPrimary: "#3f0923",
+      inkSecondary: "rgba(63, 9, 35, 0.84)",
+      inkMicro: "rgba(63, 9, 35, 0.62)",
+      inkHighlight: "rgba(255, 255, 255, 0.56)",
+      inkShadow: "rgba(63, 9, 35, 0.24)",
+      borderTint: "rgba(255, 224, 240, 0.58)",
+      bgFallback: ["#280b1c", "#421430", "#11040b"],
+      aura: ["rgba(255, 136, 198, 0.68)", "rgba(255, 222, 240, 0.46)", "rgba(182, 114, 255, 0.36)"],
+      shader: {
+        base: [0.075, 0.022, 0.055],
+        mid: [0.27, 0.08, 0.19],
+        silk: [0.95, 0.54, 0.74],
+        accent: [0.76, 0.62, 1.0],
       },
-      {
-        img: rainbow("104deg", "13%"),
-        size: "300% 300%",
-        rate: -0.7,
-        blend: "color-dodge",
-        filter: "brightness(.82) contrast(2) saturate(1.7)",
-        base: 0.14,
-        gain: 0.34,
+      sparkleHues: ["#ffe6f4", "#ffb5dc", "#ffffff", "#d8c4ff"],
+      foil: {
+        layers: [
+          { img: makeRainbow("14deg", "8%", SUNPILLARS), size: "360% 360%", rate: 1.0, blend: "overlay", filter: "brightness(0.96) contrast(1.85) saturate(1.55)", base: 0.22, gain: 0.44, max: 0.62 },
+          { img: makeRainbow("108deg", "12%", SUNPILLARS), size: "290% 290%", rate: -0.75, blend: "soft-light", filter: "brightness(0.98) contrast(1.75) saturate(1.7)", base: 0.18, gain: 0.36, max: 0.52 },
+          { img: "repeating-linear-gradient(96deg, rgba(255,255,255,.46) 0px, rgba(255,255,255,0) 2px, rgba(60,10,36,.15) 3px, rgba(255,255,255,0) 5px)", size: "auto", rate: 1.85, blend: "overlay", filter: "contrast(1.25)", base: 0.12, gain: 0.22, max: 0.36 },
+        ],
+        parallax: 0.28,
+        bloom: 0.52,
+        glare: 0.52,
       },
-      {
-        img:
-          "repeating-linear-gradient(96deg, rgba(255,255,255,.5) 0px, rgba(255,255,255,0) 2px, rgba(0,0,0,.16) 3px, rgba(255,255,255,0) 5px)",
-        size: "auto",
-        rate: 1.8,
-        blend: "overlay",
-        filter: "contrast(1.3)",
-        base: 0.1,
-        gain: 0.26,
+    },
+    {
+      name: "Opal Prism",
+      metaColor: "#0c1020",
+      bodyBase: "#bcc8f2",
+      body: ["#d6defc", "#cfb9f4", "#b4dbf4", "#e8bee8"],
+      tile: ["#3f3a6e", "#dce8ff"],
+      inkPrimary: "#191336",
+      inkSecondary: "rgba(25, 19, 54, 0.82)",
+      inkMicro: "rgba(25, 19, 54, 0.6)",
+      inkHighlight: "rgba(255, 255, 255, 0.72)",
+      inkShadow: "rgba(32, 24, 72, 0.22)",
+      borderTint: "rgba(255, 255, 255, 0.72)",
+      bgFallback: ["#131830", "#221a3d", "#080a16"],
+      aura: ["rgba(148, 206, 255, 0.64)", "rgba(244, 248, 255, 0.52)", "rgba(216, 152, 255, 0.48)"],
+      shader: {
+        base: [0.04, 0.055, 0.12],
+        mid: [0.14, 0.2, 0.38],
+        silk: [0.66, 0.84, 1.0],
+        accent: [0.95, 0.68, 0.98],
       },
-    ],
-    parallax: 0.26,
-    bloom: 0.55,
-    glare: 0.55,
-  },
-];
+      sparkleHues: ["#ffffff", "#cfe8ff", "#f6d4ff", "#d4fff5"],
+      foil: {
+        layers: [
+          { img: makeRainbow("18deg", "7.5%", OPAL_HUES), size: "340% 340%", rate: 1.08, blend: "overlay", filter: "brightness(0.98) contrast(1.9) saturate(1.75)", base: 0.24, gain: 0.46, max: 0.64 },
+          { img: makeRainbow("118deg", "11%", SUNPILLARS), size: "300% 300%", rate: -0.78, blend: "soft-light", filter: "brightness(0.95) contrast(1.85) saturate(1.85)", base: 0.2, gain: 0.38, max: 0.54 },
+          { img: "repeating-linear-gradient(100deg, rgba(255,255,255,.5) 0px, rgba(255,255,255,0) 2px, rgba(30,48,108,.14) 3px, rgba(255,255,255,0) 5px)", size: "auto", rate: 1.9, blend: "overlay", filter: "contrast(1.25)", base: 0.12, gain: 0.22, max: 0.36 },
+        ],
+        parallax: 0.3,
+        bloom: 0.55,
+        glare: 0.54,
+      },
+    },
+    {
+      name: "Champagne Gold",
+      metaColor: "#140d08",
+      bodyBase: "#d8a16b",
+      body: ["#eed0a6", "#dfb17e", "#cd9260", "#e7b98f"],
+      tile: ["#663519", "#f2d6b6"],
+      inkPrimary: "#331607",
+      inkSecondary: "rgba(51, 22, 7, 0.84)",
+      inkMicro: "rgba(51, 22, 7, 0.62)",
+      inkHighlight: "rgba(255, 248, 232, 0.62)",
+      inkShadow: "rgba(62, 28, 8, 0.24)",
+      borderTint: "rgba(255, 236, 200, 0.58)",
+      bgFallback: ["#24150c", "#3a2214", "#0e0805"],
+      aura: ["rgba(255, 190, 118, 0.64)", "rgba(255, 238, 208, 0.46)", "rgba(244, 146, 162, 0.36)"],
+      shader: {
+        base: [0.072, 0.036, 0.016],
+        mid: [0.28, 0.145, 0.068],
+        silk: [0.98, 0.76, 0.46],
+        accent: [1.0, 0.58, 0.62],
+      },
+      sparkleHues: ["#fff7e0", "#ffd59c", "#ffffff", "#ffbfd2"],
+      foil: {
+        layers: [
+          { img: makeRainbow("14deg", "9%", GOLD_HUES), size: "360% 360%", rate: 0.96, blend: "overlay", filter: "brightness(0.98) contrast(1.85) saturate(1.45)", base: 0.22, gain: 0.42, max: 0.6 },
+          { img: makeRainbow("112deg", "13%", SUNPILLARS), size: "300% 300%", rate: -0.68, blend: "soft-light", filter: "brightness(0.95) contrast(1.75) saturate(1.55)", base: 0.16, gain: 0.34, max: 0.48 },
+          { img: "repeating-linear-gradient(92deg, rgba(255,248,224,.5) 0px, rgba(255,255,255,0) 2px, rgba(60,30,10,.16) 3px, rgba(255,255,255,0) 5px)", size: "auto", rate: 1.75, blend: "overlay", filter: "contrast(1.25)", base: 0.12, gain: 0.22, max: 0.35 },
+        ],
+        parallax: 0.26,
+        bloom: 0.5,
+        glare: 0.54,
+      },
+    },
+    {
+      name: "Midnight Aura",
+      metaColor: "#090614",
+      bodyBase: "#180c2e",
+      body: ["#180c2e", "#2b1448", "#150f36", "#31164a"],
+      tile: ["#3b1d5e", "#e9b6ff"],
+      inkPrimary: "#fff5fc",
+      inkSecondary: "rgba(255, 234, 249, 0.86)",
+      inkMicro: "rgba(255, 224, 246, 0.66)",
+      inkHighlight: "rgba(255, 190, 245, 0.18)",
+      inkShadow: "rgba(6, 2, 16, 0.82)",
+      borderTint: "rgba(232, 186, 255, 0.46)",
+      bgFallback: ["#120826", "#220e3d", "#06020e"],
+      aura: ["rgba(182, 102, 255, 0.68)", "rgba(255, 134, 214, 0.52)", "rgba(92, 194, 255, 0.46)"],
+      shader: {
+        base: [0.025, 0.012, 0.068],
+        mid: [0.13, 0.055, 0.28],
+        silk: [0.68, 0.36, 1.0],
+        accent: [0.98, 0.44, 0.82],
+      },
+      sparkleHues: ["#ffe0fa", "#c8a8ff", "#9ce8ff", "#ffffff"],
+      foil: {
+        layers: [
+          { img: makeRainbow("16deg", "8%", COSMIC_HUES), size: "360% 360%", rate: 1.05, blend: "overlay", filter: "brightness(0.95) contrast(1.8) saturate(1.75)", base: 0.24, gain: 0.38, max: 0.56 },
+          { img: makeRainbow("110deg", "12%", SUNPILLARS), size: "300% 300%", rate: -0.75, blend: "color-dodge", filter: "brightness(0.55) contrast(1.85) saturate(1.55)", base: 0.08, gain: 0.22, max: 0.3 },
+          { img: "repeating-linear-gradient(96deg, rgba(255,255,255,.38) 0px, rgba(255,255,255,0) 2px, rgba(0,0,0,.28) 3px, rgba(255,255,255,0) 5px)", size: "auto", rate: 1.85, blend: "overlay", filter: "contrast(1.3)", base: 0.14, gain: 0.24, max: 0.36 },
+        ],
+        parallax: 0.3,
+        bloom: 0.52,
+        glare: 0.48,
+      },
+    },
+  ];
 
-const MAX_TILT = 14;
+  /* ================================================================
+     2. WEBGL LIQUID IRIDESCENT SILK & TAP-SHOCKWAVE SHADER
+  ================================================================ */
+  const silkCanvas = document.getElementById("silk-canvas");
+  let gl = null;
+  let glProg = null;
+  let glUniforms = null;
 
-function adjust(v, fromMin, fromMax, toMin, toMax) {
-  return toMin + ((toMax - toMin) * (v - fromMin)) / (fromMax - fromMin);
-}
+  const MAX_RIPPLES = 4;
+  const ripples = Array.from({ length: MAX_RIPPLES }, () => ({ x: 0.5, y: 0.5, t: -99, amp: 0 }));
+  let rippleCursor = 0;
 
-function clamp(v, min = -1, max = 1) {
-  return Math.min(Math.max(v, min), max);
-}
-
-class Follow {
-  constructor(stiffness) {
-    this.value = { x: 0, y: 0 };
-    this.target = { x: 0, y: 0 };
-    this.velocity = { x: 0, y: 0 };
-    this.speed = 0;
-    this.stiffness = stiffness;
-  }
-  step() {
-    const px = this.value.x;
-    const py = this.value.y;
-    this.value.x += (this.target.x - this.value.x) * this.stiffness;
-    this.value.y += (this.target.y - this.value.y) * this.stiffness;
-    this.velocity.x = this.value.x - px;
-    this.velocity.y = this.value.y - py;
-    const raw = Math.min(1, Math.hypot(this.velocity.x, this.velocity.y) * 14);
-    this.speed += (raw - this.speed) * (raw > this.speed ? 0.45 : 0.06);
-  }
-  get settled() {
-    return (
-      Math.abs(this.target.x - this.value.x) < 0.0006 &&
-      Math.abs(this.target.y - this.value.y) < 0.0006 &&
-      this.speed < 0.004
-    );
-  }
-}
-
-class Kick {
-  constructor() {
-    this.amount = { x: 0, y: 0 };
-    this.life = 0;
-  }
-  fire(v, gain = 2.6) {
-    const mag = Math.hypot(v.x, v.y);
-    if (mag < 0.002) return;
-    this.amount = { x: v.x * gain, y: v.y * gain };
-    this.life = 1;
-  }
-  step() {
-    if (this.life <= 0) return { x: 0, y: 0 };
-    this.life = Math.max(0, this.life - 0.035);
-    const e = Math.sin(this.life * Math.PI) * this.life;
-    return { x: this.amount.x * e, y: this.amount.y * e };
-  }
-  get active() {
-    return this.life > 0;
-  }
-}
-
-class Orientation {
-  constructor() {
-    this.base = null;
-    this.range = 15;
-  }
-  read(e) {
-    const beta = e.beta;
-    const gamma = e.gamma;
-    if (beta == null || gamma == null) return null;
-    if (!this.base) {
-      this.base = { beta, gamma };
-      return { x: 0, y: 0 };
-    }
-    return {
-      x: clamp((gamma - this.base.gamma) / this.range),
-      y: clamp((beta - this.base.beta) / this.range),
-    };
-  }
-  reset() {
-    this.base = null;
-  }
-}
-
-function fromPointer(rect, cx, cy) {
-  return {
-    x: clamp(((cx - rect.left) / rect.width) * 2 - 1),
-    y: clamp(((cy - rect.top) / rect.height) * 2 - 1),
+  // Smoothly interpolated shader palette
+  const liveShader = {
+    base: [...THEMES[0].shader.base],
+    mid: [...THEMES[0].shader.mid],
+    silk: [...THEMES[0].shader.silk],
+    accent: [...THEMES[0].shader.accent],
   };
-}
 
-const LAYER_SLOTS = 3;
-
-function applyFrame(card, tilt, sheet, foil, live, motion = {}) {
-  const { x, y } = tilt;
-  const s = card.style;
-
-  s.setProperty("--rx", `${(-y * MAX_TILT).toFixed(2)}deg`);
-  s.setProperty("--ry", `${(x * MAX_TILT).toFixed(2)}deg`);
-
-  const p = live.parallax;
-
-  for (let i = 0; i < LAYER_SLOTS; i++) {
-    const L = foil.layers[i];
-    if (!L) continue;
-    const t = p * L.rate;
-    const n = `--l${i + 1}`;
-    s.setProperty(`${n}-x`, `${adjust(sheet.x, -1, 1, 50 - t * 100, 50 + t * 100).toFixed(1)}%`);
-    s.setProperty(`${n}-y`, `${adjust(sheet.y, -1, 1, 50 - t * 100, 50 + t * 100).toFixed(1)}%`);
-  }
-
-  const off = Math.min(1, Math.hypot(x, y));
-  s.setProperty("--off", off.toFixed(3));
-
-  const softOff = Math.min(1, Math.hypot(sheet.x, sheet.y));
-  const HEART_FROM = 0.34;
-  const t = Math.max(0, Math.min(1, (softOff - HEART_FROM) / (1 - HEART_FROM)));
-  s.setProperty("--reveal", (t * t * (3 - 2 * t) * 0.9).toFixed(3));
-
-  const ang = Math.atan2(sheet.y, sheet.x) * (180 / Math.PI);
-  s.setProperty("--reveal-angle", `${(ang + 90).toFixed(0)}deg`);
-  s.setProperty("--reveal-x", `${adjust(sheet.x, -1, 1, 78, 22).toFixed(1)}%`);
-  s.setProperty("--reveal-y", `${adjust(sheet.y, -1, 1, 78, 22).toFixed(1)}%`);
-
-  const SPOT = { x: -0.42, y: -0.36 };
-  const dSpot = Math.hypot(sheet.x - SPOT.x, sheet.y - SPOT.y);
-  const hit = Math.max(0, 1 - dSpot / 0.34);
-  const spotBloom = hit * hit * (3 - 2 * hit);
-
-  const breathNow =
-    0.5 + 0.5 * Math.sin((motion.time ?? 0) * 0.5) * Math.cos((motion.time ?? 0) * 0.31);
-
-  for (let i = 0; i < LAYER_SLOTS; i++) {
-    const L = foil.layers[i];
-    if (!L) continue;
-    let o = Math.max(0, L.base + off * L.gain * (live.bloom / 0.5));
-    o *= 1 + spotBloom * 0.85;
-    o *= 0.94 + breathNow * 0.06;
-    s.setProperty(`--l${i + 1}-o`, Math.min(1, o).toFixed(3));
-  }
-
-  s.setProperty("--spin", `${(sheet.x * 90 + sheet.y * 45).toFixed(1)}deg`);
-  s.setProperty("--gx", `${adjust(x, -1, 1, 12, 88).toFixed(1)}%`);
-  s.setProperty("--gy", `${adjust(y, -1, 1, 12, 88).toFixed(1)}%`);
-  s.setProperty("--tile-x", `${adjust(sheet.x, -1, 1, 58, 42).toFixed(1)}%`);
-
-  const FLIP_FROM = 0.52;
-  const flip = Math.max(0, Math.min(1, (softOff - FLIP_FROM) / (1 - FLIP_FROM)));
-  s.setProperty("--tile-invert", flip.toFixed(3));
-  s.setProperty("--tile-hue", `${(150 + flip * 120).toFixed(0)}deg`);
-  s.setProperty(
-    "--tile-sweep-angle",
-    `${(Math.atan2(sheet.y, sheet.x) * (180 / Math.PI) + 90).toFixed(0)}deg`
-  );
-
-  const speed = motion.speed ?? 0;
-  const vel = motion.velocity ?? { x: 0, y: 0 };
-  s.setProperty("--speed", speed.toFixed(3));
-
-  const vmag = Math.hypot(vel.x, vel.y);
-  if (vmag > 0.0001) {
-    s.setProperty(
-      "--smear-angle",
-      `${(Math.atan2(vel.y, vel.x) * (180 / Math.PI)).toFixed(0)}deg`
-    );
-  }
-  s.setProperty("--smear", (Math.min(1, speed) * 0.8).toFixed(3));
-  s.setProperty("--spot", spotBloom.toFixed(3));
-  s.setProperty("--emboss-x", `${(-x * 0.9).toFixed(2)}px`);
-  s.setProperty("--emboss-y", `${(-y * 0.9).toFixed(2)}px`);
-  s.setProperty("--edge-l", Math.max(0, -x).toFixed(3));
-  s.setProperty("--edge-r", Math.max(0, x).toFixed(3));
-  s.setProperty("--edge-t", Math.max(0, -y).toFixed(3));
-  s.setProperty("--edge-b", Math.max(0, y).toFixed(3));
-  s.setProperty("--breath", breathNow.toFixed(3));
-}
-
-const BODY = ["#ffd9e8", "#fcc2dc", "#f7aecf", "#f9bcc9"];
-const TILE = ["#8e3a63", "#f0d3e2"];
-
-function applyFoil(card, foil) {
-  const s = card.style;
-  s.setProperty("--tile-src", `url("${TILE_PHOTO}")`);
-  s.setProperty("--body-grad", `linear-gradient(115deg, ${BODY.join(", ")})`);
-  s.setProperty("--tile-dark", TILE[0]);
-  s.setProperty("--tile-light", TILE[1]);
-  s.setProperty("--glare-o", `${foil.glare}`);
-
-  for (let i = 0; i < LAYER_SLOTS; i++) {
-    const n = `--l${i + 1}`;
-    const L = foil.layers[i];
-    if (!L) {
-      s.setProperty(`${n}-img`, "none");
-      s.setProperty(`${n}-o`, "0");
-      continue;
+  function initWebGL() {
+    try {
+      gl = silkCanvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      gl = null;
     }
-    s.setProperty(`${n}-img`, L.img);
-    s.setProperty(`${n}-size`, L.size);
-    s.setProperty(`${n}-bgblend`, L.bgBlend ?? "normal");
-    s.setProperty(`${n}-blend`, L.blend);
-    s.setProperty(`${n}-filter`, L.filter);
-  }
-}
+    if (!gl) return;
 
-/* ===== Driver ===== */
-
-const host = document.getElementById("host");
-const card = document.getElementById("card");
-const foil = FOILS[0];
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-applyFoil(card, foil);
-
-const tilt = new Follow(0.16);
-const sheet = new Follow(0.09);
-const kick = new Kick();
-const t0 = performance.now();
-
-let raf = 0;
-let running = false;
-let onScreen = false;
-let hidden = false;
-let idle = 0;
-let touched = false;
-let release = 1;
-let handoff = { x: 0, y: 0 };
-let grab = 1;
-let grabFrom = { x: 0, y: 0 };
-let aim = { x: 0, y: 0 };
-let orientActive = false;
-
-function frame() {
-  raf = 0;
-
-  if (!touched && !orientActive) {
-    idle += 0.0042;
-    const drift = {
-      x: Math.sin(idle) * 0.28,
-      y: Math.cos(idle * 0.73) * 0.2,
-    };
-    release = Math.min(1, release + 0.016);
-    const k = release * release;
-    tilt.target = {
-      x: handoff.x + (drift.x - handoff.x) * k,
-      y: handoff.y + (drift.y - handoff.y) * k,
-    };
-  }
-
-  if (touched) {
-    grab = Math.min(1, grab + 0.018);
-    const k = grab * grab;
-    tilt.target = {
-      x: grabFrom.x + (aim.x - grabFrom.x) * k,
-      y: grabFrom.y + (aim.y - grabFrom.y) * k,
-    };
-  }
-
-  const k = kick.step();
-  if (k.x || k.y) {
-    tilt.target = { x: tilt.target.x + k.x, y: tilt.target.y + k.y };
-  }
-
-  tilt.step();
-  sheet.target = tilt.value;
-  sheet.step();
-
-  applyFrame(card, tilt.value, sheet.value, foil, foil, {
-    speed: sheet.speed,
-    velocity: sheet.velocity,
-    time: (performance.now() - t0) / 1000,
-  });
-
-  if (
-    running &&
-    (!touched || release < 1 || grab < 1 || kick.active || !tilt.settled || !sheet.settled)
-  ) {
-    raf = requestAnimationFrame(frame);
-  }
-}
-
-function wake() {
-  if (!running || raf) return;
-  raf = requestAnimationFrame(frame);
-}
-
-function onPointer(e) {
-  if (reduced) return;
-  aim = fromPointer(host.getBoundingClientRect(), e.clientX, e.clientY);
-  if (!touched) {
-    touched = true;
-    grabFrom = { x: tilt.value.x, y: tilt.value.y };
-    grab = 0;
-  }
-  release = 0;
-  wake();
-}
-
-function onLeave() {
-  touched = false;
-  handoff = { x: tilt.value.x, y: tilt.value.y };
-  release = 0;
-  grab = 1;
-  kick.fire(tilt.velocity);
-  wake();
-}
-
-function sync() {
-  const should = onScreen && !hidden && !reduced;
-  if (should === running) return;
-  running = should;
-  if (should) wake();
-  else if (raf) {
-    cancelAnimationFrame(raf);
-    raf = 0;
-  }
-}
-
-const io = new IntersectionObserver(
-  (es) => {
-    onScreen = es.some((e) => e.isIntersecting);
-    sync();
-  },
-  { rootMargin: "200px" }
-);
-io.observe(host);
-
-document.addEventListener("visibilitychange", () => {
-  hidden = document.hidden;
-  sync();
-});
-
-const orient = new Orientation();
-
-function onOrient(e) {
-  if (reduced) return;
-  const v = orient.read(e);
-  if (!v) return;
-  orientActive = true;
-  tilt.target = v;
-  release = 1;
-  wake();
-}
-
-function requestOrientationPermission() {
-  if (
-    typeof DeviceOrientationEvent !== "undefined" &&
-    typeof DeviceOrientationEvent.requestPermission === "function"
-  ) {
-    DeviceOrientationEvent.requestPermission().then((state) => {
-      if (state === "granted") {
-        window.addEventListener("deviceorientation", onOrient);
+    const vertSrc = `
+      attribute vec2 aPos;
+      varying vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
       }
+    `;
+
+    const fragSrc = `
+      precision highp float;
+      varying vec2 vUv;
+
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform vec2 uTilt;
+      uniform float uFlash;
+      uniform vec3 uBase;
+      uniform vec3 uMid;
+      uniform vec3 uSilk;
+      uniform vec3 uAccent;
+      uniform vec4 uRipples[4];
+
+      float hash(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.02 + vec2(1.7, 9.2);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      float silkField(vec2 p, float t) {
+        vec2 q = vec2(
+          fbm(p + vec2(0.0, t * 0.14)),
+          fbm(p + vec2(5.2, 1.3) - vec2(t * 0.11, 0.0))
+        );
+        vec2 r = vec2(
+          fbm(p + 3.1 * q + vec2(1.7, 9.2) + t * 0.09),
+          fbm(p + 3.1 * q + vec2(8.3, 2.8) - t * 0.08)
+        );
+        return fbm(p + 2.4 * r);
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        float aspect = uRes.x / max(uRes.y, 1.0);
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+        // Tap-driven liquid refractive ripples
+        vec2 warp = vec2(0.0);
+        float rippleGlow = 0.0;
+        vec3 ripplePrism = vec3(0.0);
+
+        for (int i = 0; i < 4; i++) {
+          vec4 rp = uRipples[i];
+          float age = uTime - rp.z;
+          if (age > 0.0 && age < 2.2 && rp.w > 0.01) {
+            vec2 center = (rp.xy - 0.5) * vec2(aspect, 1.0);
+            vec2 d = p - center;
+            float dist = length(d) + 0.0001;
+            float radius = age * 0.92;
+            float env = exp(-pow((dist - radius) * 6.8, 2.0)) * exp(-age * 1.45) * rp.w;
+            warp += (d / dist) * env * 0.11;
+            rippleGlow += env;
+
+            // Chromatic dispersion ring
+            float rRing = exp(-pow((dist - radius + 0.018) * 9.5, 2.0)) * exp(-age * 1.55) * rp.w;
+            float gRing = exp(-pow((dist - radius) * 9.5, 2.0)) * exp(-age * 1.55) * rp.w;
+            float bRing = exp(-pow((dist - radius - 0.018) * 9.5, 2.0)) * exp(-age * 1.55) * rp.w;
+            ripplePrism += vec3(rRing, gRing, bRing);
+          }
+        }
+
+        // Parallax camera shift from card tilt
+        vec2 sp = (p + warp) * 1.65 - uTilt * 0.22;
+        float t = uTime * 0.55;
+
+        float h = silkField(sp, t);
+        // Analytical-ish normal for satin specular highlights
+        float eps = 0.025;
+        float hx = silkField(sp + vec2(eps, 0.0), t) - h;
+        float hy = silkField(sp + vec2(0.0, eps), t) - h;
+        vec3 n = normalize(vec3(-hx * 5.2, -hy * 5.2, 0.35));
+
+        vec3 lightDir = normalize(vec3(uTilt.x * 0.9 + 0.25, -uTilt.y * 0.9 + 0.35, 0.75));
+        vec3 viewDir = vec3(0.0, 0.0, 1.0);
+        vec3 halfVec = normalize(lightDir + viewDir);
+
+        float diff = max(dot(n, lightDir), 0.0);
+        float spec = pow(max(dot(n, halfVec), 0.0), 14.0);
+        float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.4);
+
+        // Blend velvety dark silk base -> luminous silk folds -> iridescent specular
+        vec3 col = mix(uBase, uMid, smoothstep(0.18, 0.78, h));
+        col = mix(col, uSilk, smoothstep(0.45, 0.92, h) * (0.34 + diff * 0.38));
+        col += uAccent * fresnel * (0.28 + uFlash * 0.25);
+        col += mix(uSilk, vec3(1.0), 0.55) * spec * (0.42 + uFlash * 0.36);
+
+        // Soft spotlight halo behind the center card
+        float centerDist = length(p - uTilt * 0.08);
+        float halo = exp(-centerDist * centerDist * 3.1);
+        col += mix(uSilk, uAccent, 0.45) * halo * (0.16 + uFlash * 0.16);
+
+        // Add iridescent tap shockwave glow
+        col += mix(uSilk, vec3(1.0, 0.96, 1.0), 0.45) * rippleGlow * 0.55;
+        col += ripplePrism * vec3(1.0, 0.85, 1.0) * 0.38;
+
+        // Subtle fine stardust shimmer
+        vec2 starCell = floor(uv * uRes * 0.065);
+        vec2 starLocal = fract(uv * uRes * 0.065) - 0.5;
+        float rnd = hash(starCell);
+        if (rnd > 0.986) {
+          float tw = 0.5 + 0.5 * sin(uTime * (1.2 + fract(rnd * 13.7) * 2.1) + rnd * 62.8);
+          float dStar = length(starLocal);
+          float glow = smoothstep(0.22, 0.0, dStar) * tw * (0.38 + uFlash * 0.35);
+          col += mix(uAccent, vec3(1.0), 0.65) * glow;
+        }
+
+        // Gentle filmic tone curve
+        col = col / (1.0 + col * 0.28);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) {
+      gl = null;
+      return;
+    }
+
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, vs);
+    gl.attachShader(glProg, fs);
+    gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
+      gl = null;
+      return;
+    }
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(glProg, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    glUniforms = {
+      uRes: gl.getUniformLocation(glProg, "uRes"),
+      uTime: gl.getUniformLocation(glProg, "uTime"),
+      uTilt: gl.getUniformLocation(glProg, "uTilt"),
+      uFlash: gl.getUniformLocation(glProg, "uFlash"),
+      uBase: gl.getUniformLocation(glProg, "uBase"),
+      uMid: gl.getUniformLocation(glProg, "uMid"),
+      uSilk: gl.getUniformLocation(glProg, "uSilk"),
+      uAccent: gl.getUniformLocation(glProg, "uAccent"),
+      uRipples: gl.getUniformLocation(glProg, "uRipples"),
+    };
+
+    silkCanvas.classList.add("ready");
+  }
+
+  function resizeSilk() {
+    if (!gl) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.65);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (silkCanvas.width !== w || silkCanvas.height !== h) {
+      silkCanvas.width = w;
+      silkCanvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+
+  function pushRipple(clientX, clientY, amp = 1.0) {
+    const nx = clientX / Math.max(1, window.innerWidth);
+    const ny = 1.0 - clientY / Math.max(1, window.innerHeight);
+    ripples[rippleCursor] = { x: nx, y: ny, t: simTime, amp };
+    rippleCursor = (rippleCursor + 1) % MAX_RIPPLES;
+  }
+
+  function renderSilk(tiltVal, flashVal, dtScale = 1) {
+    if (!gl || !glProg) return;
+    const target = THEMES[themeIndex].shader;
+    const lerp = 1 - Math.pow(1 - 0.1, dtScale);
+    for (let i = 0; i < 3; i++) {
+      liveShader.base[i] += (target.base[i] - liveShader.base[i]) * lerp;
+      liveShader.mid[i] += (target.mid[i] - liveShader.mid[i]) * lerp;
+      liveShader.silk[i] += (target.silk[i] - liveShader.silk[i]) * lerp;
+      liveShader.accent[i] += (target.accent[i] - liveShader.accent[i]) * lerp;
+    }
+
+    gl.useProgram(glProg);
+    gl.uniform2f(glUniforms.uRes, silkCanvas.width, silkCanvas.height);
+    gl.uniform1f(glUniforms.uTime, simTime);
+    gl.uniform2f(glUniforms.uTilt, tiltVal.x, tiltVal.y);
+    gl.uniform1f(glUniforms.uFlash, flashVal);
+    gl.uniform3fv(glUniforms.uBase, liveShader.base);
+    gl.uniform3fv(glUniforms.uMid, liveShader.mid);
+    gl.uniform3fv(glUniforms.uSilk, liveShader.silk);
+    gl.uniform3fv(glUniforms.uAccent, liveShader.accent);
+
+    const flat = new Float32Array(MAX_RIPPLES * 4);
+    for (let i = 0; i < MAX_RIPPLES; i++) {
+      flat[i * 4] = ripples[i].x;
+      flat[i * 4 + 1] = ripples[i].y;
+      flat[i * 4 + 2] = ripples[i].t;
+      flat[i * 4 + 3] = ripples[i].amp;
+    }
+    gl.uniform4fv(glUniforms.uRipples, flat);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  /* ================================================================
+     3. 3D AMBIENT BOKEH MOTES & TAP PRISM-SPARKLE / HEART BURSTS
+  ================================================================ */
+  const fxCanvas = document.getElementById("fx-canvas");
+  const fxCtx = fxCanvas.getContext("2d");
+  let fxW = 0;
+  let fxH = 0;
+  let fxDpr = 1;
+
+  const ambientMotes = [];
+  const burstParticles = [];
+  const shockRings = [];
+
+  function resizeFx() {
+    fxDpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth;
+    fxH = window.innerHeight;
+    fxCanvas.width = Math.max(1, Math.floor(fxW * fxDpr));
+    fxCanvas.height = Math.max(1, Math.floor(fxH * fxDpr));
+    fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+  }
+
+  function seedMotes() {
+    ambientMotes.length = 0;
+    const count = window.innerWidth < 640 ? 20 : 28;
+    for (let i = 0; i < count; i++) {
+      ambientMotes.push({
+        x: Math.random() * fxW,
+        y: Math.random() * fxH,
+        z: 0.35 + Math.random() * 0.95,
+        r: 1.2 + Math.random() * 2.8,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: -0.08 - Math.random() * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        star: Math.random() > 0.62,
+      });
+    }
+  }
+
+  function drawStar(ctx, x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    const inner = r * 0.24;
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      const aMid = a + Math.PI / 4;
+      if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      ctx.lineTo(Math.cos(aMid) * inner, Math.sin(aMid) * inner);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawMiniHeart(ctx, x, y, size, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    const s = size * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.95);
+    ctx.bezierCurveTo(-s * 1.45, s * 0.15, -s * 1.15, -s * 1.15, 0, -s * 0.35);
+    ctx.bezierCurveTo(s * 1.15, -s * 1.15, s * 1.45, s * 0.15, 0, s * 0.95);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnTapBurst(x, y, intensity = 1) {
+    if (reducedMotion) return;
+    const palette = THEMES[themeIndex].sparkleHues;
+    const count = Math.round((window.innerWidth < 640 ? 18 : 24) * intensity);
+
+    shockRings.push({
+      x,
+      y,
+      r: 8,
+      maxR: (window.innerWidth < 640 ? 95 : 130) * intensity,
+      life: 1,
+      color: palette[0],
+    });
+
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const spd = (1.6 + Math.random() * 4.4) * intensity;
+      const kindRoll = Math.random();
+      const kind = kindRoll > 0.78 ? "heart" : kindRoll > 0.32 ? "star" : "dot";
+      burstParticles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.55,
+        size: kind === "heart" ? 4.8 + Math.random() * 4.2 : kind === "star" ? 4.2 + Math.random() * 5.2 : 1.8 + Math.random() * 2.4,
+        rot: (Math.random() - 0.5) * 1.4,
+        vrot: (Math.random() - 0.5) * 0.08,
+        life: 1,
+        decay: 0.014 + Math.random() * 0.015,
+        kind,
+        color: palette[i % palette.length],
+      });
+    }
+  }
+
+  function spawnTrailSparkle(x, y) {
+    if (reducedMotion || burstParticles.length > 90) return;
+    const palette = THEMES[themeIndex].sparkleHues;
+    burstParticles.push({
+      x: x + (Math.random() - 0.5) * 14,
+      y: y + (Math.random() - 0.5) * 14,
+      vx: (Math.random() - 0.5) * 0.7,
+      vy: -0.45 - Math.random() * 0.7,
+      size: 2.5 + Math.random() * 3.8,
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.06,
+      life: 1,
+      decay: 0.028 + Math.random() * 0.02,
+      kind: Math.random() > 0.25 ? "star" : "heart",
+      color: palette[Math.floor(Math.random() * palette.length)],
     });
   }
-}
 
-if (
-  typeof DeviceOrientationEvent !== "undefined" &&
-  typeof DeviceOrientationEvent.requestPermission === "function"
-) {
-  host.addEventListener("pointerdown", requestOrientationPermission, { once: true });
-  window.addEventListener("pointerdown", requestOrientationPermission, { once: true });
-} else {
-  window.addEventListener("deviceorientation", onOrient);
-}
+  function renderFx(tiltVal, dt) {
+    fxCtx.clearRect(0, 0, fxW, fxH);
+    const palette = THEMES[themeIndex].sparkleHues;
+    fxCtx.globalCompositeOperation = "lighter";
 
-host.addEventListener("pointermove", onPointer);
-host.addEventListener("pointerleave", onLeave);
+    // Ambient floating 3D bokeh motes
+    if (!reducedMotion) {
+      for (const m of ambientMotes) {
+        if (!paused) {
+          m.x += m.vx * dt * 60;
+          m.y += m.vy * dt * 60;
+          if (m.y < -20) { m.y = fxH + 20; m.x = Math.random() * fxW; }
+          if (m.x < -20) m.x = fxW + 20;
+          if (m.x > fxW + 20) m.x = -20;
+        }
+        const px = m.x - tiltVal.x * 26 * m.z;
+        const py = m.y - tiltVal.y * 22 * m.z;
+        const twinkle = 0.24 + 0.36 * (0.5 + 0.5 * Math.sin(simTime * 1.4 + m.phase));
+        fxCtx.globalAlpha = twinkle * m.z;
+        fxCtx.fillStyle = palette[Math.floor(m.phase * 10) % palette.length];
+        if (m.star) {
+          drawStar(fxCtx, px, py, m.r * 2.1, m.phase + simTime * 0.25);
+        } else {
+          fxCtx.beginPath();
+          fxCtx.arc(px, py, m.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      }
+    }
+
+    // Tap shockwave rings
+    for (let i = shockRings.length - 1; i >= 0; i--) {
+      const r = shockRings[i];
+      r.life -= dt * 1.55;
+      if (r.life <= 0) {
+        shockRings.splice(i, 1);
+        continue;
+      }
+      const prog = 1 - r.life;
+      const eased = 1 - Math.pow(1 - prog, 3);
+      const rad = r.r + (r.maxR - r.r) * eased;
+      fxCtx.globalAlpha = r.life * 0.55;
+      fxCtx.strokeStyle = r.color;
+      fxCtx.lineWidth = Math.max(0.75, r.life * 2.2);
+      fxCtx.beginPath();
+      fxCtx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+      fxCtx.stroke();
+    }
+
+    // Burst sparkles & floating mini hearts
+    for (let i = burstParticles.length - 1; i >= 0; i--) {
+      const p = burstParticles[i];
+      p.x += p.vx * dt * 60;
+      p.y += p.vy * dt * 60;
+      p.vx *= 0.945;
+      p.vy = p.vy * 0.945 - 0.015;
+      p.rot += p.vrot * dt * 60;
+      p.life -= p.decay * dt * 60;
+      if (p.life <= 0) {
+        burstParticles.splice(i, 1);
+        continue;
+      }
+      const alpha = Math.pow(p.life, 1.35);
+      fxCtx.globalAlpha = alpha * 0.92;
+      fxCtx.fillStyle = p.color;
+      const sz = p.size * (0.45 + 0.65 * Math.sin(p.life * Math.PI * 0.85));
+      if (p.kind === "heart") {
+        drawMiniHeart(fxCtx, p.x, p.y, sz, p.rot);
+      } else if (p.kind === "star") {
+        drawStar(fxCtx, p.x, p.y, sz, p.rot);
+      } else {
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, sz * 0.55, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+    }
+
+    fxCtx.globalAlpha = 1;
+    fxCtx.globalCompositeOperation = "source-over";
+  }
+
+  /* ================================================================
+     4. HOLOGRAPHIC PHYSICS, TAP-TO-GLARE WAVE & 3D FLIP ENGINE
+  ================================================================ */
+  const stage = document.getElementById("stage");
+  const card = document.getElementById("card");
+  const cardEntrance = document.getElementById("card-entrance");
+  const cardAura = document.getElementById("card-aura");
+  const cardShadow = document.getElementById("card-shadow");
+  const dock = document.getElementById("dock");
+  const whisper = document.getElementById("whisper");
+  const btnFlip = document.getElementById("btn-flip");
+  const btnMotion = document.getElementById("btn-motion");
+  const iconMotion = document.getElementById("icon-motion");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeBtns = [...document.querySelectorAll("[data-theme]")];
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LAYER_SLOTS = 3;
+  const MAX_TILT = 18;
+
+  let themeIndex = 0;
+  let paused = false;
+  let hidden = false;
+  let simTime = 0;
+  let lastTs = performance.now();
+  let interacted = false;
+
+  function adjust(v, fromMin, fromMax, toMin, toMax) {
+    return toMin + ((toMax - toMin) * (v - fromMin)) / (fromMax - fromMin);
+  }
+  function clamp(v, min = -1, max = 1) {
+    return Math.min(Math.max(v, min), max);
+  }
+
+  class Follow {
+    constructor(stiffness) {
+      this.value = { x: 0, y: 0 };
+      this.target = { x: 0, y: 0 };
+      this.velocity = { x: 0, y: 0 };
+      this.speed = 0;
+      this.stiffness = stiffness;
+    }
+    step(dtScale) {
+      const k = 1 - Math.pow(1 - this.stiffness, dtScale);
+      const px = this.value.x;
+      const py = this.value.y;
+      this.value.x += (this.target.x - this.value.x) * k;
+      this.value.y += (this.target.y - this.value.y) * k;
+      this.velocity.x = this.value.x - px;
+      this.velocity.y = this.value.y - py;
+      const raw = Math.min(1, Math.hypot(this.velocity.x, this.velocity.y) * 14);
+      this.speed += (raw - this.speed) * (raw > this.speed ? 0.45 : 0.07);
+    }
+  }
+
+  class Kick {
+    constructor() {
+      this.amount = { x: 0, y: 0 };
+      this.life = 0;
+    }
+    fire(vx, vy, gain = 2.8) {
+      if (Math.hypot(vx, vy) < 0.002) return;
+      this.amount = { x: clamp(vx * gain, -0.9, 0.9), y: clamp(vy * gain, -0.9, 0.9) };
+      this.life = 1;
+    }
+    step(dtScale) {
+      if (this.life <= 0) return { x: 0, y: 0 };
+      this.life = Math.max(0, this.life - 0.032 * dtScale);
+      const e = Math.sin(this.life * Math.PI) * this.life;
+      return { x: this.amount.x * e, y: this.amount.y * e };
+    }
+  }
+
+  /* Tap-to-Glare impulse controller (gives EVERY mobile tap a juicy tilt + rainbow glare sweep!) */
+  const tapWave = {
+    active: false,
+    progress: 1,
+    duration: 1.18,
+    originX: 50,
+    originY: 50,
+    tiltX: 0.72,
+    tiltY: -0.58,
+    sweepAngle: 124,
+    tapCount: 0,
+  };
+
+  function fireTapGlare(nx, ny, clientX, clientY, options = {}) {
+    const { withBurst = true, withRipple = true, duration = 1.15 } = options;
+    tapWave.tapCount++;
+    tapWave.active = true;
+    tapWave.progress = 0;
+    tapWave.duration = duration;
+    tapWave.originX = adjust(nx, -1, 1, 10, 90);
+    tapWave.originY = adjust(ny, -1, 1, 10, 90);
+
+    // Ensure even a dead-center tap creates a dramatic diagonal prism tilt & glare sweep
+    const mag = Math.hypot(nx, ny);
+    let tx = nx;
+    let ty = ny;
+    if (mag < 0.38) {
+      const golden = tapWave.tapCount * 2.399963 + 0.65;
+      tx = Math.cos(golden) * 0.88;
+      ty = Math.sin(golden) * 0.72;
+    } else {
+      const boost = Math.min(1.0, Math.max(0.84, mag * 1.18)) / mag;
+      tx = clamp(nx * boost, -1, 1);
+      ty = clamp(ny * boost, -1, 1);
+    }
+
+    tapWave.tiltX = tx;
+    tapWave.tiltY = ty;
+    tapWave.sweepAngle = Math.round(Math.atan2(ty, tx) * (180 / Math.PI) + 125);
+
+    if (withRipple) pushRipple(clientX, clientY, 1.0);
+    if (withBurst) spawnTapBurst(clientX, clientY, 1.0);
+    if (navigator.vibrate && withBurst) {
+      try { navigator.vibrate(10); } catch {}
+    }
+  }
+
+  /* 3D Card Flip damped harmonic spring */
+  let isFlipped = false;
+  let flipCurrent = 0;
+  let flipVelocity = 0;
+
+  function toggleFlip(clientX, clientY) {
+    isFlipped = !isFlipped;
+    btnFlip.classList.toggle("flipped", isFlipped);
+    btnFlip.setAttribute("aria-pressed", String(isFlipped));
+    const rect = card.getBoundingClientRect();
+    const cx = clientX ?? rect.left + rect.width * 0.5;
+    const cy = clientY ?? rect.top + rect.height * 0.5;
+    fireTapGlare(isFlipped ? 0.82 : -0.82, -0.35, cx, cy, { duration: 1.25 });
+    spawnTapBurst(cx, cy, 1.25);
+  }
+
+  const supportsOklabGrad =
+    typeof CSS !== "undefined" &&
+    CSS.supports &&
+    CSS.supports("background", "linear-gradient(118deg in oklab, white, black)");
+
+  /* Apply foil theme to CSS custom properties */
+  function applyTheme(index) {
+    themeIndex = index;
+    const T = THEMES[index];
+    const root = document.documentElement.style;
+    root.setProperty("--bg-fallback-1", T.bgFallback[0]);
+    root.setProperty("--bg-fallback-2", T.bgFallback[1]);
+    root.setProperty("--bg-fallback-3", T.bgFallback[2]);
+    root.setProperty("--aura-1", T.aura[0]);
+    root.setProperty("--aura-2", T.aura[1]);
+    root.setProperty("--aura-3", T.aura[2]);
+    root.setProperty("--ink-primary", T.inkPrimary);
+    root.setProperty("--ink-secondary", T.inkSecondary);
+    root.setProperty("--ink-micro", T.inkMicro);
+    root.setProperty("--ink-highlight", T.inkHighlight);
+    root.setProperty("--ink-shadow", T.inkShadow);
+    root.setProperty("--card-border-tint", T.borderTint);
+    if (themeMeta) themeMeta.setAttribute("content", T.metaColor);
+
+    const s = card.style;
+    const space = supportsOklabGrad ? " in oklab" : "";
+    s.setProperty("--tile-src", `url("${TILE_PHOTO}")`);
+    s.setProperty("--body-base", T.bodyBase);
+    s.setProperty("--body-grad", `linear-gradient(118deg${space}, ${T.body.join(", ")})`);
+    s.setProperty("--tile-dark", T.tile[0]);
+    s.setProperty("--tile-light", T.tile[1]);
+    s.setProperty("--glare-o", `${T.foil.glare}`);
+
+    for (let i = 0; i < LAYER_SLOTS; i++) {
+      const n = `--l${i + 1}`;
+      const L = T.foil.layers[i];
+      if (!L) {
+        s.setProperty(`${n}-img`, "none");
+        s.setProperty(`${n}-o`, "0");
+        continue;
+      }
+      s.setProperty(`${n}-img`, L.img);
+      s.setProperty(`${n}-size`, L.size);
+      s.setProperty(`${n}-blend`, L.blend);
+      s.setProperty(`${n}-filter`, L.filter);
+    }
+
+    themeBtns.forEach((btn, i) => {
+      btn.setAttribute("aria-pressed", String(i === index));
+    });
+  }
+
+  /* Apply per-frame holographic CSS variables */
+  function applyCardFrame(tiltVal, sheetVal, motion) {
+    const T = THEMES[themeIndex];
+    const foil = T.foil;
+    const { x, y } = tiltVal;
+    const s = card.style;
+
+    // Flip-adjusted horizontal reflection so the back face catches light naturally
+    const cosFlip = Math.cos((flipCurrent * Math.PI) / 180);
+    const faceSign = cosFlip >= 0 ? 1 : -1;
+    const lx = x * faceSign;
+    const sx = sheetVal.x * faceSign;
+
+    s.setProperty("--rx", `${(-y * MAX_TILT).toFixed(2)}deg`);
+    s.setProperty("--ry", `${(x * MAX_TILT).toFixed(2)}deg`);
+    s.setProperty("--flip", `${flipCurrent.toFixed(2)}deg`);
+    s.setProperty("--lift-z", `${motion.liftZ.toFixed(1)}px`);
+    s.setProperty("--float-y", `${motion.floatY.toFixed(2)}px`);
+    s.setProperty("--press", motion.press.toFixed(3));
+
+    // Sync ambient glow & floating shadow
+    const envStyle = cardEntrance.style;
+    envStyle.setProperty("--tx", x.toFixed(3));
+    envStyle.setProperty("--ty", y.toFixed(3));
+    envStyle.setProperty("--press", motion.press.toFixed(3));
+    envStyle.setProperty("--tap-flash", motion.tapFlash.toFixed(3));
+
+    const p = foil.parallax;
+    for (let i = 0; i < LAYER_SLOTS; i++) {
+      const L = foil.layers[i];
+      if (!L) continue;
+      const t = p * L.rate;
+      const n = `--l${i + 1}`;
+      s.setProperty(`${n}-x`, `${adjust(sx, -1, 1, 50 - t * 105, 50 + t * 105).toFixed(1)}%`);
+      s.setProperty(`${n}-y`, `${adjust(sheetVal.y, -1, 1, 50 - t * 105, 50 + t * 105).toFixed(1)}%`);
+    }
+
+    const off = Math.min(1, Math.hypot(x, y));
+    s.setProperty("--off", off.toFixed(3));
+    envStyle.setProperty("--off", off.toFixed(3));
+
+    // Hidden hearts reveal — blooms on tilt AND immediately surges on tap!
+    const softOff = Math.min(1, Math.hypot(sx, sheetVal.y) + motion.tapFlash * 0.58);
+    const HEART_FROM = 0.28;
+    const ht = clamp((softOff - HEART_FROM) / (1 - HEART_FROM), 0, 1);
+    s.setProperty("--reveal", (ht * ht * (3 - 2 * ht) * 0.94).toFixed(3));
+
+    const ang = Math.atan2(sheetVal.y, sx) * (180 / Math.PI);
+    s.setProperty("--reveal-angle", `${(ang + 90).toFixed(0)}deg`);
+    s.setProperty("--reveal-x", `${adjust(sx, -1, 1, 80, 20).toFixed(1)}%`);
+    s.setProperty("--reveal-y", `${adjust(sheetVal.y, -1, 1, 80, 20).toFixed(1)}%`);
+
+    const SPOT = { x: -0.4, y: -0.35 };
+    const dSpot = Math.hypot(sx - SPOT.x, sheetVal.y - SPOT.y);
+    const hit = Math.max(0, 1 - dSpot / 0.42);
+    const spotBloom = Math.min(1, hit * hit * (3 - 2 * hit) + motion.tapFlash * 0.65);
+
+    const breathNow = 0.5 + 0.5 * Math.sin(simTime * 0.65) * Math.cos(simTime * 0.37);
+
+    for (let i = 0; i < LAYER_SLOTS; i++) {
+      const L = foil.layers[i];
+      if (!L) continue;
+      let o = Math.max(0, L.base + off * L.gain * (foil.bloom / 0.5));
+      o *= 1 + spotBloom * 0.55;
+      o *= 0.94 + breathNow * 0.06;
+      o += motion.tapFlash * 0.16;
+      s.setProperty(`--l${i + 1}-o`, Math.min(L.max ?? 0.72, o).toFixed(3));
+    }
+
+    const gxPct = adjust(lx, -1, 1, 10, 90);
+    const gyPct = adjust(y, -1, 1, 10, 90);
+    s.setProperty("--gx", `${gxPct.toFixed(1)}%`);
+    s.setProperty("--gy", `${gyPct.toFixed(1)}%`);
+    envStyle.setProperty("--gx", `${gxPct.toFixed(1)}%`);
+    envStyle.setProperty("--gy", `${gyPct.toFixed(1)}%`);
+
+    s.setProperty("--tile-x", `${adjust(sx, -1, 1, 57, 43).toFixed(1)}%`);
+    s.setProperty("--tile-y", `${adjust(sheetVal.y, -1, 1, 31, 21).toFixed(1)}%`);
+
+    // Portrait holographic negative color flip sweep (triggers on tilt AND tap!)
+    const FLIP_FROM = 0.44;
+    const flipMag = Math.min(1, Math.hypot(sx, sheetVal.y) + motion.tapFlash * 0.68);
+    const flipInvert = clamp((flipMag - FLIP_FROM) / (1 - FLIP_FROM), 0, 1);
+    s.setProperty("--tile-invert", flipInvert.toFixed(3));
+    s.setProperty("--tile-hue", `${(145 + flipInvert * 135).toFixed(0)}deg`);
+    s.setProperty("--tile-sweep-angle", `${(ang + 90).toFixed(0)}deg`);
+
+    const vmag = Math.hypot(motion.velocity.x, motion.velocity.y);
+    if (vmag > 0.0002) {
+      s.setProperty("--smear-angle", `${(Math.atan2(motion.velocity.y, motion.velocity.x) * (180 / Math.PI)).toFixed(0)}deg`);
+    }
+    s.setProperty("--smear", (Math.min(1, motion.speed + motion.tapFlash * 0.65) * 0.85).toFixed(3));
+    s.setProperty("--spot", spotBloom.toFixed(3));
+    s.setProperty("--emboss-x", `${(-lx * 1.15).toFixed(2)}px`);
+    s.setProperty("--emboss-y", `${(-y * 1.15).toFixed(2)}px`);
+    s.setProperty("--edge-l", Math.max(0, -lx).toFixed(3));
+    s.setProperty("--edge-r", Math.max(0, lx).toFixed(3));
+    s.setProperty("--edge-t", Math.max(0, -y).toFixed(3));
+    s.setProperty("--edge-b", Math.max(0, y).toFixed(3));
+    s.setProperty("--breath", breathNow.toFixed(3));
+
+    // Tap-to-glare wave ribbon + ripple variables
+    s.setProperty("--tap-x", `${tapWave.originX.toFixed(1)}%`);
+    s.setProperty("--tap-y", `${tapWave.originY.toFixed(1)}%`);
+    s.setProperty("--tap-sweep-angle", `${tapWave.sweepAngle}deg`);
+    s.setProperty("--tap-sweep", motion.tapSweep.toFixed(3));
+    s.setProperty("--tap-flash", motion.tapFlash.toFixed(3));
+    s.setProperty("--tap-ring", motion.tapRing.toFixed(3));
+    s.setProperty("--tap-ring-o", motion.tapRingO.toFixed(3));
+  }
+
+  /* ================================================================
+     5. INTERACTION DRIVER (TAP, DRAG, DOUBLE-TAP, GYRO, KEYBOARD)
+  ================================================================ */
+  const tilt = new Follow(0.17);
+  const sheet = new Follow(0.095);
+  const kick = new Kick();
+
+  let idlePhase = 0;
+  let pointerDown = false;
+  let hoverActive = false;
+  let activePointerId = null;
+  let pressVal = 0;
+  let pressTarget = 0;
+  let aim = { x: 0, y: 0 };
+  let lastTapTime = 0;
+  let lastTapPos = { x: 0, y: 0 };
+  let downPos = { x: 0, y: 0 };
+  let lastTrailTs = 0;
+
+  /* Gyroscope */
+  let orientActive = false;
+  let orientBase = null;
+  let orientValue = { x: 0, y: 0 };
+  let orientRequested = false;
+
+  function onDeviceOrientation(e) {
+    if (reducedMotion || paused) return;
+    if (e.beta == null || e.gamma == null) return;
+    if (!orientBase) {
+      orientBase = { beta: e.beta, gamma: e.gamma };
+      return;
+    }
+    orientActive = true;
+    orientValue = {
+      x: clamp((e.gamma - orientBase.gamma) / 18),
+      y: clamp((e.beta - orientBase.beta) / 18),
+    };
+  }
+
+  function requestOrientationOnce() {
+    if (orientRequested) return;
+    orientRequested = true;
+    if (
+      typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function"
+    ) {
+      DeviceOrientationEvent.requestPermission()
+        .then((state) => {
+          if (state === "granted") {
+            window.addEventListener("deviceorientation", onDeviceOrientation);
+          }
+        })
+        .catch(() => {});
+    } else if (typeof DeviceOrientationEvent !== "undefined") {
+      window.addEventListener("deviceorientation", onDeviceOrientation);
+    }
+  }
+
+  function markInteracted() {
+    if (interacted) return;
+    interacted = true;
+    whisper.classList.remove("visible");
+  }
+
+  function cardCoords(clientX, clientY) {
+    const rect = card.getBoundingClientRect();
+    return {
+      nx: clamp(((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1),
+      ny: clamp(((clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1),
+      inside:
+        clientX >= rect.left - 18 &&
+        clientX <= rect.right + 18 &&
+        clientY >= rect.top - 18 &&
+        clientY <= rect.bottom + 18,
+    };
+  }
+
+  /* Unified Pointer Handling (Mobile Tap + Drag + Desktop Click + Hover) */
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".dock")) return;
+    requestOrientationOnce();
+    markInteracted();
+
+    const { nx, ny, inside } = cardCoords(e.clientX, e.clientY);
+    aim = { x: nx, y: ny };
+    pointerDown = true;
+    activePointerId = e.pointerId;
+    downPos = { x: e.clientX, y: e.clientY };
+
+    try {
+      stage.setPointerCapture(e.pointerId);
+    } catch {}
+
+    if (inside) {
+      pressTarget = 1;
+      const now = performance.now();
+      const dtTap = now - lastTapTime;
+      const distTap = Math.hypot(e.clientX - lastTapPos.x, e.clientY - lastTapPos.y);
+
+      if (dtTap < 330 && distTap < 44) {
+        lastTapTime = 0;
+        toggleFlip(e.clientX, e.clientY);
+      } else {
+        lastTapTime = now;
+        lastTapPos = { x: e.clientX, y: e.clientY };
+        fireTapGlare(nx, ny, e.clientX, e.clientY);
+      }
+    } else {
+      // Tapping background silk still creates a liquid shockwave + subtle card glance!
+      fireTapGlare(nx * 0.72, ny * 0.72, e.clientX, e.clientY, { duration: 1.0 });
+    }
+  });
+
+  stage.addEventListener("pointermove", (e) => {
+    if (reducedMotion) return;
+    const isTouch = e.pointerType === "touch";
+    if (isTouch && !pointerDown) return;
+
+    const { nx, ny } = cardCoords(e.clientX, e.clientY);
+    aim = { x: nx, y: ny };
+    if (!isTouch) hoverActive = true;
+
+    if (pointerDown) {
+      const now = performance.now();
+      if (now - lastTrailTs > 46 && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 14) {
+        lastTrailTs = now;
+        spawnTrailSparkle(e.clientX, e.clientY);
+      }
+    }
+  });
+
+  function releasePointer(e) {
+    if (!pointerDown || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+    pointerDown = false;
+    activePointerId = null;
+    pressTarget = 0;
+    kick.fire(tilt.velocity.x, tilt.velocity.y, 2.8);
+    if (e.pointerType === "touch") {
+      hoverActive = false;
+    }
+  }
+
+  stage.addEventListener("pointerup", releasePointer);
+  stage.addEventListener("pointercancel", releasePointer);
+  stage.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "touch") {
+      hoverActive = false;
+      if (!pointerDown) {
+        kick.fire(tilt.velocity.x, tilt.velocity.y, 2.2);
+      }
+    }
+  });
+
+  /* Keyboard Accessibility */
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      markInteracted();
+      const rect = card.getBoundingClientRect();
+      fireTapGlare(0, 0, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+    } else if (e.key === "f" || e.key === "F") {
+      e.preventDefault();
+      markInteracted();
+      toggleFlip();
+    }
+  });
+
+  /* Dock Controls */
+  themeBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      markInteracted();
+      const idx = Number(btn.dataset.theme);
+      applyTheme(idx);
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      fireTapGlare(0.75, -0.45, cx, cy, { duration: 1.1 });
+    });
+  });
+
+  btnFlip.addEventListener("click", (e) => {
+    e.stopPropagation();
+    markInteracted();
+    toggleFlip();
+  });
+
+  function updateMotionIcon() {
+    if (paused) {
+      btnMotion.setAttribute("aria-label", "Play ambient motion");
+      iconMotion.innerHTML = '<polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none" />';
+    } else {
+      btnMotion.setAttribute("aria-label", "Pause ambient motion");
+      iconMotion.innerHTML = '<line x1="9" y1="6" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="18" />';
+    }
+  }
+
+  btnMotion.addEventListener("click", (e) => {
+    e.stopPropagation();
+    paused = !paused;
+    updateMotionIcon();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    hidden = document.hidden;
+    if (!hidden) lastTs = performance.now();
+  });
+
+  /* ================================================================
+     6. MAIN 60FPS ANIMATION LOOP
+  ================================================================ */
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (hidden) return;
+
+    const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    const dtScale = rawDt * 60;
+
+    if (!paused && !reducedMotion) {
+      simTime += rawDt;
+    }
+
+    // Advance tap-to-glare envelope (always runs on tap even when ambient is paused!)
+    let tapFlash = 0;
+    let tapSweep = -0.45;
+    let tapRing = 0;
+    let tapRingO = 0;
+    let tapTiltWeight = 0;
+
+    if (tapWave.active) {
+      tapWave.progress += rawDt / tapWave.duration;
+      if (tapWave.progress >= 1) {
+        tapWave.active = false;
+        tapWave.progress = 1;
+      } else {
+        const p = tapWave.progress;
+        // Fast luminous attack -> graceful silky decay
+        tapFlash = Math.sin(Math.min(1, p * 3.2) * Math.PI * 0.5) * Math.pow(1 - p, 1.45);
+        // Sweeps prism light band smoothly across entire card (-25% -> 130%)
+        const sweepEase = 1 - Math.pow(1 - p, 2.3);
+        tapSweep = -0.25 + sweepEase * 1.55;
+        // Expanding radial glare ring
+        const ringEase = 1 - Math.pow(1 - Math.min(1, p * 1.35), 2.5);
+        tapRing = ringEase;
+        tapRingO = Math.max(0, 1 - p * 1.35);
+        // Smooth physical tilt impulse envelope
+        tapTiltWeight = Math.sin(Math.min(1, p * 1.65) * Math.PI) * (1 - p * 0.55);
+      }
+    }
+
+    // Determine target 3D tilt
+    let targetX = 0;
+    let targetY = 0;
+
+    if (pointerDown || hoverActive) {
+      targetX = aim.x;
+      targetY = aim.y;
+    } else if (orientActive && !paused) {
+      targetX = orientValue.x;
+      targetY = orientValue.y;
+    } else if (!paused && !reducedMotion) {
+      idlePhase += rawDt * 0.62;
+      targetX = Math.sin(idlePhase) * 0.34;
+      targetY = Math.cos(idlePhase * 0.78) * 0.24;
+    }
+
+    // Blend tap-to-glare physical tilt impulse on top (works seamlessly on mobile tap & gyro!)
+    if (tapTiltWeight > 0.001 && !pointerDown) {
+      targetX = clamp(targetX * (1 - tapTiltWeight * 0.65) + tapWave.tiltX * tapTiltWeight * 0.96);
+      targetY = clamp(targetY * (1 - tapTiltWeight * 0.65) + tapWave.tiltY * tapTiltWeight * 0.92);
+    }
+
+    const k = kick.step(dtScale);
+    tilt.target.x = clamp(targetX + k.x);
+    tilt.target.y = clamp(targetY + k.y);
+    tilt.step(dtScale);
+
+    sheet.target.x = tilt.value.x;
+    sheet.target.y = tilt.value.y;
+    sheet.step(dtScale);
+
+    // Smooth press depth
+    pressVal += (pressTarget - pressVal) * (1 - Math.pow(1 - 0.24, dtScale));
+
+    // Damped spring 3D card flip (crisp physical overshoot + Z-lift pop!)
+    const flipTarget = isFlipped ? 180 : 0;
+    const flipForce = (flipTarget - flipCurrent) * 0.145;
+    flipVelocity = (flipVelocity + flipForce * dtScale) * Math.pow(0.77, dtScale);
+    flipCurrent += flipVelocity * dtScale;
+    if (Math.abs(flipTarget - flipCurrent) < 0.05 && Math.abs(flipVelocity) < 0.05) {
+      flipCurrent = flipTarget;
+      flipVelocity = 0;
+    }
+
+    // Lift the card toward the viewer while flipping so edges never clip
+    const flipSin = Math.abs(Math.sin((flipCurrent * Math.PI) / 180));
+    const liftZ = flipSin * 56;
+    const floatY = paused || reducedMotion ? 0 : Math.sin(simTime * 1.15) * 5.5;
+
+    applyCardFrame(tilt.value, sheet.value, {
+      speed: sheet.speed,
+      velocity: sheet.velocity,
+      press: pressVal,
+      liftZ,
+      floatY,
+      tapFlash,
+      tapSweep,
+      tapRing,
+      tapRingO,
+    });
+
+    renderSilk(tilt.value, tapFlash, dtScale);
+    renderFx(tilt.value, rawDt);
+  }
+
+  /* ================================================================
+     7. BOOTSTRAP & CINEMATIC ENTRANCE SWEEP
+  ================================================================ */
+  applyTheme(0);
+  initWebGL();
+  resizeSilk();
+  resizeFx();
+  seedMotes();
+
+  window.addEventListener("resize", () => {
+    resizeSilk();
+    resizeFx();
+    seedMotes();
+  });
+
+  requestAnimationFrame(tick);
+
+  // Cinematic reveal + automatic opening prism glare sweep
+  requestAnimationFrame(() => {
+    cardEntrance.classList.add("entered");
+    dock.classList.add("entered");
+
+    if (!reducedMotion) {
+      setTimeout(() => {
+        const rect = card.getBoundingClientRect();
+        fireTapGlare(0.82, -0.52, rect.left + rect.width * 0.62, rect.top + rect.height * 0.42, {
+          withBurst: false,
+          withRipple: true,
+          duration: 1.55,
+        });
+      }, 480);
+
+      setTimeout(() => {
+        if (!interacted) whisper.classList.add("visible");
+      }, 1750);
+
+      setTimeout(() => {
+        whisper.classList.remove("visible");
+      }, 6500);
+    }
+  });
+})();
 </script>
 </body>
 </html>
