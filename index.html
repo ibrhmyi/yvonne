@@ -489,34 +489,72 @@
     flex: 1;
   }
 
-  /* Multi-Faceted Iridescent Cut-Diamond Crystal Heart Jewel with Live Glare */
+  /* Modern White-Rainbow Opalescent Crystal Heart (no star, no idle animation — gradient & glare react only to movement) */
   .crystal-heart {
     position: relative;
-    width: clamp(26px, 7.6cqw, 40px);
+    width: clamp(24px, 6.8cqw, 35px);
     aspect-ratio: 1.08 / 1;
     flex: none;
     filter:
-      drop-shadow(0 2px 5px rgba(128, 66, 114, 0.24))
-      drop-shadow(0 0 calc(5px + var(--tap-flash, 0) * 12px) rgba(255, 255, 255, calc(0.65 + var(--tap-flash, 0) * 0.35)));
-    transform: translate3d(calc(var(--etch-x, 0px) * -0.9), calc(var(--etch-y, 0px) * -0.9), 0);
+      drop-shadow(0 1.5px 4px rgba(104, 48, 88, 0.3))
+      drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.9));
+    transform: translate3d(calc(var(--etch-x, 0px) * -0.8), calc(var(--etch-y, 0px) * -0.8), 0);
   }
 
-  .crystal-heart svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+  .crystal-heart__shape {
+    position: absolute;
+    inset: 0;
+    /* Sleek modern geometric heart mask */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath fill='%23000' d='M22 37.6C21.2 37.6 20.5 37.2 19.6 36.4C14.8 32 3.2 22.8 3.2 13.2C3.2 6.6 8.2 2 14.3 2C17.8 2 20.6 3.7 22 6.4C23.4 3.7 26.2 2 29.7 2C35.8 2 40.8 6.6 40.8 13.2C40.8 22.8 29.2 32 24.4 36.4C23.5 37.2 22.8 37.6 22 37.6Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath fill='%23000' d='M22 37.6C21.2 37.6 20.5 37.2 19.6 36.4C14.8 32 3.2 22.8 3.2 13.2C3.2 6.6 8.2 2 14.3 2C17.8 2 20.6 3.7 22 6.4C23.4 3.7 26.2 2 29.7 2C35.8 2 40.8 6.6 40.8 13.2C40.8 22.8 29.2 32 24.4 36.4C23.5 37.2 22.8 37.6 22 37.6Z'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    /* Pearlescent white-dominant crystal rainbow matching the back swipe strip palette */
+    background-image:
+      linear-gradient(
+        118deg,
+        #ffffff 0%,
+        #f2e4ee 16%,
+        #c8efff 34%,
+        #ffd0ee 52%,
+        #dacaff 70%,
+        #fff0d4 86%,
+        #ffffff 100%
+      );
+    background-size: 260% 260%;
+    background-position: var(--px, 50%) var(--py, 50%);
   }
 
-  /* Live glare sweep + diamond star glint on the crystal heart */
-  .crystal-heart__glint {
-    transform-origin: 16.5px 12.4px;
-    opacity: calc(0.58 + var(--off, 0) * 0.36 + var(--tap-flash, 0) * 0.42);
-    transform: rotate(calc(var(--spin, 24deg) * 0.7)) scale(calc(0.84 + var(--off, 0) * 0.28 + var(--tap-flash, 0) * 0.45));
+  /* Soft crystal sheen + movement/tap-driven specular glare across the heart */
+  .crystal-heart__shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--gx, 40%) var(--gy, 32%),
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 240, 250, 0.35) 36%,
+      rgba(196, 174, 212, 0.22) 100%
+    );
+    mix-blend-mode: soft-light;
   }
 
-  .crystal-heart__shine {
-    opacity: calc(0.32 + var(--off, 0) * 0.48 + var(--tap-flash, 0) * 0.55);
+  .crystal-heart__shape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--tap-angle, 124deg),
+      transparent calc(var(--tap-sweep, -0.35) * 100% - 26%),
+      rgba(255, 214, 240, 0.45) calc(var(--tap-sweep, -0.35) * 100% - 10%),
+      rgba(255, 255, 255, 0.98) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(186, 238, 255, 0.45) calc(var(--tap-sweep, -0.35) * 100% + 10%),
+      transparent calc(var(--tap-sweep, -0.35) * 100% + 26%)
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.18 + var(--off, 0) * 0.45 + var(--tap-flash, 0) * 0.85);
   }
 
   /* Modern Upright Sculpted Serif Foil Typography */
@@ -550,15 +588,14 @@
   }
 
   .identity-meta {
-    margin-top: 0.52em;
+    margin-top: 0.44em;
     font-family: var(--font-sans);
     font-weight: 500;
-    font-size: clamp(9.5px, 2.45cqw, 13px);
-    letter-spacing: 0.085em;
-    text-transform: uppercase;
+    font-size: clamp(11px, 2.85cqw, 14.5px);
+    letter-spacing: 0.005em;
     color: var(--ink-secondary);
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   /* Precision Dark-Crystal Filtered Portrait — Bottom-Aligned with Text */
@@ -742,6 +779,9 @@
   }
 
   .back-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
     font-family: var(--font-mono);
     font-weight: 400;
     font-size: clamp(9px, 2.25cqw, 12px);
@@ -749,6 +789,20 @@
     text-transform: uppercase;
     color: var(--ink-mono);
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
+  }
+
+  /* Crisp vector infinity symbol matching the exact weight and height of AUGUST 2026 — */
+  .back-inf-svg {
+    width: 1.85em;
+    height: 0.95em;
+    flex: none;
+    display: block;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0.75px 0 var(--ink-etch-hi));
   }
 
   .back-right {
@@ -759,7 +813,7 @@
   }
 
   .crystal-heart--back {
-    width: clamp(22px, 5.8cqw, 32px);
+    width: clamp(20px, 5.4cqw, 29px);
   }
 
   .back-serial {
@@ -825,29 +879,9 @@
 
           <div class="front-layout">
             <div class="front-col">
-              <!-- Smooth Iridescent Crystal-Gradient Heart (identical on front & back, zero facet lines) -->
+              <!-- Modern White-Rainbow Opalescent Crystal Heart (moves gradient & glare with card) -->
               <div class="crystal-heart" aria-hidden="true">
-                <svg viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="crystal-heart-grad" x1="3" y1="3" x2="41" y2="37" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#ffffff"/>
-                      <stop offset="22%" stop-color="#9ee8ff"/>
-                      <stop offset="50%" stop-color="#ffb4e6"/>
-                      <stop offset="76%" stop-color="#bda6ff"/>
-                      <stop offset="100%" stop-color="#ffe7c2"/>
-                    </linearGradient>
-                    <radialGradient id="crystal-heart-sheen" cx="34%" cy="28%" r="58%">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-                      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.18"/>
-                      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <path d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
-                        fill="url(#crystal-heart-grad)"/>
-                  <path class="crystal-heart__shine" d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
-                        fill="url(#crystal-heart-sheen)"/>
-                  <path class="crystal-heart__glint" d="M16.5 4.5L17.5 11.4L24.4 12.4L17.5 13.4L16.5 20.3L15.5 13.4L8.6 12.4L15.5 11.4L16.5 4.5Z" fill="#ffffff"/>
-                </svg>
+                <div class="crystal-heart__shape"></div>
               </div>
 
               <div class="identity">
@@ -889,32 +923,17 @@
             <div class="back-footer">
               <div class="back-engraving">
                 <span class="back-title">Yvonne</span>
-                <span class="back-sub">August 2026 &mdash; &infin;</span>
+                <span class="back-sub">
+                  <span>August 2026 &mdash;</span>
+                  <svg class="back-inf-svg" viewBox="0 0 28 14" aria-hidden="true">
+                    <path d="M14 7C11.8 3.2 8.9 1.6 6.4 1.6C3.5 1.6 1.6 3.9 1.6 7C1.6 10.1 3.5 12.4 6.4 12.4C8.9 12.4 11.8 10.8 14 7C16.2 3.2 19.1 1.6 21.6 1.6C24.5 1.6 26.4 3.9 26.4 7C26.4 10.1 24.5 12.4 21.6 12.4C19.1 12.4 16.2 10.8 14 7Z"/>
+                  </svg>
+                </span>
               </div>
 
               <div class="back-right">
                 <div class="crystal-heart crystal-heart--back">
-                  <svg viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="crystal-heart-grad-b" x1="3" y1="3" x2="41" y2="37" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="22%" stop-color="#9ee8ff"/>
-                        <stop offset="50%" stop-color="#ffb4e6"/>
-                        <stop offset="76%" stop-color="#bda6ff"/>
-                        <stop offset="100%" stop-color="#ffe7c2"/>
-                      </linearGradient>
-                      <radialGradient id="crystal-heart-sheen-b" cx="34%" cy="28%" r="58%">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-                        <stop offset="45%" stop-color="#ffffff" stop-opacity="0.18"/>
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                      </radialGradient>
-                    </defs>
-                    <path d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
-                          fill="url(#crystal-heart-grad-b)"/>
-                    <path class="crystal-heart__shine" d="M22 37.2C19.6 35 4.2 22.8 4.2 13.4C4.2 7.5 8.8 3.2 14.4 3.2C18 3.2 20.7 5 22 7.8C23.3 5 26 3.2 29.6 3.2C35.2 3.2 39.8 7.5 39.8 13.4C39.8 22.8 24.4 35 22 37.2Z"
-                          fill="url(#crystal-heart-sheen-b)"/>
-                    <path class="crystal-heart__glint" d="M16.5 4.5L17.5 11.4L24.4 12.4L17.5 13.4L16.5 20.3L15.5 13.4L8.6 12.4L15.5 11.4L16.5 4.5Z" fill="#ffffff"/>
-                  </svg>
+                  <div class="crystal-heart__shape"></div>
                 </div>
                 <span class="back-serial">01 / 01</span>
               </div>
@@ -997,37 +1016,69 @@
         return a + b * cos(6.28318 * (c * t + d));
       }
 
+      float dot2(vec2 v) { return dot(v, v); }
+
+      // Exact Euclidean 2D Heart SDF (Lipschitz = 1.0 -> zero cuts or tears!)
+      float sdHeart2D(vec2 p) {
+        p.x = abs(p.x);
+        if (p.y + p.x > 1.0)
+          return sqrt(dot2(p - vec2(0.25, 0.75))) - 0.35355339;
+        return sqrt(min(
+          dot2(p - vec2(0.0, 1.0)),
+          dot2(p - 0.5 * max(p.x + p.y, 0.0))
+        )) * sign(p.x - p.y);
+      }
+
+      // Sculpted continuous 3D Liquid-Glass Heart Ribbon (exact tube along heart curve)
+      float sdHeartRibbon(vec3 p, float sc, float tubeR) {
+        vec2 h2 = (p.xy / sc) + vec2(0.0, 0.58);
+        float d2 = abs(sdHeart2D(h2)) * sc;
+        return length(vec2(d2, p.z)) - tubeR;
+      }
+
+      // Plump smooth 3D Liquid-Glass Heart Droplet
+      float sdHeartDrop(vec3 p, float sc, float roundR) {
+        vec2 h2 = (p.xy / sc) + vec2(0.0, 0.58);
+        float d2 = sdHeart2D(h2) * sc;
+        vec2 w = vec2(max(d2, 0.0), max(abs(p.z) - roundR * 0.25, 0.0));
+        float ext = min(max(d2, abs(p.z) - roundR * 0.25), 0.0) + length(w);
+        return ext - roundR;
+      }
+
       float mapScene(vec3 p) {
         vec3 q = p;
-        q.xz *= rot(uTime * 0.24 + uTilt.x * 0.58);
-        q.yz *= rot(uTime * 0.16 - uTilt.y * 0.46);
+        // Gentle orbital breathing + tilt/gyro parallax (keeps geometry safely clear of near plane)
+        q.xz *= rot(sin(uTime * 0.28) * 0.42 + uTilt.x * 0.52);
+        q.yz *= rot(cos(uTime * 0.21) * 0.22 - uTilt.y * 0.38);
 
-        vec3 tp = q;
-        tp.xy *= rot(0.55 + sin(uTime * 0.34) * 0.22);
-        tp.yz *= rot(0.38);
-        float twist = atan(tp.z, tp.x) * 2.0 + uTime * 0.65;
-        float majorR = 1.42 + 0.16 * sin(twist);
-        vec2 tq = vec2(length(tp.xz) - majorR, tp.y + 0.24 * cos(twist));
-        float dRing = length(tq) - (0.21 + 0.055 * sin(twist * 1.5));
+        // Primary large sculptural Liquid-Glass Heart Ribbon framing the card
+        vec3 h1 = q;
+        h1.xy *= rot(sin(uTime * 0.24) * 0.14);
+        float dMain = sdHeartRibbon(h1, 2.38 + uFlash * 0.08, 0.22);
 
-        vec3 tp2 = q;
-        tp2.xz *= rot(-0.85 - uTime * 0.19);
-        tp2.xy *= rot(1.18);
-        float twist2 = atan(tp2.z, tp2.x) * 3.0 - uTime * 0.5;
-        vec2 tq2 = vec2(length(tp2.xz) - (1.82 + 0.1 * sin(twist2)), tp2.y + 0.14 * cos(twist2));
-        float dArc = length(tq2) - 0.13;
+        // Secondary delicate counter-tilted Liquid-Glass Heart Ribbon for layered depth
+        vec3 h2 = q - vec3(0.0, 0.04, -0.45);
+        h2.xz *= rot(0.46 + cos(uTime * 0.2) * 0.24);
+        h2.xy *= rot(-0.22 + sin(uTime * 0.18) * 0.12);
+        float dInner = sdHeartRibbon(h2, 1.85, 0.125);
 
-        vec3 o1 = vec3(sin(uTime * 0.52) * 1.05, 1.28 + cos(uTime * 0.42) * 0.32, cos(uTime * 0.52) * 0.85);
-        vec3 o2 = vec3(-cos(uTime * 0.46) * 1.05, -1.26 - sin(uTime * 0.48) * 0.3, sin(uTime * 0.46) * 0.85);
-        vec3 o3 = vec3(cos(uTime * 0.38) * 1.52, sin(uTime * 0.62) * 0.58, -sin(uTime * 0.38) * 0.9);
-        float dOrb1 = length(q - o1) - (0.42 + uFlash * 0.06);
-        float dOrb2 = length(q - o2) - (0.38 + uFlash * 0.05);
-        float dOrb3 = length(q - o3) - 0.28;
+        // Orbiting plump 3D Liquid-Glass Heart droplets gliding above & below the card
+        vec3 o1 = vec3(sin(uTime * 0.44) * 0.85, 1.42 + cos(uTime * 0.38) * 0.18, cos(uTime * 0.44) * 0.48);
+        vec3 p1 = q - o1;
+        p1.xy *= rot(sin(uTime * 0.5) * 0.25);
+        p1.xz *= rot(uTime * 0.35);
+        float dDrop1 = sdHeartDrop(p1, 0.54 + uFlash * 0.05, 0.14);
 
-        float d = smin(dRing, dArc, 0.38);
-        d = smin(d, dOrb1, 0.48);
-        d = smin(d, dOrb2, 0.48);
-        d = smin(d, dOrb3, 0.42);
+        vec3 o2 = vec3(-cos(uTime * 0.39) * 0.82, -1.38 - sin(uTime * 0.42) * 0.18, sin(uTime * 0.39) * 0.48);
+        vec3 p2 = q - o2;
+        p2.xy *= rot(-cos(uTime * 0.45) * 0.25);
+        p2.xz *= rot(-uTime * 0.3);
+        float dDrop2 = sdHeartDrop(p2, 0.46 + uFlash * 0.04, 0.12);
+
+        // Smooth seamless liquid-glass fusion (zero hard seams or clipping cuts!)
+        float d = smin(dMain, dInner, 0.32);
+        d = smin(d, dDrop1, 0.42);
+        d = smin(d, dDrop2, 0.42);
         return d;
       }
 
@@ -1101,18 +1152,18 @@
         vec3 prismTint = spectrum(sp.x * 0.48 - sp.y * 0.34 + uTime * 0.08 + uTilt.x * 0.25);
         bg = mix(bg, prismTint, causticField * (0.26 + uFlash * 0.18));
 
-        float camZ = mix(5.85, 4.35, smoothstep(0.45, 1.25, aspect));
-        vec3 ro = vec3(uTilt.x * 0.42, -uTilt.y * 0.34, camZ);
-        vec3 rd = normalize(vec3(sp * 1.06, -1.68));
+        float camZ = mix(6.5, 4.95, smoothstep(0.45, 1.25, aspect));
+        vec3 ro = vec3(uTilt.x * 0.36, -uTilt.y * 0.3, camZ);
+        vec3 rd = normalize(vec3(sp * 1.04, -1.72));
 
         float t = 0.0;
         float hit = 0.0;
-        for (int i = 0; i < 32; i++) {
+        for (int i = 0; i < 56; i++) {
           vec3 pos = ro + rd * t;
           float d = mapScene(pos);
-          if (d < 0.004) { hit = 1.0; break; }
-          t += d * 0.88;
-          if (t > 10.5) break;
+          if (d < 0.0025) { hit = 1.0; break; }
+          t += d * 0.72;
+          if (t > 16.0) break;
         }
 
         vec3 col = bg;
