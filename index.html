@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f5f3f6" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121114'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f6dce8'%3EY%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#f5eef3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23161014'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f7dce9'%3EY%3C/text%3E%3C/svg%3E" />
 <title>Yvonne</title>
 <meta name="description" content="Yvonne — GF since August 2026." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-  /* Houdini animated angle for Liquid Glass specular rim refraction */
   @property --rim-angle {
     syntax: "<angle>";
     inherits: false;
-    initial-value: 120deg;
+    initial-value: 115deg;
   }
 
   :root {
@@ -23,59 +22,20 @@
     --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --in-oklab: ;
-    --target-size: 36px;
 
-    /* Hardware Finish Tokens (Blush Pearl default) */
-    --studio-top: #fcfafd;
-    --studio-mid: #f4f1f5;
-    --studio-bot: #eae5ed;
-    --studio-glow: rgba(236, 168, 204, 0.3);
-    --studio-caustic: rgba(232, 152, 196, 0.38);
-    --aperture-line: rgba(236, 162, 204, 0.55);
-
-    --card-base: #f2dde7;
-    --card-grad: linear-gradient(142deg, #fcf4f8 0%, #f3dce7 46%, #e7c6d7 100%);
-    --card-edge: #dec1cf;
-    --card-outer-stroke: rgba(74, 40, 58, 0.14);
-    --rim-c1: rgba(255, 255, 255, 0.95);
-    --rim-c2: rgba(255, 196, 228, 0.65);
-    --rim-c3: rgba(186, 218, 255, 0.55);
-
-    --ink-primary: #25151e;
-    --ink-secondary: rgba(37, 21, 30, 0.58);
-    --ink-mono: rgba(37, 21, 30, 0.44);
-    --ink-etch-hi: rgba(255, 255, 255, 0.84);
-    --ink-etch-lo: rgba(72, 34, 54, 0.16);
-
-    --shadow-near: rgba(46, 24, 36, 0.17);
-    --shadow-far: rgba(46, 24, 36, 0.11);
-
-    --dock-bg: rgba(255, 255, 255, 0.64);
-    --dock-border: rgba(255, 255, 255, 0.92);
-    --dock-stroke: rgba(20, 12, 18, 0.08);
-    --dock-ink: #1d1a1f;
-    --dock-hover: rgba(20, 12, 18, 0.055);
-    --dock-shadow: 0 14px 36px -12px rgba(24, 12, 20, 0.16), 0 1px 2px rgba(0, 0, 0, 0.05);
-    --lens-ring: #1d1a1f;
-    --whisper-ink: rgba(29, 26, 31, 0.48);
-    --ripple-stroke: rgba(196, 118, 162, 0.34);
-    --focus-ring: #0071e3;
-
-    --foil-opacity: 0.64;
-    --glare-strength: 0.82;
-    --irid-blend: soft-light;
-    --prism-blend: overlay;
-    --glare-blend: overlay;
-    --tile-border: rgba(255, 255, 255, 0.8);
-    --tile-shadow: rgba(54, 24, 40, 0.2);
+    --bg-base: #f5eef3;
+    --card-base: #f4dfe9;
+    --card-grad: linear-gradient(140deg, #fdf6fa 0%, #f5dfea 45%, #e8c6d8 100%);
+    --card-edge: #dfc0cf;
+    --ink-primary: #24131c;
+    --ink-secondary: rgba(36, 19, 28, 0.58);
+    --ink-mono: rgba(36, 19, 28, 0.45);
+    --ink-etch-hi: rgba(255, 255, 255, 0.86);
+    --ink-etch-lo: rgba(74, 32, 54, 0.17);
   }
 
   @supports (background: linear-gradient(in oklab, white, black)) {
     :root { --in-oklab: in oklab; }
-  }
-
-  @media (pointer: coarse) {
-    :root { --target-size: 44px; }
   }
 
   *, *::before, *::after {
@@ -88,129 +48,107 @@
   html, body {
     height: 100%;
     min-height: 100%;
-    background: var(--studio-mid);
-    color: var(--dock-ink);
+    background: var(--bg-base);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow: hidden;
     overscroll-behavior: none;
-    transition: background-color 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* ===== Architectural Gallery Studio Backdrop ===== */
-  .studio {
+  /* ===== Full-Bleed Real-Time WebGL Raymarched Liquid-Glass Studio ===== */
+  .studio-fallback {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 92% 60% at 50% 0% var(--in-oklab), var(--studio-top), transparent 72%),
-      linear-gradient(180deg var(--in-oklab), var(--studio-top) 0%, var(--studio-mid) 52%, var(--studio-bot) 100%);
-    transition: background 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      radial-gradient(ellipse 85% 65% at 28% 22% var(--in-oklab), #fff6fb, transparent 68%),
+      radial-gradient(ellipse 75% 70% at 76% 78% var(--in-oklab), #eedbe8, transparent 70%),
+      linear-gradient(180deg var(--in-oklab), #fbf7fa 0%, #f2e8f0 55%, #e9dce7 100%);
   }
 
-  /* Whisper-fine studio grain so flat porcelain/obsidian surfaces feel photographic */
-  .studio-grain {
+  #gl-studio,
+  #glint-canvas {
     position: fixed;
     inset: 0;
-    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
     pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
-  /* Overhead Apple Keynote softbox bloom tracking card orientation */
-  .studio-light {
+  #gl-studio {
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #gl-studio.ready { opacity: 1; }
+
+  #glint-canvas {
+    z-index: 5;
+  }
+
+  /* Whisper-fine photographic micro-grain */
+  .film-grain {
     position: fixed;
-    inset: -12%;
-    z-index: 0;
+    inset: 0;
+    z-index: 2;
     pointer-events: none;
-    background: radial-gradient(
-      ellipse 56% 46% at var(--lx, 50%) var(--ly, 42%),
-      var(--studio-glow) 0%,
-      transparent 72%
-    );
-    opacity: calc(0.74 + var(--tap-pulse, 0) * 0.26);
-    will-change: opacity;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
-  /* Keynote entrance light-aperture beam */
-  .aperture-beam {
+  /* Keynote opening optical light slit */
+  .aperture-slit {
     position: fixed;
     left: 50%;
-    top: 48%;
-    width: min(76vw, 560px);
-    height: 1px;
-    z-index: 1;
+    top: 50%;
+    width: min(84vw, 640px);
+    height: 1.5px;
+    z-index: 3;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent 0%, var(--aperture-line) 50%, transparent 100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 174, 218, 0.5) 26%,
+      rgba(255, 255, 255, 0.95) 50%,
+      rgba(176, 224, 255, 0.5) 74%,
+      transparent 100%
+    );
     transform: translate(-50%, -50%) scaleX(0);
     opacity: 0;
-    filter: blur(0.5px);
+    filter: blur(0.6px);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .aperture-beam.play {
-      animation: aperture-open 1250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .aperture-slit.play {
+      animation: slit-bloom 1350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   }
 
-  @keyframes aperture-open {
+  @keyframes slit-bloom {
     0% { transform: translate(-50%, -50%) scaleX(0); opacity: 0; }
-    35% { transform: translate(-50%, -50%) scaleX(1.08); opacity: 0.9; }
-    100% { transform: translate(-50%, -50%) scaleX(1.35); opacity: 0; }
+    32% { transform: translate(-50%, -50%) scaleX(1.06); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scaleX(1.42); opacity: 0; }
   }
 
-  /* Spatial Liquid Glass tap refraction ring layer (VisionOS-clean 1px optical wave) */
-  .spatial-ripples {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .spatial-ring {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    margin: -12px 0 0 -12px;
-    border-radius: 50%;
-    border: 1px solid var(--ripple-stroke);
-    box-shadow: 0 0 18px var(--studio-glow);
-    will-change: transform, opacity;
-    animation: spatial-wave 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  @keyframes spatial-wave {
-    0% { transform: scale(1); opacity: 0.82; }
-    100% { transform: scale(15.5); opacity: 0; }
-  }
-
-  /* ===== Main Stage ===== */
-  .app {
-    position: relative;
-    z-index: 2;
-    height: 100dvh;
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    align-items: center;
-    justify-items: center;
-    padding-top: max(20px, env(safe-area-inset-top, 0px));
-    padding-bottom: max(22px, env(safe-area-inset-bottom, 0px));
-    padding-left: max(20px, env(safe-area-inset-left, 0px));
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
-  }
-
+  /* ===== Zero-Chrome Full-Screen Interactive Stage ===== */
   .stage {
     position: relative;
+    z-index: 4;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding:
+      max(20px, env(safe-area-inset-top, 0px))
+      max(18px, env(safe-area-inset-right, 0px))
+      max(20px, env(safe-area-inset-bottom, 0px))
+      max(18px, env(safe-area-inset-left, 0px));
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -218,80 +156,78 @@
     perspective-origin: 50% 50%;
   }
 
-  /* Hero Product Entrance Rig */
+  /* Keynote 3D Hero Arrival Rig */
   .card-rig {
     position: relative;
-    width: min(90vw, 524px);
+    width: min(91vw, 540px);
     aspect-ratio: 1.586 / 1;
-    max-height: calc(100dvh - 186px);
+    max-height: calc(100dvh - 88px);
     display: flex;
     align-items: center;
     justify-content: center;
     transform-style: preserve-3d;
     opacity: 0;
-    transform: translateY(28px) scale(0.91) rotateX(10deg);
+    transform: translate3d(0, 34px, -90px) scale(0.88) rotateX(14deg) rotateY(-14deg);
     transition:
-      opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 1250ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  @media (max-height: 540px) {
+  @media (max-height: 500px) {
     .card-rig {
-      width: min(84vw, calc((100dvh - 130px) * 1.586));
+      width: min(84vw, calc((100dvh - 56px) * 1.586));
     }
   }
 
   .card-rig.entered {
     opacity: 1;
-    transform: translateY(0) scale(1) rotateX(0deg);
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
   }
 
-  /* Grounded Studio Caustic & Soft Ambient Shadows */
-  .studio-caustic {
+  /* Real-Time Chromatic Caustic Bounce & Physically Grounded Shadow */
+  .card-caustic {
     position: absolute;
-    inset: 4% 2% -10%;
-    border-radius: 34px;
+    inset: -6% -4% -16%;
+    border-radius: 38px;
     pointer-events: none;
     z-index: -2;
-    background: radial-gradient(
-      ellipse 74% 60% at var(--gx, 50%) var(--gy, 50%),
-      var(--studio-caustic) 0%,
-      transparent 72%
-    );
-    filter: blur(38px);
-    opacity: calc(0.46 + var(--off, 0) * 0.34 + var(--tap-flash, 0) * 0.4);
+    background:
+      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 162, 214, 0.44) 0%, transparent 66%),
+      radial-gradient(ellipse 56% 52% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(164, 216, 255, 0.34) 0%, transparent 68%);
+    filter: blur(42px) saturate(1.25);
+    opacity: calc(0.54 + var(--off, 0) * 0.34 + var(--tap-flash, 0) * 0.42);
     transform:
-      translate3d(calc(var(--tx, 0) * -22px), calc(var(--ty, 0) * -14px + 28px), -90px)
-      scale(calc(0.94 + var(--tap-flash, 0) * 0.1));
+      translate3d(calc(var(--tx, 0) * -26px), calc(var(--ty, 0) * -18px + 28px), -96px)
+      scale(calc(0.95 + var(--tap-flash, 0) * 0.1));
     will-change: transform, opacity;
   }
 
-  .studio-shadow {
+  .card-shadow {
     position: absolute;
-    inset: 6% 4% -2%;
+    inset: 5% 3.5% -3%;
     border-radius: 26px;
     pointer-events: none;
     z-index: -1;
-    background: var(--shadow-near);
-    filter: blur(26px);
-    opacity: calc(0.95 - var(--press, 0) * 0.24);
+    background: rgba(48, 22, 38, 0.2);
+    filter: blur(28px);
+    opacity: calc(0.96 - var(--press, 0) * 0.26);
     transform:
-      translate3d(calc(var(--tx, 0) * -18px), calc(var(--ty, 0) * -12px + 24px - var(--press, 0) * 8px), -70px)
-      scale(calc(0.955 - var(--press, 0) * 0.02));
+      translate3d(calc(var(--tx, 0) * -20px), calc(var(--ty, 0) * -14px + 26px - var(--press, 0) * 9px), -74px)
+      scale(calc(0.955 - var(--press, 0) * 0.025));
     will-change: transform, opacity;
   }
 
-  .studio-shadow::after {
+  .card-shadow::after {
     content: "";
     position: absolute;
-    inset: -8% -4% -16%;
-    border-radius: 36px;
-    background: var(--shadow-far);
-    filter: blur(44px);
-    transform: translateY(18px);
+    inset: -10% -5% -18%;
+    border-radius: 38px;
+    background: rgba(48, 22, 38, 0.12);
+    filter: blur(48px);
+    transform: translateY(20px);
   }
 
-  /* ===== 3D Milled Card Shell ===== */
+  /* ===== 3D Milled Solid-Thickness Titanium Card Shell ===== */
   .card-shell {
     position: relative;
     width: 100%;
@@ -301,32 +237,38 @@
     cursor: pointer;
     outline: none;
     transform:
-      translate3d(0, var(--float-y, 0px), calc(var(--lift-z, 0px) - var(--press, 0) * 14px))
+      translate3d(0, var(--float-y, 0px), calc(var(--lift-z, 0px) - var(--press, 0) * 16px))
       rotateX(var(--rx, 0deg))
       rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg)))
-      scale(calc(1 - var(--press, 0) * 0.015));
+      scale(calc(1 - var(--press, 0) * 0.016));
     will-change: transform;
   }
 
   .card-shell:focus-visible {
-    outline: 2.5px solid var(--focus-ring);
-    outline-offset: 8px;
+    outline: 2px solid rgba(118, 42, 82, 0.55);
+    outline-offset: 10px;
   }
 
-  /* Precision machined core thickness */
-  .card-core {
+  /* Multi-slice machined metallic thickness visible during 3D spin & steep tilts */
+  .card-slice {
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      var(--card-edge) 50%,
-      rgba(255, 255, 255, 0.55) 100%
+      rgba(255, 255, 255, 0.85) 0%,
+      #dfc0cf 34%,
+      #c69cb2 52%,
+      #f6e5ee 76%,
+      rgba(255, 255, 255, 0.78) 100%
     );
-    transform: translateZ(0px);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.65);
   }
+  .card-slice--1 { transform: translateZ(1.0px); }
+  .card-slice--2 { transform: translateZ(0.35px); }
+  .card-slice--3 { transform: translateZ(-0.35px); }
+  .card-slice--4 { transform: translateZ(-1.0px); }
 
   /* ===== Card Faces ===== */
   .card-face {
@@ -340,13 +282,12 @@
     isolation: isolate;
     background-color: var(--card-base);
     box-shadow:
-      0 0 0 0.5px var(--card-outer-stroke),
-      0 1px 2px rgba(0, 0, 0, 0.08);
-    transition: background-color 600ms ease;
+      0 0 0 0.5px rgba(74, 38, 56, 0.14),
+      0 1px 2px rgba(32, 14, 24, 0.09);
   }
 
-  .card-face--front { transform: translateZ(1.5px); }
-  .card-face--back { transform: rotateY(180deg) translateZ(1.5px); }
+  .card-face--front { transform: translateZ(1.8px); }
+  .card-face--back  { transform: rotateY(180deg) translateZ(1.8px); }
 
   .card-face > * {
     position: absolute;
@@ -355,45 +296,62 @@
     pointer-events: none;
   }
 
-  /* 1. Satin Anodized Titanium Surface */
+  /* 1. Creamy Satin Pearl-Rose Anodized Titanium Surface */
   .layer-body {
-    background-image: var(--card-grad);
-    transition: background-image 600ms ease;
+    background-image: linear-gradient(140deg var(--in-oklab), #fdf6fa 0%, #f5dfea 46%, #e7c4d6 100%);
   }
 
-  /* 2. Beadblasted micro-grain */
+  /* 2. Micro-Beadblasted Titanium Grain */
   .layer-grain {
     opacity: 0.22;
     mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.18' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
     background-size: 160px 160px;
   }
 
-  /* 3. Anisotropic Thin-Film Pearl Iridescence */
+  /* 3. Whisper-Fine Luxury Watchmaker Guilloché Filigree */
+  .layer-guilloche {
+    opacity: calc(0.08 + var(--off, 0) * 0.22 + var(--tap-flash, 0) * 0.26);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' opacity='0.75'%3E%3Cpath d='M0 30 Q 25 8 50 30 T 100 30 T 150 30 T 200 30'/%3E%3Cpath d='M0 30 Q 25 52 50 30 T 100 30 T 150 30 T 200 30'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 36%;
+    background-position: var(--px, 50%) var(--py, 50%);
+  }
+
+  /* 4. Anisotropic Thin-Film Mother-of-Pearl Iridescence */
   .layer-iridescence {
     background-image: conic-gradient(
       from var(--spin, 24deg) at var(--gx, 50%) var(--gy, 50%),
-      rgba(255, 188, 222, 0.58) 0deg,
-      rgba(255, 228, 190, 0.45) 55deg,
-      rgba(190, 244, 236, 0.48) 125deg,
-      rgba(188, 212, 255, 0.56) 195deg,
-      rgba(232, 192, 255, 0.58) 275deg,
-      rgba(255, 188, 222, 0.58) 360deg
+      rgba(255, 176, 218, 0.64) 0deg,
+      rgba(255, 224, 182, 0.5) 55deg,
+      rgba(176, 244, 234, 0.54) 125deg,
+      rgba(176, 206, 255, 0.62) 195deg,
+      rgba(228, 182, 255, 0.64) 275deg,
+      rgba(255, 176, 218, 0.64) 360deg
     );
-    mix-blend-mode: var(--irid-blend, soft-light);
-    opacity: calc(var(--foil-opacity) * (0.28 + var(--off, 0) * 0.72 + var(--tap-flash, 0) * 0.58));
+    mix-blend-mode: soft-light;
+    opacity: calc(0.26 + var(--off, 0) * 0.56 + var(--tap-flash, 0) * 0.44);
   }
 
+  /* 5. High-Precision Holographic Diffraction Grating */
   .layer-prism {
-    background-image: var(--prism-grad);
-    background-size: 280% 280%;
+    background-image: repeating-linear-gradient(
+      114deg,
+      rgba(255, 160, 208, 0.62) 0%,
+      rgba(255, 222, 166, 0.5) 4.5%,
+      rgba(166, 244, 226, 0.52) 9%,
+      rgba(168, 204, 255, 0.62) 13.5%,
+      rgba(222, 176, 255, 0.62) 18%,
+      rgba(255, 160, 208, 0.62) 22.5%
+    );
+    background-size: 300% 300%;
     background-position: var(--px, 50%) var(--py, 50%);
-    mix-blend-mode: var(--prism-blend, overlay);
-    filter: saturate(1.25) contrast(1.25);
-    opacity: calc(var(--foil-opacity) * (0.14 + var(--off, 0) * 0.56 + var(--tap-flash, 0) * 0.48));
+    mix-blend-mode: overlay;
+    filter: saturate(1.38) contrast(1.28);
+    opacity: calc(0.12 + var(--off, 0) * 0.48 + var(--tap-flash, 0) * 0.42);
   }
 
-  /* 4. Hidden Laser-Etched Micro-Hearts (catch light inside the moving cone) */
+  /* 6. Dual-Layer Hidden Laser-Etched Micro-Hearts (bloom inside specular light cone) */
   .layer-hearts,
   .layer-hearts--spec {
     background-repeat: repeat;
@@ -402,73 +360,87 @@
 
   .layer-hearts {
     mix-blend-mode: multiply;
-    opacity: calc(var(--heart-reveal, 0) * var(--heart-mul-o, 0.38));
-    background-image: var(--hearts-dark-svg);
-    -webkit-mask-image: radial-gradient(ellipse 68% 82% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 42%, transparent 78%);
-    mask-image: radial-gradient(ellipse 68% 82% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 42%, transparent 78%);
+    opacity: calc(var(--heart-reveal, 0) * 0.4);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238c3e66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(ellipse 70% 84% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.72) 44%, transparent 80%);
+    mask-image: radial-gradient(ellipse 70% 84% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.72) 44%, transparent 80%);
   }
 
   .layer-hearts--spec {
     mix-blend-mode: screen;
-    opacity: calc(var(--heart-reveal, 0) * var(--heart-lit-o, 0.78));
-    background-image: var(--hearts-lit-svg);
-    -webkit-mask-image: radial-gradient(ellipse 62% 76% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.68) 38%, transparent 72%);
-    mask-image: radial-gradient(ellipse 62% 76% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.68) 38%, transparent 72%);
+    opacity: calc(var(--heart-reveal, 0) * 0.88);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(ellipse 64% 78% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 74%);
+    mask-image: radial-gradient(ellipse 64% 78% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 74%);
   }
 
-  /* 5. Overhead Studio Softbox Reflection */
+  /* 7. Overhead Studio Softbox Reflection */
   .layer-softbox {
     background: radial-gradient(
-      ellipse 95% 85% at var(--gx, 50%) var(--gy, 50%),
-      rgba(255, 255, 255, 0.64) 0%,
-      rgba(255, 255, 255, 0.18) 32%,
-      rgba(0, 0, 0, 0.04) 72%,
-      rgba(0, 0, 0, 0.16) 100%
+      ellipse 92% 84% at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(255, 255, 255, 0.2) 32%,
+      rgba(0, 0, 0, 0.03) 72%,
+      rgba(42, 16, 32, 0.16) 100%
     );
     mix-blend-mode: soft-light;
-    opacity: calc(var(--glare-strength) * (0.85 + var(--tap-flash, 0) * 0.25));
+    opacity: calc(0.76 + var(--tap-flash, 0) * 0.24);
   }
 
-  /* 6. Optical Tap-to-Glare Sweeping Prism Blade + Fingertip Specular Bloom */
+  /* 8. Anamorphic Optical Tap-to-Glare Blade (RGB Chromatic Aberration Edge!) */
   .layer-tap-glare {
     background: linear-gradient(
-      var(--tap-angle, 124deg),
-      transparent calc(var(--tap-sweep, -0.35) * 100% - 20%),
-      rgba(255, 166, 218, 0.36) calc(var(--tap-sweep, -0.35) * 100% - 10%),
-      rgba(255, 234, 192, 0.3) calc(var(--tap-sweep, -0.35) * 100% - 5%),
-      rgba(255, 255, 255, 0.96) calc(var(--tap-sweep, -0.35) * 100%),
-      rgba(170, 232, 255, 0.4) calc(var(--tap-sweep, -0.35) * 100% + 5.5%),
-      rgba(218, 178, 255, 0.34) calc(var(--tap-sweep, -0.35) * 100% + 11%),
-      transparent calc(var(--tap-sweep, -0.35) * 100% + 21%)
+      var(--tap-angle, 122deg),
+      transparent calc(var(--tap-sweep, -0.35) * 100% - 22%),
+      rgba(255, 148, 212, 0.44) calc(var(--tap-sweep, -0.35) * 100% - 11%),
+      rgba(255, 224, 174, 0.36) calc(var(--tap-sweep, -0.35) * 100% - 5.5%),
+      rgba(255, 255, 255, 0.98) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(154, 228, 255, 0.48) calc(var(--tap-sweep, -0.35) * 100% + 5.5%),
+      rgba(212, 166, 255, 0.42) calc(var(--tap-sweep, -0.35) * 100% + 11.5%),
+      transparent calc(var(--tap-sweep, -0.35) * 100% + 22%)
     );
-    mix-blend-mode: var(--glare-blend, overlay);
+    mix-blend-mode: overlay;
     opacity: var(--tap-flash, 0);
   }
 
+  /* Secondary blinding white specular core line for unmistakable tap glare */
+  .layer-tap-core {
+    background: linear-gradient(
+      var(--tap-angle, 122deg),
+      transparent calc(var(--tap-sweep, -0.35) * 100% - 8%),
+      rgba(255, 255, 255, 0.88) calc(var(--tap-sweep, -0.35) * 100%),
+      transparent calc(var(--tap-sweep, -0.35) * 100% + 8%)
+    );
+    mix-blend-mode: screen;
+    opacity: calc(var(--tap-flash, 0) * 0.68);
+  }
+
+  /* Fingertip Liquid-Glass Caustic Bloom */
   .layer-tap-spot {
     background: radial-gradient(
       circle at var(--tap-x, 50%) var(--tap-y, 50%),
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 240, 252, 0.24) 22%,
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 224, 246, 0.32) 22%,
       transparent 56%
     );
     mix-blend-mode: screen;
-    opacity: calc(var(--tap-bloom, 0) * 0.76);
+    opacity: calc(var(--tap-bloom, 0) * 0.82);
   }
 
-  /* 7. Living Liquid Glass Specular Rim Refraction (CSS @property orbit) */
+  /* 9. Living Liquid-Glass Specular Rim Refraction */
   .layer-rim {
-    padding: 1.25px;
+    padding: 1.4px;
     background: conic-gradient(
       from var(--rim-angle),
       transparent 0deg,
-      var(--rim-c2) 38deg,
-      var(--rim-c1) 66deg,
-      var(--rim-c3) 96deg,
-      transparent 148deg,
-      transparent 230deg,
-      var(--rim-c1) 272deg,
-      transparent 325deg
+      rgba(255, 184, 224, 0.72) 34deg,
+      rgba(255, 255, 255, 0.98) 64deg,
+      rgba(176, 224, 255, 0.68) 94deg,
+      transparent 146deg,
+      transparent 224deg,
+      rgba(255, 255, 255, 0.92) 268deg,
+      rgba(232, 186, 255, 0.58) 298deg,
+      transparent 334deg
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -478,34 +450,31 @@
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     mask-composite: exclude;
-    opacity: calc(0.42 + var(--off, 0) * 0.36 + var(--tap-flash, 0) * 0.42);
+    opacity: calc(0.46 + var(--off, 0) * 0.38 + var(--tap-flash, 0) * 0.44);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .layer-rim {
-      animation: rim-orbit 11s linear infinite;
-    }
-    body.motion-paused .layer-rim {
-      animation-play-state: paused;
+      animation: rim-orbit 9.5s linear infinite;
     }
   }
 
   @keyframes rim-orbit {
-    to { --rim-angle: 480deg; }
+    to { --rim-angle: 475deg; }
   }
 
-  /* 8. Diamond-Cut Chamfered Metallic Bevel */
+  /* 10. Diamond-Cut Chamfered Metallic Bevel */
   .layer-chamfer {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, calc(0.32 + var(--edge-t, 0) * 0.58 + var(--tap-flash, 0) * 0.2)),
-      inset 0 -1px 0 rgba(255, 255, 255, calc(0.14 + var(--edge-b, 0) * 0.42)),
-      inset 1px 0 0 rgba(255, 255, 255, calc(0.18 + var(--edge-l, 0) * 0.48)),
-      inset -1px 0 0 rgba(255, 255, 255, calc(0.18 + var(--edge-r, 0) * 0.48)),
-      inset 0 -1.5px 3px rgba(0, 0, 0, calc(0.05 + var(--edge-t, 0) * 0.08)),
-      inset 0 1.5px 3px rgba(0, 0, 0, calc(0.04 + var(--edge-b, 0) * 0.06));
+      inset 0 1px 0 rgba(255, 255, 255, calc(0.36 + var(--edge-t, 0) * 0.58 + var(--tap-flash, 0) * 0.22)),
+      inset 0 -1px 0 rgba(255, 255, 255, calc(0.16 + var(--edge-b, 0) * 0.44)),
+      inset 1px 0 0 rgba(255, 255, 255, calc(0.2 + var(--edge-l, 0) * 0.5)),
+      inset -1px 0 0 rgba(255, 255, 255, calc(0.2 + var(--edge-r, 0) * 0.5)),
+      inset 0 -1.5px 3px rgba(56, 18, 38, calc(0.05 + var(--edge-t, 0) * 0.08)),
+      inset 0 1.5px 3px rgba(56, 18, 38, calc(0.04 + var(--edge-b, 0) * 0.06));
   }
 
-  /* ===== Front Face Content (Bespoke Editorial Minimalism) ===== */
+  /* ===== Front Face Content (Pure Sculpted Editorial Integrity) ===== */
   .front-layout {
     z-index: 4;
     color: var(--ink-primary);
@@ -514,7 +483,6 @@
     align-items: stretch;
     gap: 6%;
     padding: 7.4% 7.4% 7.2%;
-    transition: color 500ms ease;
   }
 
   .front-col {
@@ -526,7 +494,6 @@
     flex: 1;
   }
 
-  /* Sculpted minimal geometric heart emblem */
   .brand-mark {
     width: clamp(20px, 5.4cqw, 28px);
     height: auto;
@@ -544,7 +511,7 @@
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.015em;
-    font-size: clamp(32px, 11.4cqw, 60px);
+    font-size: clamp(32px, 11.4cqw, 62px);
     line-height: 0.92;
     text-wrap: balance;
     text-shadow:
@@ -572,10 +539,10 @@
     border-radius: clamp(13px, 3.2cqw, 18px);
     overflow: hidden;
     background: var(--card-edge);
-    transform: translate3d(calc(var(--etch-x, 0px) * -1.6), calc(var(--etch-y, 0px) * -1.6), 0);
+    transform: translate3d(calc(var(--etch-x, 0px) * -1.7), calc(var(--etch-y, 0px) * -1.7), 0);
     box-shadow:
-      0 0 0 1px var(--tile-border),
-      calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 5px) 16px -4px var(--tile-shadow),
+      0 0 0 1px rgba(255, 255, 255, 0.84),
+      calc(var(--etch-x, 0px) * -1.7) calc(var(--etch-y, 0px) * -1.7 + 6px) 18px -4px rgba(58, 22, 42, 0.22),
       0 1px 2px rgba(0, 0, 0, 0.12);
   }
 
@@ -590,45 +557,45 @@
     background-repeat: no-repeat;
     background-size: 124%;
     background-position: var(--tile-x, 50%) var(--tile-y, 26%);
-    filter: contrast(1.03) brightness(1.02) saturate(0.96);
+    filter: contrast(1.03) brightness(1.02) saturate(0.97);
   }
 
   .portrait-grade {
-    background: var(--portrait-tint, linear-gradient(160deg, rgba(255, 224, 238, 0.12), rgba(140, 62, 98, 0.08)));
+    background: linear-gradient(160deg, rgba(255, 224, 238, 0.12), rgba(140, 62, 98, 0.07));
     mix-blend-mode: soft-light;
   }
 
   .portrait-glass {
     background: linear-gradient(
-      var(--tap-angle, 128deg),
+      var(--tap-angle, 124deg),
       transparent calc(var(--tap-sweep, -0.35) * 100% - 22%),
-      rgba(255, 255, 255, 0.56) calc(var(--tap-sweep, -0.35) * 100%),
-      rgba(210, 238, 255, 0.22) calc(var(--tap-sweep, -0.35) * 100% + 9%),
+      rgba(255, 210, 238, 0.28) calc(var(--tap-sweep, -0.35) * 100% - 9%),
+      rgba(255, 255, 255, 0.68) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(196, 236, 255, 0.28) calc(var(--tap-sweep, -0.35) * 100% + 9%),
       transparent calc(var(--tap-sweep, -0.35) * 100% + 22%)
     );
     mix-blend-mode: screen;
-    opacity: calc(0.16 + var(--tap-flash, 0) * 0.76 + var(--off, 0) * 0.16);
+    opacity: calc(0.16 + var(--tap-flash, 0) * 0.82 + var(--off, 0) * 0.18);
   }
 
   .portrait-rim {
     border-radius: inherit;
     background: radial-gradient(
       farthest-corner circle at var(--gx, 50%) var(--gy, 50%),
-      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.28) 0%,
       transparent 58%,
-      rgba(0, 0, 0, 0.16) 100%
+      rgba(0, 0, 0, 0.15) 100%
     );
-    box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.6);
   }
 
-  /* ===== Back Face (Minimal Architectural Reverse) ===== */
+  /* ===== Back Face (Sculpted Minimal Reverse) ===== */
   .back-layout {
     z-index: 4;
     color: var(--ink-primary);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: color 500ms ease;
   }
 
   .back-strip {
@@ -637,10 +604,10 @@
     width: 100%;
     height: 17.5%;
     overflow: hidden;
-    background: var(--strip-base, linear-gradient(90deg, rgba(70, 44, 58, 0.1), rgba(70, 44, 58, 0.18), rgba(70, 44, 58, 0.1)));
+    background: linear-gradient(90deg, rgba(72, 40, 58, 0.1), rgba(72, 40, 58, 0.18), rgba(72, 40, 58, 0.1));
     box-shadow:
       inset 0 0.5px 0 rgba(0, 0, 0, 0.1),
-      inset 0 -0.5px 0 rgba(255, 255, 255, 0.35);
+      inset 0 -0.5px 0 rgba(255, 255, 255, 0.42);
   }
 
   .back-strip::before {
@@ -649,17 +616,17 @@
     inset: 0;
     background-image: repeating-linear-gradient(
       105deg,
-      rgba(255, 178, 214, 0.58) 0%,
-      rgba(255, 232, 172, 0.48) 6%,
-      rgba(176, 244, 232, 0.52) 12%,
-      rgba(178, 206, 255, 0.58) 18%,
-      rgba(226, 182, 255, 0.58) 24%,
-      rgba(255, 178, 214, 0.58) 30%
+      rgba(255, 168, 212, 0.64) 0%,
+      rgba(255, 228, 168, 0.52) 6%,
+      rgba(170, 244, 230, 0.56) 12%,
+      rgba(174, 206, 255, 0.62) 18%,
+      rgba(226, 178, 255, 0.62) 24%,
+      rgba(255, 168, 212, 0.64) 30%
     );
     background-size: 260% 260%;
     background-position: var(--px, 50%) 50%;
     mix-blend-mode: overlay;
-    opacity: calc(0.45 + var(--off, 0) * 0.45 + var(--tap-flash, 0) * 0.38);
+    opacity: calc(0.48 + var(--off, 0) * 0.46 + var(--tap-flash, 0) * 0.36);
   }
 
   .back-strip::after {
@@ -669,7 +636,7 @@
     background: linear-gradient(
       110deg,
       transparent calc(var(--tap-sweep, -0.35) * 100% - 14%),
-      rgba(255, 255, 255, 0.88) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(255, 255, 255, 0.92) calc(var(--tap-sweep, -0.35) * 100%),
       transparent calc(var(--tap-sweep, -0.35) * 100% + 14%)
     );
     mix-blend-mode: screen;
@@ -693,7 +660,7 @@
     font-family: var(--font-editorial);
     font-style: italic;
     font-weight: 400;
-    font-size: clamp(20px, 6.2cqw, 32px);
+    font-size: clamp(20px, 6.2cqw, 34px);
     line-height: 0.95;
     color: var(--ink-primary);
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
@@ -732,163 +699,8 @@
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
   }
 
-  /* ===== Morphing Liquid Glass Dock & Keynote Caption ===== */
-  .controls-wrap {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .caption-slot {
-    position: relative;
-    min-height: 18px;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-  }
-
-  .caption-text {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--whisper-ink);
-    opacity: 0;
-    filter: blur(5px);
-    transform: translateY(4px);
-    transition:
-      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 500ms ease;
-  }
-
-  .caption-text.visible {
-    opacity: 1;
-    filter: blur(0px);
-    transform: translateY(0);
-  }
-
-  .dock {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 5px 8px;
-    border-radius: 999px;
-    background: var(--dock-bg);
-    border: 0.5px solid var(--dock-stroke);
-    box-shadow:
-      var(--dock-shadow),
-      inset 0 0.75px 0 var(--dock-border);
-    backdrop-filter: blur(26px) saturate(185%);
-    -webkit-backdrop-filter: blur(26px) saturate(185%);
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
-    transition:
-      opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 420ms,
-      transform 850ms cubic-bezier(0.16, 1, 0.3, 1) 420ms,
-      background-color 600ms ease,
-      border-color 600ms ease,
-      box-shadow 600ms ease;
-  }
-
-  .dock.entered {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .swatches-group {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  /* Sliding optical glass ring that glides across finish swatches with spring physics */
-  .swatch-lens {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    pointer-events: none;
-    border: 1.5px solid var(--lens-ring);
-    opacity: 0.78;
-    transform: translate3d(var(--lens-x, 5px), -50%, 0);
-    transition:
-      transform 460ms ease-out,
-      border-color 500ms ease;
-    transition-timing-function: linear(0, 0.22 8%, 0.78 24%, 1.06 44%, 0.99 66%, 1.005 84%, 1);
-  }
-
-  .dock-sep {
-    width: 1px;
-    height: 16px;
-    margin: 0 4px;
-    background: var(--dock-stroke);
-    flex: none;
-  }
-
-  .dock-btn {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--dock-ink);
-    min-width: var(--target-size);
-    min-height: var(--target-size);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 450ms ease;
-  }
-
-  .dock-btn:hover { background: var(--dock-hover); }
-  .dock-btn:active { transform: scale(0.9); }
-  .dock-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-
-  .swatch {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    position: relative;
-    box-shadow:
-      inset 0 1px 1.5px rgba(0, 0, 0, 0.16),
-      inset 0 -0.75px 1px rgba(255, 255, 255, 0.58);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .dock-btn[aria-pressed="true"] .swatch { transform: scale(1.04); }
-
-  .swatch--blush { background: linear-gradient(145deg, #faebf2 0%, #e6bfd2 100%); }
-  .swatch--titanium { background: linear-gradient(145deg, #efeff2 0%, #c4c6ce 100%); }
-  .swatch--starlight { background: linear-gradient(145deg, #f8f0e4 0%, #dbc7ab 100%); }
-  .swatch--obsidian { background: linear-gradient(145deg, #3c3c44 0%, #141418 100%); }
-
-  .dock-icon {
-    width: 16px;
-    height: 16px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.65;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .dock-btn.flipped .dock-icon { transform: rotate(180deg); }
-
-  /* ===== Reduced Motion ===== */
   @media (prefers-reduced-motion: reduce) {
-    .card-rig,
-    .dock {
+    .card-rig {
       opacity: 1;
       transform: none;
       transition: none;
@@ -897,393 +709,641 @@
       transform: rotateY(var(--flip, 0deg)) !important;
       transition: transform 350ms ease;
     }
-    .spatial-ring { display: none; }
-    .caption-text { filter: none; }
   }
 </style>
 </head>
 <body>
-  <div class="studio" aria-hidden="true"></div>
-  <div class="studio-grain" aria-hidden="true"></div>
-  <div class="studio-light" id="studio-light" aria-hidden="true"></div>
-  <div class="aperture-beam" id="aperture-beam" aria-hidden="true"></div>
-  <div class="spatial-ripples" id="spatial-ripples" aria-hidden="true"></div>
+  <div class="studio-fallback" aria-hidden="true"></div>
+  <canvas id="gl-studio" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="aperture-slit" id="aperture-slit" aria-hidden="true"></div>
+  <canvas id="glint-canvas" aria-hidden="true"></canvas>
 
-  <main class="app">
-    <section class="stage" id="stage" aria-label="Interactive 3D holographic titanium card for Yvonne">
-      <div class="card-rig" id="card-rig">
-        <div class="studio-caustic" aria-hidden="true"></div>
-        <div class="studio-shadow" aria-hidden="true"></div>
+  <main class="stage" id="stage" aria-label="Interactive 3D holographic card for Yvonne">
+    <div class="card-rig" id="card-rig">
+      <div class="card-caustic" aria-hidden="true"></div>
+      <div class="card-shadow" aria-hidden="true"></div>
 
-        <div
-          class="card-shell"
-          id="card"
-          role="button"
-          tabindex="0"
-          aria-label="Yvonne, GF since August 2026. Tap to catch the light, drag to tilt, swipe or double-tap to flip."
-        >
-          <div class="card-core" aria-hidden="true"></div>
+      <div
+        class="card-shell"
+        id="card"
+        role="button"
+        tabindex="0"
+        aria-label="Yvonne, GF since August 2026. Tap to catch the light, drag to tilt, swipe or double-tap to flip."
+      >
+        <div class="card-slice card-slice--1" aria-hidden="true"></div>
+        <div class="card-slice card-slice--2" aria-hidden="true"></div>
+        <div class="card-slice card-slice--3" aria-hidden="true"></div>
+        <div class="card-slice card-slice--4" aria-hidden="true"></div>
 
-          <!-- FRONT FACE -->
-          <div class="card-face card-face--front">
-            <div class="layer-body"></div>
-            <div class="layer-grain"></div>
-            <div class="layer-iridescence"></div>
-            <div class="layer-prism"></div>
-            <div class="layer-hearts"></div>
-            <div class="layer-hearts--spec"></div>
-            <div class="layer-softbox"></div>
-            <div class="layer-tap-glare"></div>
-            <div class="layer-tap-spot"></div>
-            <div class="layer-rim"></div>
-            <div class="layer-chamfer"></div>
+        <!-- FRONT FACE -->
+        <div class="card-face card-face--front">
+          <div class="layer-body"></div>
+          <div class="layer-grain"></div>
+          <div class="layer-guilloche"></div>
+          <div class="layer-iridescence"></div>
+          <div class="layer-prism"></div>
+          <div class="layer-hearts"></div>
+          <div class="layer-hearts--spec"></div>
+          <div class="layer-softbox"></div>
+          <div class="layer-tap-glare"></div>
+          <div class="layer-tap-core"></div>
+          <div class="layer-tap-spot"></div>
+          <div class="layer-rim"></div>
+          <div class="layer-chamfer"></div>
 
-            <div class="front-layout">
-              <div class="front-col">
-                <svg class="brand-mark" viewBox="0 0 28 25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="front-layout">
+            <div class="front-col">
+              <svg class="brand-mark" viewBox="0 0 28 25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 22.8C12.3 21.3 2.5 13.7 2.5 7.5 2.5 3.9 5.3 1.4 8.7 1.4c2.3 0 4.2 1.2 5.3 3.1 1.1-1.9 3-3.1 5.3-3.1 3.4 0 6.2 2.5 6.2 6.1 0 6.2-9.8 13.8-11.5 15.3z" fill="currentColor" fill-opacity="0.14"/>
+              </svg>
+
+              <div class="identity">
+                <h1 class="identity-name">Yvonne</h1>
+                <p class="identity-meta">GF since August 2026</p>
+              </div>
+            </div>
+
+            <div class="portrait-frame" aria-hidden="true">
+              <div class="portrait-img"></div>
+              <div class="portrait-grade"></div>
+              <div class="portrait-glass"></div>
+              <div class="portrait-rim"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE -->
+        <div class="card-face card-face--back" aria-hidden="true">
+          <div class="layer-body"></div>
+          <div class="layer-grain"></div>
+          <div class="layer-guilloche"></div>
+          <div class="layer-iridescence"></div>
+          <div class="layer-prism"></div>
+          <div class="layer-hearts"></div>
+          <div class="layer-hearts--spec"></div>
+          <div class="layer-softbox"></div>
+          <div class="layer-tap-glare"></div>
+          <div class="layer-tap-core"></div>
+          <div class="layer-tap-spot"></div>
+          <div class="layer-rim"></div>
+          <div class="layer-chamfer"></div>
+
+          <div class="back-layout">
+            <div class="back-strip"></div>
+
+            <div class="back-footer">
+              <div class="back-engraving">
+                <span class="back-title">Yvonne</span>
+                <span class="back-sub">August 2026 &mdash; &infin;</span>
+              </div>
+
+              <div class="back-right">
+                <svg class="back-mark" viewBox="0 0 28 25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 22.8C12.3 21.3 2.5 13.7 2.5 7.5 2.5 3.9 5.3 1.4 8.7 1.4c2.3 0 4.2 1.2 5.3 3.1 1.1-1.9 3-3.1 5.3-3.1 3.4 0 6.2 2.5 6.2 6.1 0 6.2-9.8 13.8-11.5 15.3z" fill="currentColor" fill-opacity="0.14"/>
                 </svg>
-
-                <div class="identity">
-                  <h1 class="identity-name">Yvonne</h1>
-                  <p class="identity-meta">GF since August 2026</p>
-                </div>
-              </div>
-
-              <div class="portrait-frame" aria-hidden="true">
-                <div class="portrait-img"></div>
-                <div class="portrait-grade"></div>
-                <div class="portrait-glass"></div>
-                <div class="portrait-rim"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- BACK FACE -->
-          <div class="card-face card-face--back" aria-hidden="true">
-            <div class="layer-body"></div>
-            <div class="layer-grain"></div>
-            <div class="layer-iridescence"></div>
-            <div class="layer-prism"></div>
-            <div class="layer-hearts"></div>
-            <div class="layer-hearts--spec"></div>
-            <div class="layer-softbox"></div>
-            <div class="layer-tap-glare"></div>
-            <div class="layer-tap-spot"></div>
-            <div class="layer-rim"></div>
-            <div class="layer-chamfer"></div>
-
-            <div class="back-layout">
-              <div class="back-strip"></div>
-
-              <div class="back-footer">
-                <div class="back-engraving">
-                  <span class="back-title">Yvonne</span>
-                  <span class="back-sub">August 2026 &mdash; &infin;</span>
-                </div>
-
-                <div class="back-right">
-                  <svg class="back-mark" viewBox="0 0 28 25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 22.8C12.3 21.3 2.5 13.7 2.5 7.5 2.5 3.9 5.3 1.4 8.7 1.4c2.3 0 4.2 1.2 5.3 3.1 1.1-1.9 3-3.1 5.3-3.1 3.4 0 6.2 2.5 6.2 6.1 0 6.2-9.8 13.8-11.5 15.3z" fill="currentColor" fill-opacity="0.14"/>
-                  </svg>
-                  <span class="back-serial">01 / 01</span>
-                </div>
+                <span class="back-serial">01 / 01</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-
-    <footer class="controls-wrap">
-      <div class="caption-slot" aria-live="polite">
-        <p class="caption-text" id="caption">Tap to glare &middot; Swipe to flip</p>
-      </div>
-
-      <nav class="dock" id="dock" aria-label="Card finish and controls">
-        <div class="swatches-group" id="swatches-group">
-          <span class="swatch-lens" id="swatch-lens" aria-hidden="true"></span>
-          <button class="dock-btn" type="button" data-finish="0" aria-label="Blush Pearl finish" aria-pressed="true">
-            <span class="swatch swatch--blush"></span>
-          </button>
-          <button class="dock-btn" type="button" data-finish="1" aria-label="Liquid Titanium finish" aria-pressed="false">
-            <span class="swatch swatch--titanium"></span>
-          </button>
-          <button class="dock-btn" type="button" data-finish="2" aria-label="Warm Starlight finish" aria-pressed="false">
-            <span class="swatch swatch--starlight"></span>
-          </button>
-          <button class="dock-btn" type="button" data-finish="3" aria-label="Obsidian Prism finish" aria-pressed="false">
-            <span class="swatch swatch--obsidian"></span>
-          </button>
-        </div>
-
-        <span class="dock-sep" aria-hidden="true"></span>
-
-        <button class="dock-btn" type="button" id="btn-flip" aria-label="Flip card">
-          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 12a8 8 0 0 1 13.8-5.5L20 8.5" />
-            <path d="M20 4v4.5h-4.5" />
-            <path d="M20 12a8 8 0 0 1-13.8 5.5L4 15.5" />
-            <path d="M4 20v-4.5h4.5" />
-          </svg>
-        </button>
-
-        <button class="dock-btn" type="button" id="btn-motion" aria-label="Pause ambient motion">
-          <svg class="dock-icon" id="icon-motion" viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="9" y1="6.5" x2="9" y2="17.5" />
-            <line x1="15" y1="6.5" x2="15" y2="17.5" />
-          </svg>
-        </button>
-      </nav>
-    </footer>
+    </div>
   </main>
 
 <script>
 (() => {
   "use strict";
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, min = -1, max = 1) => Math.min(Math.max(v, min), max);
+  const map = (v, a, b, c, d) => c + ((d - c) * (v - a)) / (b - a);
+
   /* ================================================================
-     1. CURATED SIGNATURE HARDWARE FINISHES
+     1. REAL-TIME WEBGL SDF RAYMARCHED LIQUID-GLASS CRYSTAL STUDIO
+        Renders a floating translucent optical crystal sculpture &
+        prismatic light caustics inside a serene porcelain studio.
   ================================================================ */
-  function heartSvg(strokeHex) {
-    const s = encodeURIComponent(strokeHex);
-    return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='${s}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E")`;
+  const glCanvas = document.getElementById("gl-studio");
+  let gl = null;
+  let glProg = null;
+  let glUni = null;
+
+  const MAX_WAVES = 4;
+  const waves = Array.from({ length: MAX_WAVES }, () => ({ x: 0.5, y: 0.5, t: -99, amp: 0 }));
+  let waveIdx = 0;
+
+  function initStudioGL() {
+    if (reducedMotion) return;
+    try {
+      gl = glCanvas.getContext("webgl", {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      gl = null;
+    }
+    if (!gl) return;
+
+    const vert = `
+      attribute vec2 aPos;
+      varying vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const frag = `
+      precision highp float;
+      varying vec2 vUv;
+
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform vec2 uTilt;
+      uniform float uFlash;
+      uniform vec4 uWaves[4];
+
+      mat2 rot(float a) {
+        float c = cos(a), s = sin(a);
+        return mat2(c, -s, s, c);
+      }
+
+      // Smooth minimum for liquid-glass metaball fusion
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      // Iridescent thin-film spectral interference (richer opal / rose / prism dispersion)
+      vec3 spectrum(float t) {
+        vec3 a = vec3(0.84, 0.76, 0.88);
+        vec3 b = vec3(0.24, 0.22, 0.24);
+        vec3 c = vec3(1.0, 1.0, 1.0);
+        vec3 d = vec3(0.04, 0.28, 0.58);
+        return a + b * cos(6.28318 * (c * t + d));
+      }
+
+      // Sculpted floating Liquid-Glass crystal assembly in 3D space
+      float mapScene(vec3 p) {
+        vec3 q = p;
+        // Smooth 3D parallax orbit driven by card tilt / phone gyro
+        q.xz *= rot(uTime * 0.24 + uTilt.x * 0.58);
+        q.yz *= rot(uTime * 0.16 - uTilt.y * 0.46);
+
+        // Tall sculptural twisted Mobius-like liquid-glass ribbon (dramatic in both portrait & landscape)
+        vec3 tp = q;
+        tp.xy *= rot(0.55 + sin(uTime * 0.34) * 0.22);
+        tp.yz *= rot(0.38);
+        float twist = atan(tp.z, tp.x) * 2.0 + uTime * 0.65;
+        float majorR = 1.42 + 0.16 * sin(twist);
+        vec2 tq = vec2(length(tp.xz) - majorR, tp.y + 0.24 * cos(twist));
+        float dRing = length(tq) - (0.21 + 0.055 * sin(twist * 1.5));
+
+        // Second counter-orbiting slender optical crystal arc (creates layered Apple glass depth)
+        vec3 tp2 = q;
+        tp2.xz *= rot(-0.85 - uTime * 0.19);
+        tp2.xy *= rot(1.18);
+        float twist2 = atan(tp2.z, tp2.x) * 3.0 - uTime * 0.5;
+        vec2 tq2 = vec2(length(tp2.xz) - (1.82 + 0.1 * sin(twist2)), tp2.y + 0.14 * cos(twist2));
+        float dArc = length(tq2) - 0.13;
+
+        // Orbiting liquid-pearl droplets above & below the card
+        vec3 o1 = vec3(sin(uTime * 0.52) * 1.05, 1.28 + cos(uTime * 0.42) * 0.32, cos(uTime * 0.52) * 0.85);
+        vec3 o2 = vec3(-cos(uTime * 0.46) * 1.05, -1.26 - sin(uTime * 0.48) * 0.3, sin(uTime * 0.46) * 0.85);
+        vec3 o3 = vec3(cos(uTime * 0.38) * 1.52, sin(uTime * 0.62) * 0.58, -sin(uTime * 0.38) * 0.9);
+        float dOrb1 = length(q - o1) - (0.42 + uFlash * 0.06);
+        float dOrb2 = length(q - o2) - (0.38 + uFlash * 0.05);
+        float dOrb3 = length(q - o3) - 0.28;
+
+        float d = smin(dRing, dArc, 0.38);
+        d = smin(d, dOrb1, 0.48);
+        d = smin(d, dOrb2, 0.48);
+        d = smin(d, dOrb3, 0.42);
+        return d;
+      }
+
+      vec3 calcNormal(vec3 p) {
+        vec2 e = vec2(0.004, 0.0);
+        return normalize(vec3(
+          mapScene(p + e.xyy) - mapScene(p - e.xyy),
+          mapScene(p + e.yxy) - mapScene(p - e.yxy),
+          mapScene(p + e.yyx) - mapScene(p - e.yyx)
+        ));
+      }
+
+      // Rich high-contrast studio environment map (gives Liquid Glass true chrome-pearl sculpting!)
+      vec3 sampleStudioEnv(vec3 rd) {
+        float y = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
+        // Sculpted rose-slate shadow floor -> warm pearl horizon -> crisp porcelain zenith
+        vec3 env = mix(vec3(0.56, 0.44, 0.56), vec3(0.92, 0.86, 0.91), smoothstep(0.05, 0.55, y));
+        env = mix(env, vec3(0.99, 0.97, 0.99), smoothstep(0.55, 0.98, y));
+
+        // Architectural studio dark flags (negative fill!) for razor-crisp liquid glass contours
+        float negFlag = smoothstep(0.45, 0.88, dot(rd, normalize(vec3(-0.35, -0.58, 0.72))));
+        env = mix(env, vec3(0.32, 0.22, 0.34), negFlag * 0.58);
+
+        // Twin overhead studio softbox strips & chromatic rim lights
+        float box1 = smoothstep(0.80, 0.96, dot(rd, normalize(vec3(0.38 + uTilt.x * 0.32, 0.84, 0.38))));
+        float box2 = smoothstep(0.84, 0.98, dot(rd, normalize(vec3(-0.68, 0.46 - uTilt.y * 0.3, 0.56))));
+        float roseLight = smoothstep(0.45, 0.92, dot(rd, normalize(vec3(0.76, -0.22, -0.6))));
+        float opalLight = smoothstep(0.48, 0.92, dot(rd, normalize(vec3(-0.78, -0.18, -0.58))));
+
+        env += vec3(1.0, 0.99, 1.0) * box1 * (0.72 + uFlash * 0.35);
+        env += vec3(1.0, 0.92, 0.97) * box2 * 0.52;
+        env += vec3(0.99, 0.62, 0.82) * roseLight * 0.54;
+        env += vec3(0.58, 0.84, 1.0) * opalLight * 0.48;
+        return env;
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        float aspect = uRes.x / max(uRes.y, 1.0);
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+        // Tap-driven optical shockwave refraction & chromatic caustic rings
+        vec2 refractShift = vec2(0.0);
+        vec3 causticBurst = vec3(0.0);
+
+        for (int i = 0; i < 4; i++) {
+          vec4 w = uWaves[i];
+          float age = uTime - w.z;
+          if (age > 0.0 && age < 1.9 && w.w > 0.01) {
+            vec2 c = (w.xy - 0.5) * vec2(aspect, 1.0);
+            vec2 d = p - c;
+            float dist = length(d) + 0.0001;
+            float rad = age * 0.88;
+            float fade = exp(-age * 1.55) * w.w;
+
+            float ring = exp(-pow((dist - rad) * 9.5, 2.0)) * fade;
+            refractShift += (d / dist) * ring * 0.075;
+
+            float rCh = exp(-pow((dist - rad + 0.018) * 12.0, 2.0)) * fade;
+            float gCh = exp(-pow((dist - rad) * 12.0, 2.0)) * fade;
+            float bCh = exp(-pow((dist - rad - 0.018) * 12.0, 2.0)) * fade;
+            causticBurst += vec3(rCh * 1.0, gCh * 0.82, bCh * 1.08) * 0.36;
+          }
+        }
+
+        // Serene, tactile pearl-platinum studio wall (slightly deeper so Liquid Glass & Card pop in 3D!)
+        vec2 sp = p + refractShift;
+        vec3 bg = mix(
+          vec3(0.865, 0.825, 0.862),
+          vec3(0.968, 0.952, 0.966),
+          smoothstep(-0.68, 0.68, -sp.y + 0.14)
+        );
+
+        // Drifting architectural prism caustics cast across the gallery wall
+        float ribbonA = sin(sp.x * 3.1 - sp.y * 2.1 + uTime * 0.34 - uTilt.x * 1.2);
+        float ribbonB = cos(sp.x * 2.1 + sp.y * 2.7 - uTime * 0.26 + uTilt.y * 1.0);
+        float causticField = smoothstep(0.1, 0.96, 0.5 + 0.5 * ribbonA * ribbonB);
+        vec3 prismTint = spectrum(sp.x * 0.48 - sp.y * 0.34 + uTime * 0.08 + uTilt.x * 0.25);
+        bg = mix(bg, prismTint, causticField * (0.26 + uFlash * 0.18));
+
+        // Adaptive camera distance: frames the full 3D Liquid-Glass sculpture beautifully on BOTH portrait mobile & desktop!
+        float camZ = mix(5.85, 4.35, smoothstep(0.45, 1.25, aspect));
+        vec3 ro = vec3(uTilt.x * 0.42, -uTilt.y * 0.34, camZ);
+        vec3 rd = normalize(vec3(sp * 1.06, -1.68));
+
+        float t = 0.0;
+        float hit = 0.0;
+        for (int i = 0; i < 32; i++) {
+          vec3 pos = ro + rd * t;
+          float d = mapScene(pos);
+          if (d < 0.004) {
+            hit = 1.0;
+            break;
+          }
+          t += d * 0.88;
+          if (t > 10.5) break;
+        }
+
+        vec3 col = bg;
+        if (hit > 0.5) {
+          vec3 pos = ro + rd * t;
+          vec3 n = calcNormal(pos);
+          vec3 viewDir = -rd;
+
+          float ndv = max(dot(n, viewDir), 0.0);
+          float fresnel = pow(1.0 - ndv, 2.8);
+
+          // True chromatic RGB glass refraction (dispersion through curved liquid glass)
+          vec3 refR = sampleStudioEnv(refract(rd, n, 0.84));
+          vec3 refG = sampleStudioEnv(refract(rd, n, 0.885));
+          vec3 refB = sampleStudioEnv(refract(rd, n, 0.93));
+          vec3 refracted = vec3(refR.r, refG.g, refB.b);
+
+          // Mirror reflection + iridescent thin-film coating
+          vec3 refl = sampleStudioEnv(reflect(rd, n));
+          vec3 irid = spectrum(ndv * 1.65 + pos.y * 0.42 + pos.x * 0.32 + uTime * 0.09 + uFlash * 0.4);
+
+          // Sculptural inner rose-pearl absorption so the glass has unmistakable 3D volume
+          vec3 tint = mix(vec3(0.95, 0.72, 0.86), vec3(0.76, 0.86, 0.99), 0.5 + 0.5 * n.x);
+          vec3 glassCol = mix(refracted * tint * 1.06, refl * irid * 1.08, clamp(0.28 + fresnel * 0.68, 0.0, 0.92));
+
+          // Razor-sharp curved studio specular highlights
+          vec3 l1 = normalize(vec3(0.45 + uTilt.x * 0.45, 0.8 - uTilt.y * 0.35, 0.58));
+          vec3 l2 = normalize(vec3(-0.68, 0.36, 0.62));
+          float spec1 = pow(max(dot(n, normalize(l1 + viewDir)), 0.0), 56.0);
+          float spec2 = pow(max(dot(n, normalize(l2 + viewDir)), 0.0), 26.0);
+          glassCol += vec3(1.0, 0.99, 1.0) * (spec1 * 0.92 + spec2 * 0.34) * (1.0 + uFlash * 0.4);
+
+          // Delicate iridescent Fresnel edge glow
+          glassCol += irid * fresnel * (0.34 + uFlash * 0.25);
+
+          col = mix(bg, glassCol, smoothstep(0.0, 0.25, ndv + fresnel * 0.7) * 0.92);
+        }
+
+        // Expanding chromatic tap caustics
+        col += causticBurst;
+
+        // Soft studio spotlight behind center card
+        float centerGlow = exp(-dot(p, p) * 2.4);
+        col += vec3(1.0, 0.96, 0.99) * centerGlow * (0.04 + uFlash * 0.06);
+
+        // Subtle photographic corner falloff
+        float vig = 1.0 - dot(p, p) * 0.16;
+        col *= clamp(vig, 0.82, 1.0);
+
+        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vert);
+    const fs = compile(gl.FRAGMENT_SHADER, frag);
+    if (!vs || !fs) { gl = null; return; }
+
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, vs);
+    gl.attachShader(glProg, fs);
+    gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) { gl = null; return; }
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(glProg, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    glUni = {
+      uRes: gl.getUniformLocation(glProg, "uRes"),
+      uTime: gl.getUniformLocation(glProg, "uTime"),
+      uTilt: gl.getUniformLocation(glProg, "uTilt"),
+      uFlash: gl.getUniformLocation(glProg, "uFlash"),
+      uWaves: gl.getUniformLocation(glProg, "uWaves"),
+    };
+
+    glCanvas.classList.add("ready");
   }
 
-  const PRISM_SOFT =
-    "repeating-linear-gradient(112deg, rgba(255,168,212,.6) 0%, rgba(255,224,174,.46) 5%, rgba(174,244,230,.48) 10%, rgba(176,208,255,.58) 15%, rgba(226,184,255,.58) 20%, rgba(255,168,212,.6) 25%)";
+  function resizeStudioGL() {
+    if (!gl) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (glCanvas.width !== w || glCanvas.height !== h) {
+      glCanvas.width = w;
+      glCanvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
 
-  const PRISM_TITANIUM =
-    "repeating-linear-gradient(118deg, rgba(255,204,230,.52) 0%, rgba(235,244,255,.56) 5%, rgba(190,242,246,.48) 10%, rgba(204,212,255,.54) 15%, rgba(242,208,255,.52) 20%, rgba(255,204,230,.52) 25%)";
+  function pushWave(clientX, clientY, amp = 1.0) {
+    const nx = clientX / Math.max(1, window.innerWidth);
+    const ny = 1.0 - clientY / Math.max(1, window.innerHeight);
+    waves[waveIdx] = { x: nx, y: ny, t: simTime, amp };
+    waveIdx = (waveIdx + 1) % MAX_WAVES;
+  }
 
-  const PRISM_OBSIDIAN =
-    "repeating-linear-gradient(115deg, rgba(255,148,208,.52) 0%, rgba(176,158,255,.5) 6%, rgba(118,224,255,.48) 12%, rgba(244,178,255,.5) 18%, rgba(255,148,208,.52) 24%)";
+  function renderStudioGL(tiltX, tiltY, flashVal) {
+    if (!gl || !glProg) return;
+    gl.useProgram(glProg);
+    gl.uniform2f(glUni.uRes, glCanvas.width, glCanvas.height);
+    gl.uniform1f(glUni.uTime, simTime);
+    gl.uniform2f(glUni.uTilt, tiltX, tiltY);
+    gl.uniform1f(glUni.uFlash, flashVal);
 
-  const supportsOklab =
-    typeof CSS !== "undefined" &&
-    CSS.supports &&
-    CSS.supports("background", "linear-gradient(142deg in oklab, white, black)");
-
-  const gradSpace = supportsOklab ? " in oklab" : "";
-
-  const FINISHES = [
-    {
-      name: "Blush Pearl",
-      meta: "#f4f1f5",
-      studio: ["#fcfafd", "#f4f1f5", "#eae5ed"],
-      studioGlow: "rgba(236, 168, 204, 0.3)",
-      studioCaustic: "rgba(232, 152, 196, 0.38)",
-      aperture: "rgba(228, 146, 192, 0.6)",
-      ripple: "rgba(196, 118, 162, 0.34)",
-      cardBase: "#f2dde7",
-      cardStops: ["#fcf4f8 0%", "#f3dce7 46%", "#e7c6d7 100%"],
-      cardEdge: "#dec1cf",
-      outerStroke: "rgba(74, 40, 58, 0.14)",
-      rim: ["rgba(255,255,255,.95)", "rgba(255,196,228,.68)", "rgba(186,218,255,.56)"],
-      inkPrimary: "#25151e",
-      inkSecondary: "rgba(37, 21, 30, 0.58)",
-      inkMono: "rgba(37, 21, 30, 0.44)",
-      etchHi: "rgba(255, 255, 255, 0.84)",
-      etchLo: "rgba(72, 34, 54, 0.16)",
-      shadowNear: "rgba(46, 24, 36, 0.17)",
-      shadowFar: "rgba(46, 24, 36, 0.11)",
-      dockBg: "rgba(255, 255, 255, 0.64)",
-      dockBorder: "rgba(255, 255, 255, 0.92)",
-      dockStroke: "rgba(20, 12, 18, 0.08)",
-      dockInk: "#1d1a1f",
-      dockHover: "rgba(20, 12, 18, 0.055)",
-      dockShadow: "0 14px 36px -12px rgba(24, 12, 20, 0.16), 0 1px 2px rgba(0, 0, 0, 0.05)",
-      lensRing: "#25151e",
-      whisperInk: "rgba(29, 26, 31, 0.5)",
-      focusRing: "#0071e3",
-      foilOpacity: "0.66",
-      glareStrength: "0.82",
-      iridBlend: "soft-light",
-      prismBlend: "overlay",
-      glareBlend: "overlay",
-      prismGrad: PRISM_SOFT,
-      heartsDark: heartSvg("#8c4469"),
-      heartsLit: heartSvg("#ffffff"),
-      heartMulO: "0.38",
-      heartLitO: "0.8",
-      tileBorder: "rgba(255, 255, 255, 0.8)",
-      tileShadow: "rgba(54, 24, 40, 0.2)",
-      portraitTint: "linear-gradient(160deg, rgba(255, 224, 238, 0.14), rgba(140, 62, 98, 0.08))",
-      stripBase: "linear-gradient(90deg, rgba(72, 42, 58, 0.1), rgba(72, 42, 58, 0.18), rgba(72, 42, 58, 0.1))",
-    },
-    {
-      name: "Liquid Titanium",
-      meta: "#f2f3f6",
-      studio: ["#fafbfe", "#f2f3f6", "#e6e8ee"],
-      studioGlow: "rgba(174, 196, 232, 0.26)",
-      studioCaustic: "rgba(168, 190, 228, 0.34)",
-      aperture: "rgba(156, 178, 220, 0.58)",
-      ripple: "rgba(116, 134, 172, 0.3)",
-      cardBase: "#e4e6ec",
-      cardStops: ["#f6f7fa 0%", "#e6e8ee 48%", "#d2d5de 100%"],
-      cardEdge: "#c4c7d1",
-      outerStroke: "rgba(24, 28, 38, 0.14)",
-      rim: ["rgba(255,255,255,.98)", "rgba(196,222,255,.68)", "rgba(232,202,255,.55)"],
-      inkPrimary: "#181a20",
-      inkSecondary: "rgba(24, 26, 32, 0.58)",
-      inkMono: "rgba(24, 26, 32, 0.44)",
-      etchHi: "rgba(255, 255, 255, 0.88)",
-      etchLo: "rgba(24, 28, 38, 0.16)",
-      shadowNear: "rgba(20, 24, 34, 0.17)",
-      shadowFar: "rgba(20, 24, 34, 0.11)",
-      dockBg: "rgba(255, 255, 255, 0.68)",
-      dockBorder: "rgba(255, 255, 255, 0.94)",
-      dockStroke: "rgba(20, 24, 34, 0.08)",
-      dockInk: "#181a20",
-      dockHover: "rgba(20, 24, 34, 0.055)",
-      dockShadow: "0 14px 36px -12px rgba(20, 24, 34, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05)",
-      lensRing: "#181a20",
-      whisperInk: "rgba(24, 26, 32, 0.5)",
-      focusRing: "#0071e3",
-      foilOpacity: "0.62",
-      glareStrength: "0.84",
-      iridBlend: "soft-light",
-      prismBlend: "overlay",
-      glareBlend: "overlay",
-      prismGrad: PRISM_TITANIUM,
-      heartsDark: heartSvg("#5c6276"),
-      heartsLit: heartSvg("#ffffff"),
-      heartMulO: "0.34",
-      heartLitO: "0.84",
-      tileBorder: "rgba(255, 255, 255, 0.84)",
-      tileShadow: "rgba(20, 24, 34, 0.2)",
-      portraitTint: "linear-gradient(160deg, rgba(236, 240, 248, 0.1), rgba(64, 70, 84, 0.06))",
-      stripBase: "linear-gradient(90deg, rgba(34, 38, 48, 0.1), rgba(34, 38, 48, 0.18), rgba(34, 38, 48, 0.1))",
-    },
-    {
-      name: "Warm Starlight",
-      meta: "#f6f3ee",
-      studio: ["#fdfbf7", "#f6f3ee", "#ebe5dc"],
-      studioGlow: "rgba(232, 198, 152, 0.28)",
-      studioCaustic: "rgba(224, 184, 134, 0.36)",
-      aperture: "rgba(218, 178, 128, 0.58)",
-      ripple: "rgba(176, 138, 92, 0.3)",
-      cardBase: "#ece2d3",
-      cardStops: ["#fbf5ec 0%", "#efe4d3 48%", "#deceb7 100%"],
-      cardEdge: "#d1bea4",
-      outerStroke: "rgba(74, 54, 34, 0.14)",
-      rim: ["rgba(255,252,244,.95)", "rgba(255,222,174,.68)", "rgba(255,202,218,.52)"],
-      inkPrimary: "#261d15",
-      inkSecondary: "rgba(38, 29, 21, 0.58)",
-      inkMono: "rgba(38, 29, 21, 0.44)",
-      etchHi: "rgba(255, 252, 244, 0.84)",
-      etchLo: "rgba(72, 50, 26, 0.16)",
-      shadowNear: "rgba(44, 32, 18, 0.17)",
-      shadowFar: "rgba(44, 32, 18, 0.11)",
-      dockBg: "rgba(255, 252, 246, 0.68)",
-      dockBorder: "rgba(255, 255, 255, 0.92)",
-      dockStroke: "rgba(44, 32, 18, 0.08)",
-      dockInk: "#261d15",
-      dockHover: "rgba(44, 32, 18, 0.055)",
-      dockShadow: "0 14px 36px -12px rgba(42, 28, 12, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05)",
-      lensRing: "#261d15",
-      whisperInk: "rgba(38, 29, 21, 0.5)",
-      focusRing: "#0071e3",
-      foilOpacity: "0.6",
-      glareStrength: "0.82",
-      iridBlend: "soft-light",
-      prismBlend: "overlay",
-      glareBlend: "overlay",
-      prismGrad: PRISM_SOFT,
-      heartsDark: heartSvg("#876948"),
-      heartsLit: heartSvg("#fffaf0"),
-      heartMulO: "0.34",
-      heartLitO: "0.8",
-      tileBorder: "rgba(255, 250, 240, 0.8)",
-      tileShadow: "rgba(56, 38, 18, 0.2)",
-      portraitTint: "linear-gradient(160deg, rgba(255, 242, 220, 0.14), rgba(112, 82, 48, 0.07))",
-      stripBase: "linear-gradient(90deg, rgba(72, 54, 34, 0.1), rgba(72, 54, 34, 0.18), rgba(72, 54, 34, 0.1))",
-    },
-    {
-      name: "Obsidian Prism",
-      meta: "#08080b",
-      studio: ["#121218", "#08080c", "#030305"],
-      studioGlow: "rgba(196, 152, 242, 0.18)",
-      studioCaustic: "rgba(206, 148, 242, 0.28)",
-      aperture: "rgba(218, 178, 255, 0.5)",
-      ripple: "rgba(220, 188, 255, 0.28)",
-      cardBase: "#18181d",
-      cardStops: ["#282830 0%", "#1a1a20 48%", "#101014 100%"],
-      cardEdge: "#3a3a44",
-      outerStroke: "rgba(255, 255, 255, 0.14)",
-      rim: ["rgba(255,255,255,.88)", "rgba(232,172,255,.65)", "rgba(144,218,255,.62)"],
-      inkPrimary: "#f7f5fa",
-      inkSecondary: "rgba(247, 245, 250, 0.58)",
-      inkMono: "rgba(247, 245, 250, 0.44)",
-      etchHi: "rgba(255, 255, 255, 0.14)",
-      etchLo: "rgba(0, 0, 0, 0.78)",
-      shadowNear: "rgba(0, 0, 0, 0.68)",
-      shadowFar: "rgba(0, 0, 0, 0.48)",
-      dockBg: "rgba(26, 26, 32, 0.66)",
-      dockBorder: "rgba(255, 255, 255, 0.18)",
-      dockStroke: "rgba(255, 255, 255, 0.11)",
-      dockInk: "#f7f5fa",
-      dockHover: "rgba(255, 255, 255, 0.1)",
-      dockShadow: "0 16px 40px -12px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.45)",
-      lensRing: "#f7f5fa",
-      whisperInk: "rgba(247, 245, 250, 0.54)",
-      focusRing: "#2997ff",
-      foilOpacity: "0.48",
-      glareStrength: "0.74",
-      iridBlend: "color-dodge",
-      prismBlend: "screen",
-      glareBlend: "screen",
-      prismGrad: PRISM_OBSIDIAN,
-      heartsDark: heartSvg("#000000"),
-      heartsLit: heartSvg("#f8d8ee"),
-      heartMulO: "0.22",
-      heartLitO: "0.46",
-      tileBorder: "rgba(255, 255, 255, 0.24)",
-      tileShadow: "rgba(0, 0, 0, 0.6)",
-      portraitTint: "linear-gradient(160deg, rgba(220, 200, 255, 0.08), rgba(14, 12, 22, 0.16))",
-      stripBase: "linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04))",
-    },
-  ];
+    const flat = new Float32Array(MAX_WAVES * 4);
+    for (let i = 0; i < MAX_WAVES; i++) {
+      flat[i * 4] = waves[i].x;
+      flat[i * 4 + 1] = waves[i].y;
+      flat[i * 4 + 2] = waves[i].t;
+      flat[i * 4 + 3] = waves[i].amp;
+    }
+    gl.uniform4fv(glUni.uWaves, flat);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
 
   /* ================================================================
-     2. DOM REFERENCES & SPRING PHYSICS
+     2. ULTRA-REFINED OPTICAL DIAMOND LENS-FLARES & 3D LIGHT DUST
+  ================================================================ */
+  const glintCanvas = document.getElementById("glint-canvas");
+  const gCtx = glintCanvas.getContext("2d");
+  let gW = 0, gH = 0, gDpr = 1;
+
+  const dust = [];
+  const glints = [];
+  const opticalRings = [];
+
+  function resizeGlints() {
+    gDpr = Math.min(window.devicePixelRatio || 1, 2);
+    gW = window.innerWidth;
+    gH = window.innerHeight;
+    glintCanvas.width = Math.max(1, Math.floor(gW * gDpr));
+    glintCanvas.height = Math.max(1, Math.floor(gH * gDpr));
+    gCtx.setTransform(gDpr, 0, 0, gDpr, 0, 0);
+  }
+
+  function seedDust() {
+    dust.length = 0;
+    const n = window.innerWidth < 640 ? 18 : 26;
+    for (let i = 0; i < n; i++) {
+      dust.push({
+        x: Math.random() * gW,
+        y: Math.random() * gH,
+        z: 0.35 + Math.random() * 0.9,
+        r: 1.0 + Math.random() * 1.9,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: -0.06 - Math.random() * 0.16,
+        phase: Math.random() * Math.PI * 2,
+        cross: Math.random() > 0.55,
+      });
+    }
+  }
+
+  function drawLensGlint(ctx, x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    const inner = r * 0.14;
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      const mid = a + Math.PI / 4;
+      if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      ctx.lineTo(Math.cos(mid) * inner, Math.sin(mid) * inner);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const GLINT_COLORS = ["#ffffff", "#ffd6eb", "#d8ecff", "#f3dcff", "#fff2db"];
+
+  function spawnOpticalFlare(x, y, intensity = 1) {
+    if (reducedMotion) return;
+
+    // Razor-thin expanding spatial refraction ring
+    opticalRings.push({
+      x,
+      y,
+      r: 10,
+      maxR: (window.innerWidth < 640 ? 115 : 155) * intensity,
+      life: 1,
+    });
+
+    // Crisp hairline diamond lens-flares (no cartoon shapes)
+    const count = Math.round((window.innerWidth < 640 ? 14 : 20) * intensity);
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = (1.3 + Math.random() * 3.8) * intensity;
+      glints.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.3,
+        size: i % 3 === 0 ? 5.5 + Math.random() * 6.5 : 1.6 + Math.random() * 2.4,
+        cross: i % 3 === 0,
+        rot: Math.random() * Math.PI * 0.5,
+        vrot: (Math.random() - 0.5) * 0.045,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.014,
+        color: GLINT_COLORS[i % GLINT_COLORS.length],
+      });
+    }
+  }
+
+  function spawnDragGlint(x, y) {
+    if (reducedMotion || glints.length > 65) return;
+    glints.push({
+      x: x + (Math.random() - 0.5) * 12,
+      y: y + (Math.random() - 0.5) * 12,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: -0.35 - Math.random() * 0.55,
+      size: 3.2 + Math.random() * 4.2,
+      cross: Math.random() > 0.35,
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.04,
+      life: 1,
+      decay: 0.03 + Math.random() * 0.02,
+      color: GLINT_COLORS[Math.floor(Math.random() * GLINT_COLORS.length)],
+    });
+  }
+
+  function renderGlints(tiltX, tiltY, dt) {
+    gCtx.clearRect(0, 0, gW, gH);
+    if (reducedMotion) return;
+
+    const dt60 = dt * 60;
+
+    // Soft ambient floating specular dust in 3D parallax
+    for (const m of dust) {
+      m.x += m.vx * dt60;
+      m.y += m.vy * dt60;
+      if (m.y < -18) { m.y = gH + 18; m.x = Math.random() * gW; }
+      if (m.x < -18) m.x = gW + 18;
+      if (m.x > gW + 18) m.x = -18;
+
+      const px = m.x - tiltX * 28 * m.z;
+      const py = m.y - tiltY * 22 * m.z;
+      const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(simTime * 1.5 + m.phase));
+      gCtx.globalAlpha = tw * 0.62 * m.z;
+      gCtx.fillStyle = m.cross ? "#ffffff" : "rgba(255, 224, 240, 0.9)";
+      if (m.cross) {
+        drawLensGlint(gCtx, px, py, m.r * 3.4, m.phase * 0.5);
+      } else {
+        gCtx.beginPath();
+        gCtx.arc(px, py, m.r, 0, Math.PI * 2);
+        gCtx.fill();
+      }
+    }
+
+    // Spatial hairline optical refraction rings
+    for (let i = opticalRings.length - 1; i >= 0; i--) {
+      const r = opticalRings[i];
+      r.life -= dt * 1.4;
+      if (r.life <= 0) { opticalRings.splice(i, 1); continue; }
+      const prog = 1 - r.life;
+      const eased = 1 - Math.pow(1 - prog, 3);
+      const rad = r.r + (r.maxR - r.r) * eased;
+      gCtx.globalAlpha = r.life * 0.52;
+      gCtx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+      gCtx.lineWidth = Math.max(0.7, r.life * 1.6);
+      gCtx.beginPath();
+      gCtx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+      gCtx.stroke();
+    }
+
+    // Crisp diamond lens-flares
+    for (let i = glints.length - 1; i >= 0; i--) {
+      const p = glints[i];
+      p.x += p.vx * dt60;
+      p.y += p.vy * dt60;
+      p.vx *= 0.935;
+      p.vy = p.vy * 0.935 - 0.01;
+      p.rot += p.vrot * dt60;
+      p.life -= p.decay * dt60;
+      if (p.life <= 0) { glints.splice(i, 1); continue; }
+      const alpha = Math.pow(p.life, 1.35);
+      gCtx.globalAlpha = alpha * 0.9;
+      gCtx.fillStyle = p.color;
+      const sz = p.size * (0.4 + 0.7 * Math.sin(p.life * Math.PI * 0.85));
+      if (p.cross) {
+        drawLensGlint(gCtx, p.x, p.y, sz, p.rot);
+      } else {
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, sz * 0.65, 0, Math.PI * 2);
+        gCtx.fill();
+      }
+    }
+
+    gCtx.globalAlpha = 1;
+  }
+
+  /* ================================================================
+     3. 3D RIGID-BODY SPRING PHYSICS, TAP-TO-GLARE & SWIPE-TO-FLIP
   ================================================================ */
   const stage = document.getElementById("stage");
   const cardRig = document.getElementById("card-rig");
   const card = document.getElementById("card");
-  const studioLight = document.getElementById("studio-light");
-  const apertureBeam = document.getElementById("aperture-beam");
-  const spatialRipples = document.getElementById("spatial-ripples");
-  const dock = document.getElementById("dock");
-  const captionEl = document.getElementById("caption");
-  const swatchLens = document.getElementById("swatch-lens");
-  const btnFlip = document.getElementById("btn-flip");
-  const btnMotion = document.getElementById("btn-motion");
-  const iconMotion = document.getElementById("icon-motion");
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const finishBtns = [...document.querySelectorAll("[data-finish]")];
+  const apertureSlit = document.getElementById("aperture-slit");
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MAX_TILT = 16;
-
-  let finishIndex = 0;
-  let paused = false;
+  const MAX_TILT = 17.5;
   let hidden = false;
   let simTime = 0;
   let lastTs = performance.now();
-  let captionTimer = 0;
-
-  const clamp = (v, min = -1, max = 1) => Math.min(Math.max(v, min), max);
-  const map = (v, a, b, c, d) => c + ((d - c) * (v - a)) / (b - a);
 
   class Spring2D {
     constructor(stiffness, damping) {
-      this.x = 0;
-      this.y = 0;
-      this.vx = 0;
-      this.vy = 0;
-      this.tx = 0;
-      this.ty = 0;
+      this.x = 0; this.y = 0;
+      this.vx = 0; this.vy = 0;
+      this.tx = 0; this.ty = 0;
       this.k = stiffness;
       this.d = damping;
     }
@@ -1301,65 +1361,39 @@
     }
   }
 
-  const tiltSpring = new Spring2D(170, 16.2);
+  const tiltSpring = new Spring2D(175, 16.0);
   const lightSpring = new Spring2D(98, 13.5);
 
-  /* Keynote blur-dissolve status caption */
-  function showCaption(text, durationMs = 2600) {
-    clearTimeout(captionTimer);
-    captionEl.classList.remove("visible");
-    setTimeout(() => {
-      captionEl.textContent = text;
-      captionEl.classList.add("visible");
-      captionTimer = setTimeout(() => {
-        captionEl.classList.remove("visible");
-      }, durationMs);
-    }, 150);
-  }
-
-  /* Spatial 1px Liquid Glass tap refraction ring */
-  function emitSpatialRipple(clientX, clientY) {
-    if (reducedMotion || clientX == null || clientY == null) return;
-    const el = document.createElement("span");
-    el.className = "spatial-ring";
-    el.style.left = `${clientX}px`;
-    el.style.top = `${clientY}px`;
-    spatialRipples.appendChild(el);
-    el.addEventListener("animationend", () => el.remove(), { once: true });
-    setTimeout(() => { if (el.isConnected) el.remove(); }, 1200);
-  }
-
-  /* Optical Tap-to-Glare Controller */
   const tapGlare = {
     active: false,
     progress: 1,
-    duration: 1.08,
+    duration: 1.12,
     originX: 50,
     originY: 50,
-    tiltX: 0.7,
+    tiltX: 0.72,
     tiltY: -0.5,
     angle: 124,
     seq: 0,
   };
 
   function triggerTapGlare(nx, ny, options = {}) {
-    const { duration = 1.08, strength = 1.0, clientX = null, clientY = null, haptic = false } = options;
+    const { duration = 1.12, strength = 1.0, clientX = null, clientY = null, flare = true, haptic = false } = options;
     tapGlare.seq++;
     tapGlare.active = true;
     tapGlare.progress = 0;
     tapGlare.duration = duration;
-    tapGlare.originX = map(nx, -1, 1, 12, 88);
-    tapGlare.originY = map(ny, -1, 1, 12, 88);
+    tapGlare.originX = map(nx, -1, 1, 10, 90);
+    tapGlare.originY = map(ny, -1, 1, 10, 90);
 
     const mag = Math.hypot(nx, ny);
     let tx = nx;
     let ty = ny;
-    if (mag < 0.34) {
+    if (mag < 0.35) {
       const golden = tapGlare.seq * 2.399963 + 0.55;
-      tx = Math.cos(golden) * 0.84;
-      ty = Math.sin(golden) * 0.64;
+      tx = Math.cos(golden) * 0.86;
+      ty = Math.sin(golden) * 0.66;
     } else {
-      const scale = Math.min(0.96, Math.max(0.78, mag * 1.1)) / mag;
+      const scale = Math.min(0.98, Math.max(0.8, mag * 1.12)) / mag;
       tx = clamp(nx * scale);
       ty = clamp(ny * scale);
     }
@@ -1368,10 +1402,11 @@
     tapGlare.tiltY = ty * strength;
     tapGlare.angle = Math.round(Math.atan2(ty, tx) * (180 / Math.PI) + 122);
 
-    tiltSpring.impulse(tx * 4.6 * strength, ty * 3.8 * strength);
+    tiltSpring.impulse(tx * 5.0 * strength, ty * 4.2 * strength);
 
     if (clientX != null && clientY != null) {
-      emitSpatialRipple(clientX, clientY);
+      pushWave(clientX, clientY, strength);
+      if (flare) spawnOpticalFlare(clientX, clientY, strength);
     }
 
     if (
@@ -1379,92 +1414,32 @@
       typeof navigator.vibrate === "function" &&
       (!navigator.userActivation || navigator.userActivation.hasBeenActive)
     ) {
-      try { navigator.vibrate(8); } catch {}
+      try { navigator.vibrate(9); } catch {}
     }
   }
 
-  /* Continuous Directional 3D Apple Wallet Flip (supports left & right flicks!) */
+  /* Directional 3D Apple Wallet Spin (left/right swipe or double-tap) */
   let flipTargetDeg = 0;
   let flipAngle = 0;
   let flipVel = 0;
 
-  function flipCard(direction = 1, haptic = false) {
+  function flipCard(direction = 1, clientX = null, clientY = null, haptic = false) {
     flipTargetDeg += 180 * direction;
-    const isBack = Math.round(Math.abs(flipTargetDeg / 180)) % 2 === 1;
-    btnFlip.classList.toggle("flipped", isBack);
-    btnFlip.setAttribute("aria-pressed", String(isBack));
-    triggerTapGlare(direction * 0.78, -0.28, { duration: 1.15, strength: 0.92, haptic });
-  }
-
-  /* Sliding optical glass selection ring position */
-  function positionSwatchLens(idx) {
-    const btn = finishBtns[idx];
-    if (!btn) return;
-    const x = btn.offsetLeft + (btn.offsetWidth - 26) / 2;
-    swatchLens.style.setProperty("--lens-x", `${x.toFixed(1)}px`);
-  }
-
-  /* ================================================================
-     3. APPLY HARDWARE FINISH TOKENS
-  ================================================================ */
-  function applyFinish(idx, announce = false) {
-    finishIndex = idx;
-    const F = FINISHES[idx];
-    const r = document.documentElement.style;
-    r.setProperty("--studio-top", F.studio[0]);
-    r.setProperty("--studio-mid", F.studio[1]);
-    r.setProperty("--studio-bot", F.studio[2]);
-    r.setProperty("--studio-glow", F.studioGlow);
-    r.setProperty("--studio-caustic", F.studioCaustic);
-    r.setProperty("--aperture-line", F.aperture);
-    r.setProperty("--ripple-stroke", F.ripple);
-    r.setProperty("--card-base", F.cardBase);
-    r.setProperty("--card-grad", `linear-gradient(142deg${gradSpace}, ${F.cardStops.join(", ")})`);
-    r.setProperty("--card-edge", F.cardEdge);
-    r.setProperty("--card-outer-stroke", F.outerStroke);
-    r.setProperty("--rim-c1", F.rim[0]);
-    r.setProperty("--rim-c2", F.rim[1]);
-    r.setProperty("--rim-c3", F.rim[2]);
-    r.setProperty("--ink-primary", F.inkPrimary);
-    r.setProperty("--ink-secondary", F.inkSecondary);
-    r.setProperty("--ink-mono", F.inkMono);
-    r.setProperty("--ink-etch-hi", F.etchHi);
-    r.setProperty("--ink-etch-lo", F.etchLo);
-    r.setProperty("--shadow-near", F.shadowNear);
-    r.setProperty("--shadow-far", F.shadowFar);
-    r.setProperty("--dock-bg", F.dockBg);
-    r.setProperty("--dock-border", F.dockBorder);
-    r.setProperty("--dock-stroke", F.dockStroke);
-    r.setProperty("--dock-ink", F.dockInk);
-    r.setProperty("--dock-hover", F.dockHover);
-    r.setProperty("--dock-shadow", F.dockShadow);
-    r.setProperty("--lens-ring", F.lensRing);
-    r.setProperty("--whisper-ink", F.whisperInk);
-    r.setProperty("--focus-ring", F.focusRing);
-    r.setProperty("--foil-opacity", F.foilOpacity);
-    r.setProperty("--glare-strength", F.glareStrength);
-    r.setProperty("--irid-blend", F.iridBlend);
-    r.setProperty("--prism-blend", F.prismBlend);
-    r.setProperty("--glare-blend", F.glareBlend);
-    r.setProperty("--prism-grad", F.prismGrad);
-    r.setProperty("--hearts-dark-svg", F.heartsDark);
-    r.setProperty("--hearts-lit-svg", F.heartsLit);
-    r.setProperty("--heart-mul-o", F.heartMulO);
-    r.setProperty("--heart-lit-o", F.heartLitO);
-    r.setProperty("--tile-border", F.tileBorder);
-    r.setProperty("--tile-shadow", F.tileShadow);
-    r.setProperty("--portrait-tint", F.portraitTint);
-    r.setProperty("--strip-base", F.stripBase);
-
-    if (themeMeta) themeMeta.setAttribute("content", F.meta);
-    finishBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
-    positionSwatchLens(idx);
-
-    if (announce) showCaption(F.name, 2200);
+    const rect = card.getBoundingClientRect();
+    const cx = clientX ?? rect.left + rect.width * 0.5;
+    const cy = clientY ?? rect.top + rect.height * 0.5;
+    triggerTapGlare(direction * 0.82, -0.32, {
+      duration: 1.22,
+      strength: 1.05,
+      clientX: cx,
+      clientY: cy,
+      flare: true,
+      haptic,
+    });
   }
 
   /* ================================================================
-     4. INTERACTION (TAP, DRAG, SWIPE-TO-FLIP, DOUBLE-TAP, GYRO)
+     4. UNIFIED TOUCH, DRAG, SWIPE, DOUBLE-TAP & GYROSCOPE ENGINE
   ================================================================ */
   let pointerDown = false;
   let hoverActive = false;
@@ -1475,6 +1450,7 @@
   let lastTapTime = 0;
   let lastTapPos = { x: 0, y: 0 };
   let downStart = { x: 0, y: 0, t: 0, inside: false };
+  let lastTrailTs = 0;
 
   let orientActive = false;
   let orientBase = null;
@@ -1482,7 +1458,7 @@
   let orientRequested = false;
 
   function onOrient(e) {
-    if (reducedMotion || paused) return;
+    if (reducedMotion) return;
     if (e.beta == null || e.gamma == null) return;
     if (!orientBase) {
       orientBase = { beta: e.beta, gamma: e.gamma };
@@ -1516,17 +1492,15 @@
       nx: clamp(((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1),
       ny: clamp(((clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1),
       inside:
-        clientX >= rect.left - 16 &&
-        clientX <= rect.right + 16 &&
-        clientY >= rect.top - 16 &&
-        clientY <= rect.bottom + 16,
+        clientX >= rect.left - 18 &&
+        clientX <= rect.right + 18 &&
+        clientY >= rect.top - 18 &&
+        clientY <= rect.bottom + 18,
     };
   }
 
   stage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".dock")) return;
     requestGyroOnce();
-
     const { nx, ny, inside } = getCardCoords(e.clientX, e.clientY);
     aim = { x: nx, y: ny };
     pointerDown = true;
@@ -1543,18 +1517,24 @@
 
       if (dt < 310 && dist < 44) {
         lastTapTime = 0;
-        flipCard(1, true);
+        flipCard(1, e.clientX, e.clientY, true);
       } else {
         lastTapTime = now;
         lastTapPos = { x: e.clientX, y: e.clientY };
-        triggerTapGlare(nx, ny, { clientX: e.clientX, clientY: e.clientY, haptic: true });
+        triggerTapGlare(nx, ny, {
+          clientX: e.clientX,
+          clientY: e.clientY,
+          flare: true,
+          haptic: true,
+        });
       }
     } else {
-      triggerTapGlare(nx * 0.65, ny * 0.65, {
-        duration: 0.92,
-        strength: 0.72,
+      triggerTapGlare(nx * 0.7, ny * 0.7, {
+        duration: 0.98,
+        strength: 0.8,
         clientX: e.clientX,
         clientY: e.clientY,
+        flare: true,
       });
     }
   });
@@ -1565,6 +1545,14 @@
     const { nx, ny } = getCardCoords(e.clientX, e.clientY);
     aim = { x: nx, y: ny };
     if (e.pointerType !== "touch") hoverActive = true;
+
+    if (pointerDown) {
+      const now = performance.now();
+      if (now - lastTrailTs > 42 && Math.hypot(e.clientX - downStart.x, e.clientY - downStart.y) > 14) {
+        lastTrailTs = now;
+        spawnDragGlint(e.clientX, e.clientY);
+      }
+    }
   });
 
   function onPointerUp(e) {
@@ -1573,14 +1561,12 @@
     activePointerId = null;
     pressTarget = 0;
 
-    // Fast horizontal flick across the card triggers a smooth directional Apple Wallet 3D flip
     if (downStart.inside) {
       const dx = e.clientX - downStart.x;
       const dy = e.clientY - downStart.y;
       const elapsed = Math.max(1, performance.now() - downStart.t);
-      const velocityX = Math.abs(dx) / elapsed;
-      if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.45 && velocityX > 0.32) {
-        flipCard(dx > 0 ? 1 : -1, true);
+      if (Math.abs(dx) > 62 && Math.abs(dx) > Math.abs(dy) * 1.45 && Math.abs(dx) / elapsed > 0.3) {
+        flipCard(dx > 0 ? 1 : -1, e.clientX, e.clientY, true);
         lastTapTime = 0;
       }
     }
@@ -1595,48 +1581,15 @@
   });
 
   card.addEventListener("keydown", (e) => {
+    const r = card.getBoundingClientRect();
+    const cx = r.left + r.width * 0.5;
+    const cy = r.top + r.height * 0.5;
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      const r = card.getBoundingClientRect();
-      triggerTapGlare(0, 0, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+      triggerTapGlare(0, 0, { clientX: cx, clientY: cy, flare: true });
     } else if (e.key === "f" || e.key === "F") {
       e.preventDefault();
-      flipCard(1, false);
-    }
-  });
-
-  finishBtns.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const idx = Number(btn.dataset.finish);
-      applyFinish(idx, true);
-      const r = card.getBoundingClientRect();
-      triggerTapGlare(0.74, -0.42, {
-        duration: 0.98,
-        strength: 0.82,
-        clientX: r.left + r.width * 0.5,
-        clientY: r.top + r.height * 0.5,
-      });
-    });
-  });
-
-  btnFlip.addEventListener("click", (e) => {
-    e.stopPropagation();
-    flipCard(1, true);
-  });
-
-  btnMotion.addEventListener("click", (e) => {
-    e.stopPropagation();
-    paused = !paused;
-    document.body.classList.toggle("motion-paused", paused);
-    if (paused) {
-      btnMotion.setAttribute("aria-label", "Play ambient motion");
-      iconMotion.innerHTML = '<polygon points="7.5,5.5 18.5,12 7.5,18.5" fill="currentColor" stroke="none" />';
-      showCaption("Motion paused", 1800);
-    } else {
-      btnMotion.setAttribute("aria-label", "Pause ambient motion");
-      iconMotion.innerHTML = '<line x1="9" y1="6.5" x2="9" y2="17.5" /><line x1="15" y1="6.5" x2="15" y2="17.5" />';
-      showCaption("Motion resumed", 1800);
+      flipCard(1, cx, cy, false);
     }
   });
 
@@ -1645,10 +1598,8 @@
     if (!hidden) lastTs = performance.now();
   });
 
-  window.addEventListener("resize", () => positionSwatchLens(finishIndex));
-
   /* ================================================================
-     5. 60/120FPS OPTICAL RENDER LOOP
+     5. MAIN 60/120FPS RENDER LOOP
   ================================================================ */
   let idlePhase = 0;
 
@@ -1658,8 +1609,7 @@
 
     const dt = Math.min(0.04, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
-
-    if (!paused && !reducedMotion) simTime += dt;
+    if (!reducedMotion) simTime += dt;
 
     let tapFlash = 0;
     let tapBloom = 0;
@@ -1673,11 +1623,11 @@
         tapGlare.progress = 1;
       } else {
         const p = tapGlare.progress;
-        tapFlash = Math.sin(Math.min(1, p * 3.4) * Math.PI * 0.5) * Math.pow(1 - p, 1.48);
+        tapFlash = Math.sin(Math.min(1, p * 3.4) * Math.PI * 0.5) * Math.pow(1 - p, 1.45);
         tapBloom = Math.sin(Math.min(1, p * 5.0) * Math.PI * 0.5) * Math.pow(1 - p, 2.2);
-        const sweepCurve = 1 - Math.pow(1 - p, 2.4);
+        const sweepCurve = 1 - Math.pow(1 - p, 2.35);
         tapSweep = -0.22 + sweepCurve * 1.48;
-        tapTiltMix = Math.sin(Math.min(1, p * 1.55) * Math.PI) * (1 - p * 0.55);
+        tapTiltMix = Math.sin(Math.min(1, p * 1.55) * Math.PI) * (1 - p * 0.52);
       }
     }
 
@@ -1687,18 +1637,18 @@
     if (pointerDown || hoverActive) {
       tx = aim.x;
       ty = aim.y;
-    } else if (orientActive && !paused) {
+    } else if (orientActive) {
       tx = orientVal.x;
       ty = orientVal.y;
-    } else if (!paused && !reducedMotion) {
-      idlePhase += dt * 0.52;
-      tx = Math.sin(idlePhase) * 0.24;
-      ty = Math.cos(idlePhase * 0.74) * 0.16;
+    } else if (!reducedMotion) {
+      idlePhase += dt * 0.54;
+      tx = Math.sin(idlePhase) * 0.28;
+      ty = Math.cos(idlePhase * 0.74) * 0.19;
     }
 
     if (tapTiltMix > 0.001 && !pointerDown) {
-      tx = clamp(tx * (1 - tapTiltMix * 0.6) + tapGlare.tiltX * tapTiltMix * 0.88);
-      ty = clamp(ty * (1 - tapTiltMix * 0.6) + tapGlare.tiltY * tapTiltMix * 0.82);
+      tx = clamp(tx * (1 - tapTiltMix * 0.62) + tapGlare.tiltX * tapTiltMix * 0.92);
+      ty = clamp(ty * (1 - tapTiltMix * 0.62) + tapGlare.tiltY * tapTiltMix * 0.86);
     }
 
     tiltSpring.tx = tx;
@@ -1711,7 +1661,6 @@
 
     pressVal += (pressTarget - pressVal) * (1 - Math.exp(-18 * dt));
 
-    // Smooth critically-damped 3D flip spring
     const fForce = (flipTargetDeg - flipAngle) * 145;
     flipVel = (flipVel + fForce * dt) * Math.exp(-15.5 * dt);
     flipAngle += flipVel * dt;
@@ -1720,8 +1669,8 @@
       flipVel = 0;
     }
 
-    const flipLift = Math.abs(Math.sin((flipAngle * Math.PI) / 180)) * 52;
-    const floatY = paused || reducedMotion ? 0 : Math.sin(simTime * 0.95) * 3.8;
+    const flipLift = Math.abs(Math.sin((flipAngle * Math.PI) / 180)) * 56;
+    const floatY = reducedMotion ? 0 : Math.sin(simTime * 0.96) * 4.2;
 
     const faceSign = Math.cos((flipAngle * Math.PI) / 180) >= 0 ? 1 : -1;
     const x = tiltSpring.x;
@@ -1731,12 +1680,12 @@
     const sy = lightSpring.y;
 
     const off = Math.min(1, Math.hypot(x, y));
-    const softOff = Math.min(1, Math.hypot(sx, sy) + tapFlash * 0.62);
-    const hRaw = clamp((softOff - 0.22) / 0.78, 0, 1);
+    const softOff = Math.min(1, Math.hypot(sx, sy) + tapFlash * 0.68);
+    const hRaw = clamp((softOff - 0.2) / 0.8, 0, 1);
     const heartReveal = hRaw * hRaw * (3 - 2 * hRaw);
 
-    const gx = map(lx, -1, 1, 12, 88);
-    const gy = map(y, -1, 1, 12, 88);
+    const gx = map(lx, -1, 1, 10, 90);
+    const gy = map(y, -1, 1, 10, 90);
 
     const s = card.style;
     s.setProperty("--rx", `${(-y * MAX_TILT).toFixed(2)}deg`);
@@ -1749,19 +1698,19 @@
 
     s.setProperty("--gx", `${gx.toFixed(1)}%`);
     s.setProperty("--gy", `${gy.toFixed(1)}%`);
-    s.setProperty("--px", `${map(sx, -1, 1, 22, 78).toFixed(1)}%`);
-    s.setProperty("--py", `${map(sy, -1, 1, 22, 78).toFixed(1)}%`);
-    s.setProperty("--spin", `${(sx * 72 + sy * 38 + 24).toFixed(1)}deg`);
+    s.setProperty("--px", `${map(sx, -1, 1, 20, 80).toFixed(1)}%`);
+    s.setProperty("--py", `${map(sy, -1, 1, 20, 80).toFixed(1)}%`);
+    s.setProperty("--spin", `${(sx * 76 + sy * 40 + 24).toFixed(1)}deg`);
 
     s.setProperty("--heart-reveal", heartReveal.toFixed(3));
-    s.setProperty("--hx", `${map(sx, -1, 1, 76, 24).toFixed(1)}%`);
-    s.setProperty("--hy", `${map(sy, -1, 1, 76, 24).toFixed(1)}%`);
+    s.setProperty("--hx", `${map(sx, -1, 1, 78, 22).toFixed(1)}%`);
+    s.setProperty("--hy", `${map(sy, -1, 1, 78, 22).toFixed(1)}%`);
 
     s.setProperty("--tile-x", `${map(sx, -1, 1, 56, 44).toFixed(1)}%`);
     s.setProperty("--tile-y", `${map(sy, -1, 1, 30, 22).toFixed(1)}%`);
 
-    s.setProperty("--etch-x", `${(-lx * 0.9).toFixed(2)}px`);
-    s.setProperty("--etch-y", `${(-y * 0.9).toFixed(2)}px`);
+    s.setProperty("--etch-x", `${(-lx * 0.95).toFixed(2)}px`);
+    s.setProperty("--etch-y", `${(-y * 0.95).toFixed(2)}px`);
 
     s.setProperty("--edge-l", Math.max(0, -lx).toFixed(3));
     s.setProperty("--edge-r", Math.max(0, lx).toFixed(3));
@@ -1784,31 +1733,41 @@
     rig.setProperty("--press", pressVal.toFixed(3));
     rig.setProperty("--tap-flash", tapFlash.toFixed(3));
 
-    studioLight.style.setProperty("--lx", `${map(x, -1, 1, 38, 62).toFixed(1)}%`);
-    studioLight.style.setProperty("--ly", `${map(y, -1, 1, 32, 52).toFixed(1)}%`);
-    studioLight.style.setProperty("--tap-pulse", tapFlash.toFixed(3));
+    renderStudioGL(x, y, tapFlash);
+    renderGlints(x, y, dt);
   }
 
   /* ================================================================
-     6. BOOTSTRAP & KEYNOTE ENTRANCE CHOREOGRAPHY
+     6. BOOTSTRAP & KEYNOTE OPENING SEQUENCE
   ================================================================ */
-  applyFinish(0, false);
+  initStudioGL();
+  resizeStudioGL();
+  resizeGlints();
+  seedDust();
+
+  window.addEventListener("resize", () => {
+    resizeStudioGL();
+    resizeGlints();
+    seedDust();
+  });
+
   requestAnimationFrame(render);
 
   requestAnimationFrame(() => {
-    positionSwatchLens(0);
-    apertureBeam.classList.add("play");
+    apertureSlit.classList.add("play");
     cardRig.classList.add("entered");
-    dock.classList.add("entered");
 
     if (!reducedMotion) {
       setTimeout(() => {
-        triggerTapGlare(0.76, -0.44, { duration: 1.45, strength: 0.74 });
-      }, 460);
-
-      setTimeout(() => {
-        showCaption("Tap to glare \u00b7 Swipe to flip", 4200);
-      }, 1750);
+        const r = card.getBoundingClientRect();
+        triggerTapGlare(0.78, -0.46, {
+          duration: 1.5,
+          strength: 0.85,
+          clientX: r.left + r.width * 0.56,
+          clientY: r.top + r.height * 0.44,
+          flare: false,
+        });
+      }, 480);
     }
   });
 })();
