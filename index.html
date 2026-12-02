@@ -840,6 +840,151 @@
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
   }
 
+  /* ===== Anniversary Mode — Limited-Edition 24K Rose-Gold & Midnight Starlight Couture ===== */
+  body.is-anniversary {
+    --bg-base: #120911;
+    --card-base: #edd1b4;
+    --ink-primary: #2d160e;
+    --ink-secondary: rgba(45, 22, 14, 0.68);
+    --ink-mono: rgba(45, 22, 14, 0.56);
+    --ink-etch-hi: rgba(255, 248, 234, 0.85);
+    --ink-etch-lo: rgba(88, 42, 18, 0.22);
+  }
+
+  body.is-anniversary .studio-fallback {
+    background:
+      radial-gradient(ellipse 85% 65% at 28% 22% var(--in-oklab), #2c1424, transparent 68%),
+      radial-gradient(ellipse 75% 70% at 76% 78% var(--in-oklab), #291a14, transparent 70%),
+      linear-gradient(180deg var(--in-oklab), #160a14 0%, #10080f 55%, #090509 100%);
+  }
+
+  body.is-anniversary .card-caustic {
+    background:
+      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 198, 132, 0.6) 0%, transparent 66%),
+      radial-gradient(ellipse 56% 52% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(255, 152, 206, 0.46) 0%, transparent 68%);
+  }
+
+  body.is-anniversary .card-shadow {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  body.is-anniversary .card-slice {
+    background: linear-gradient(
+      135deg,
+      #fff5de 0%,
+      #dfb584 34%,
+      #b58252 54%,
+      #f8dfbe 78%,
+      #fff4dc 100%
+    );
+  }
+
+  body.is-anniversary .card-face {
+    box-shadow:
+      0 0 0 0.75px rgba(255, 238, 204, 0.72),
+      0 0 0 1.35px rgba(196, 138, 78, 0.32),
+      0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  body.is-anniversary .layer-body {
+    background-image:
+      radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 250, 238, 0.9) 0%, transparent 60%),
+      radial-gradient(ellipse 75% 70% at 88% 88% var(--in-oklab), rgba(244, 174, 196, 0.46) 0%, transparent 64%),
+      linear-gradient(138deg var(--in-oklab), #fff8eb 0%, #f5dbb9 38%, #e8be96 72%, #e6b9a8 100%);
+  }
+
+  body.is-anniversary .layer-hearts {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238c4e24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.is-anniversary .layer-rim {
+    background: conic-gradient(
+      from var(--rim-angle),
+      transparent 0deg,
+      rgba(255, 214, 146, 0.9) 34deg,
+      rgba(255, 255, 255, 1) 64deg,
+      rgba(255, 184, 216, 0.85) 94deg,
+      transparent 146deg,
+      transparent 224deg,
+      rgba(255, 246, 218, 0.96) 268deg,
+      rgba(255, 202, 134, 0.78) 298deg,
+      transparent 334deg
+    );
+    opacity: calc(0.68 + var(--off, 0) * 0.28 + var(--tap-flash, 0) * 0.35);
+  }
+
+  body.is-anniversary .identity-name {
+    background-image: linear-gradient(
+      112deg,
+      #2d140a 0%,
+      #5c2d16 32%,
+      #a86832 calc(var(--gx, 50%)),
+      #421e0e 68%,
+      #241008 100%
+    );
+  }
+
+  body.is-anniversary .crystal-heart__shape {
+    background-image: linear-gradient(
+      118deg,
+      #ffffff 0%,
+      #fff2d6 20%,
+      #ffd0a8 38%,
+      #ffd4ec 56%,
+      #e6d8ff 74%,
+      #fff6d8 90%,
+      #ffffff 100%
+    );
+  }
+
+  body.is-anniversary .back-strip {
+    background: linear-gradient(
+      102deg,
+      #c49d74 0%,
+      #ebd3b2 26%,
+      #b58a62 50%,
+      #f2ddc0 74%,
+      #be966e 100%
+    );
+  }
+
+  /* Quiet luxury top-right anniversary seal (hidden on normal days, fades in only on anniversaries!) */
+  .anniv-badge {
+    position: absolute;
+    top: 7.4%;
+    right: 7.4%;
+    z-index: 5;
+    display: none;
+    align-items: center;
+    gap: 0.42em;
+    padding: 0.34em 0.72em;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 252, 244, 0.68), rgba(246, 216, 178, 0.42));
+    border: 0.75px solid rgba(255, 248, 232, 0.84);
+    box-shadow:
+      0 2px 10px -4px rgba(102, 54, 18, 0.28),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
+    font-family: var(--font-mono);
+    font-size: clamp(7.5px, 1.95cqw, 10.5px);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4d2510;
+    text-shadow: 0 0.5px 0 rgba(255, 252, 242, 0.85);
+    pointer-events: none;
+  }
+
+  body.is-anniversary .anniv-badge {
+    display: inline-flex;
+  }
+
+  .anniv-badge__star {
+    width: 0.85em;
+    height: 0.85em;
+    fill: currentColor;
+    opacity: 0.82;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .card-rig {
       opacity: 1;
@@ -894,6 +1039,11 @@
           <div class="layer-chamfer"></div>
 
           <div class="front-layout">
+            <div class="anniv-badge" id="anniv-badge" aria-hidden="true">
+              <svg class="anniv-badge__star" viewBox="0 0 16 16"><path d="M8 0.5L9.7 6.3L15.5 8L9.7 9.7L8 15.5L6.3 9.7L0.5 8L6.3 6.3L8 0.5Z"/></svg>
+              <span id="anniv-label"></span>
+            </div>
+
             <div class="front-col">
               <!-- Modern White-Rainbow Opalescent Crystal Heart (moves gradient & glare with card) -->
               <div class="crystal-heart" aria-hidden="true">
@@ -1012,6 +1162,7 @@
       uniform float uTime;
       uniform vec2 uTilt;
       uniform float uFlash;
+      uniform float uAnniv;
       uniform vec4 uWaves[4];
 
       mat2 rot(float a) {
@@ -1025,11 +1176,16 @@
       }
 
       vec3 spectrum(float t) {
-        vec3 a = vec3(0.84, 0.76, 0.88);
-        vec3 b = vec3(0.24, 0.22, 0.24);
-        vec3 c = vec3(1.0, 1.0, 1.0);
-        vec3 d = vec3(0.04, 0.28, 0.58);
-        return a + b * cos(6.28318 * (c * t + d));
+        vec3 dayA = vec3(0.84, 0.76, 0.88);
+        vec3 dayB = vec3(0.24, 0.22, 0.24);
+        vec3 dayC = dayA + dayB * cos(6.28318 * (t + vec3(0.04, 0.28, 0.58)));
+
+        // Anniversary 24k champagne-gold & rose-diamond spectrum
+        vec3 annA = vec3(0.95, 0.78, 0.62);
+        vec3 annB = vec3(0.18, 0.16, 0.20);
+        vec3 annC = annA + annB * cos(6.28318 * (t + vec3(0.0, 0.14, 0.34)));
+
+        return mix(dayC, annC, uAnniv);
       }
 
       float dot2(vec2 v) { return dot(v, v); }
@@ -1109,22 +1265,34 @@
 
       vec3 sampleStudioEnv(vec3 rd) {
         float y = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
-        vec3 env = mix(vec3(0.56, 0.44, 0.56), vec3(0.92, 0.86, 0.91), smoothstep(0.05, 0.55, y));
-        env = mix(env, vec3(0.99, 0.97, 0.99), smoothstep(0.55, 0.98, y));
+        vec3 dayEnv = mix(vec3(0.56, 0.44, 0.56), vec3(0.92, 0.86, 0.91), smoothstep(0.05, 0.55, y));
+        dayEnv = mix(dayEnv, vec3(0.99, 0.97, 0.99), smoothstep(0.55, 0.98, y));
+
+        // Midnight velvet-plum & molten gold studio reflections for Anniversary Mode
+        vec3 annEnv = mix(vec3(0.10, 0.05, 0.09), vec3(0.46, 0.28, 0.22), smoothstep(0.08, 0.58, y));
+        annEnv = mix(annEnv, vec3(1.0, 0.90, 0.74), smoothstep(0.58, 0.98, y));
+
+        vec3 env = mix(dayEnv, annEnv, uAnniv);
 
         float negFlag = smoothstep(0.45, 0.88, dot(rd, normalize(vec3(-0.35, -0.58, 0.72))));
-        env = mix(env, vec3(0.32, 0.22, 0.34), negFlag * 0.58);
+        env = mix(env, mix(vec3(0.32, 0.22, 0.34), vec3(0.04, 0.02, 0.05), uAnniv), negFlag * 0.62);
 
         float box1 = smoothstep(0.80, 0.96, dot(rd, normalize(vec3(0.38 + uTilt.x * 0.32, 0.84, 0.38))));
         float box2 = smoothstep(0.84, 0.98, dot(rd, normalize(vec3(-0.68, 0.46 - uTilt.y * 0.3, 0.56))));
         float roseLight = smoothstep(0.45, 0.92, dot(rd, normalize(vec3(0.76, -0.22, -0.6))));
         float opalLight = smoothstep(0.48, 0.92, dot(rd, normalize(vec3(-0.78, -0.18, -0.58))));
 
-        env += vec3(1.0, 0.99, 1.0) * box1 * (0.72 + uFlash * 0.35);
-        env += vec3(1.0, 0.92, 0.97) * box2 * 0.52;
-        env += vec3(0.99, 0.62, 0.82) * roseLight * 0.54;
-        env += vec3(0.58, 0.84, 1.0) * opalLight * 0.48;
+        env += mix(vec3(1.0, 0.99, 1.0), vec3(1.0, 0.94, 0.80), uAnniv) * box1 * (0.76 + uFlash * 0.35);
+        env += mix(vec3(1.0, 0.92, 0.97), vec3(1.0, 0.84, 0.68), uAnniv) * box2 * 0.56;
+        env += mix(vec3(0.99, 0.62, 0.82), vec3(1.0, 0.72, 0.42), uAnniv) * roseLight * 0.62;
+        env += mix(vec3(0.58, 0.84, 1.0), vec3(1.0, 0.56, 0.76), uAnniv) * opalLight * 0.54;
         return env;
+      }
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(127.1, 311.7));
+        p += dot(p, p + 34.5);
+        return fract(p.x * p.y);
       }
 
       void main() {
@@ -1156,17 +1324,35 @@
         }
 
         vec2 sp = p + refractShift;
-        vec3 bg = mix(
+        vec3 dayBg = mix(
           vec3(0.865, 0.825, 0.862),
           vec3(0.968, 0.952, 0.966),
           smoothstep(-0.68, 0.68, -sp.y + 0.14)
         );
+        vec3 annBg = mix(
+          vec3(0.055, 0.028, 0.052),
+          vec3(0.155, 0.082, 0.115),
+          smoothstep(-0.68, 0.68, -sp.y + 0.2)
+        );
+        vec3 bg = mix(dayBg, annBg, uAnniv);
 
         float ribbonA = sin(sp.x * 3.1 - sp.y * 2.1 + uTime * 0.34 - uTilt.x * 1.2);
         float ribbonB = cos(sp.x * 2.1 + sp.y * 2.7 - uTime * 0.26 + uTilt.y * 1.0);
         float causticField = smoothstep(0.1, 0.96, 0.5 + 0.5 * ribbonA * ribbonB);
         vec3 prismTint = spectrum(sp.x * 0.48 - sp.y * 0.34 + uTime * 0.08 + uTilt.x * 0.25);
-        bg = mix(bg, prismTint, causticField * (0.26 + uFlash * 0.18));
+        bg = mix(bg, prismTint, causticField * (mix(0.26, 0.22, uAnniv) + uFlash * 0.18));
+
+        // Subtle golden starlight shimmer in Anniversary Mode backdrop
+        if (uAnniv > 0.01) {
+          vec2 sc = floor(uv * uRes * 0.055);
+          vec2 sl = fract(uv * uRes * 0.055) - 0.5;
+          float r = hash21(sc);
+          if (r > 0.985) {
+            float tw = 0.4 + 0.6 * sin(uTime * (1.3 + fract(r * 17.3) * 2.0) + r * 62.8);
+            float glw = smoothstep(0.24, 0.0, length(sl)) * tw * uAnniv;
+            bg += vec3(1.0, 0.88, 0.68) * glw * 0.65;
+          }
+        }
 
         float camZ = mix(6.5, 4.95, smoothstep(0.45, 1.25, aspect));
         vec3 ro = vec3(uTilt.x * 0.36, -uTilt.y * 0.3, camZ);
@@ -1199,24 +1385,26 @@
           vec3 refl = sampleStudioEnv(reflect(rd, n));
           vec3 irid = spectrum(ndv * 1.65 + pos.y * 0.42 + pos.x * 0.32 + uTime * 0.09 + uFlash * 0.4);
 
-          vec3 tint = mix(vec3(0.95, 0.72, 0.86), vec3(0.76, 0.86, 0.99), 0.5 + 0.5 * n.x);
-          vec3 glassCol = mix(refracted * tint * 1.06, refl * irid * 1.08, clamp(0.28 + fresnel * 0.68, 0.0, 0.92));
+          vec3 dayTint = mix(vec3(0.95, 0.72, 0.86), vec3(0.76, 0.86, 0.99), 0.5 + 0.5 * n.x);
+          vec3 annTint = mix(vec3(1.0, 0.78, 0.48), vec3(0.99, 0.62, 0.78), 0.5 + 0.5 * n.x);
+          vec3 tint = mix(dayTint, annTint, uAnniv);
+          vec3 glassCol = mix(refracted * tint * 1.08, refl * irid * 1.1, clamp(0.3 + fresnel * 0.68, 0.0, 0.94));
 
           vec3 l1 = normalize(vec3(0.45 + uTilt.x * 0.45, 0.8 - uTilt.y * 0.35, 0.58));
           vec3 l2 = normalize(vec3(-0.68, 0.36, 0.62));
           float spec1 = pow(max(dot(n, normalize(l1 + viewDir)), 0.0), 56.0);
           float spec2 = pow(max(dot(n, normalize(l2 + viewDir)), 0.0), 26.0);
-          glassCol += vec3(1.0, 0.99, 1.0) * (spec1 * 0.92 + spec2 * 0.34) * (1.0 + uFlash * 0.4);
+          glassCol += mix(vec3(1.0, 0.99, 1.0), vec3(1.0, 0.94, 0.82), uAnniv) * (spec1 * 0.96 + spec2 * 0.38) * (1.0 + uFlash * 0.45);
 
-          glassCol += irid * fresnel * (0.34 + uFlash * 0.25);
+          glassCol += irid * fresnel * (mix(0.34, 0.58, uAnniv) + uFlash * 0.28);
 
-          col = mix(bg, glassCol, smoothstep(0.0, 0.25, ndv + fresnel * 0.7) * 0.92);
+          col = mix(bg, glassCol, smoothstep(0.0, 0.25, ndv + fresnel * 0.7) * 0.94);
         }
 
         col += causticBurst;
 
         float centerGlow = exp(-dot(p, p) * 2.4);
-        col += vec3(1.0, 0.96, 0.99) * centerGlow * (0.04 + uFlash * 0.06);
+        col += mix(vec3(1.0, 0.96, 0.99), vec3(1.0, 0.78, 0.52), uAnniv) * centerGlow * (mix(0.04, 0.16, uAnniv) + uFlash * 0.08);
 
         float vig = 1.0 - dot(p, p) * 0.16;
         col *= clamp(vig, 0.82, 1.0);
@@ -1258,6 +1446,7 @@
       uTime: gl.getUniformLocation(glProg, "uTime"),
       uTilt: gl.getUniformLocation(glProg, "uTilt"),
       uFlash: gl.getUniformLocation(glProg, "uFlash"),
+      uAnniv: gl.getUniformLocation(glProg, "uAnniv"),
       uWaves: gl.getUniformLocation(glProg, "uWaves"),
     };
 
@@ -1283,13 +1472,14 @@
     waveIdx = (waveIdx + 1) % MAX_WAVES;
   }
 
-  function renderStudioGL(tiltX, tiltY, flashVal) {
+  function renderStudioGL(tiltX, tiltY, flashVal, annivVal) {
     if (!gl || !glProg) return;
     gl.useProgram(glProg);
     gl.uniform2f(glUni.uRes, glCanvas.width, glCanvas.height);
     gl.uniform1f(glUni.uTime, simTime);
     gl.uniform2f(glUni.uTilt, tiltX, tiltY);
     gl.uniform1f(glUni.uFlash, flashVal);
+    gl.uniform1f(glUni.uAnniv, annivVal);
 
     const flat = new Float32Array(MAX_WAVES * 4);
     for (let i = 0; i < MAX_WAVES; i++) {
@@ -1357,10 +1547,16 @@
     ctx.restore();
   }
 
-  const GLINT_COLORS = ["#ffffff", "#ffd6eb", "#d8ecff", "#f3dcff", "#fff2db"];
+  const DAY_GLINTS = ["#ffffff", "#ffd6eb", "#d8ecff", "#f3dcff", "#fff2db"];
+  const ANNIV_GLINTS = ["#fff9eb", "#ffd896", "#ffb8d8", "#ffffff", "#f5c27a"];
+
+  function activeGlintColors() {
+    return isAnniversary ? ANNIV_GLINTS : DAY_GLINTS;
+  }
 
   function spawnOpticalFlare(x, y, intensity = 1) {
     if (reducedMotion) return;
+    const colors = activeGlintColors();
 
     opticalRings.push({
       x, y, r: 10,
@@ -1368,7 +1564,7 @@
       life: 1,
     });
 
-    const count = Math.round((window.innerWidth < 640 ? 14 : 20) * intensity);
+    const count = Math.round((window.innerWidth < 640 ? 14 : 20) * intensity * (isAnniversary ? 1.35 : 1));
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
       const spd = (1.3 + Math.random() * 3.8) * intensity;
@@ -1382,13 +1578,34 @@
         vrot: (Math.random() - 0.5) * 0.045,
         life: 1,
         decay: 0.015 + Math.random() * 0.014,
-        color: GLINT_COLORS[i % GLINT_COLORS.length],
+        color: colors[i % colors.length],
+      });
+    }
+  }
+
+  function spawnAnniversaryShower() {
+    if (reducedMotion) return;
+    const count = window.innerWidth < 640 ? 28 : 42;
+    for (let i = 0; i < count; i++) {
+      glints.push({
+        x: Math.random() * gW,
+        y: gH * (0.2 + Math.random() * 0.7),
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -0.9 - Math.random() * 1.9,
+        size: i % 2 === 0 ? 5 + Math.random() * 7 : 1.8 + Math.random() * 2.6,
+        cross: i % 2 === 0,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.04,
+        life: 1,
+        decay: 0.0065 + Math.random() * 0.006,
+        color: ANNIV_GLINTS[i % ANNIV_GLINTS.length],
       });
     }
   }
 
   function spawnDragGlint(x, y) {
-    if (reducedMotion || glints.length > 65) return;
+    if (reducedMotion || glints.length > 72) return;
+    const colors = activeGlintColors();
     glints.push({
       x: x + (Math.random() - 0.5) * 12,
       y: y + (Math.random() - 0.5) * 12,
@@ -1400,7 +1617,7 @@
       vrot: (Math.random() - 0.5) * 0.04,
       life: 1,
       decay: 0.03 + Math.random() * 0.02,
-      color: GLINT_COLORS[Math.floor(Math.random() * GLINT_COLORS.length)],
+      color: colors[Math.floor(Math.random() * colors.length)],
     });
   }
 
@@ -1420,8 +1637,10 @@
       const px = m.x - tiltX * 28 * m.z;
       const py = m.y - tiltY * 22 * m.z;
       const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(simTime * 1.5 + m.phase));
-      gCtx.globalAlpha = tw * 0.62 * m.z;
-      gCtx.fillStyle = m.cross ? "#ffffff" : "rgba(255, 224, 240, 0.9)";
+      gCtx.globalAlpha = tw * (isAnniversary ? 0.82 : 0.62) * m.z;
+      gCtx.fillStyle = isAnniversary
+        ? (m.cross ? "#fff4d4" : "rgba(255, 214, 148, 0.92)")
+        : (m.cross ? "#ffffff" : "rgba(255, 224, 240, 0.9)");
       if (m.cross) drawLensGlint(gCtx, px, py, m.r * 3.4, m.phase * 0.5);
       else {
         gCtx.beginPath();
@@ -1477,17 +1696,85 @@
   const card = document.getElementById("card");
   const apertureSlit = document.getElementById("aperture-slit");
 
-  /* Live counter since August 18, 2026, 2:00 PM Iceland time (Atlantic/Reykjavik = UTC+0 year-round) */
+  /* Live counter + Anniversary Mode Easter Egg (Iceland time = Atlantic/Reykjavik = UTC+0 year-round) */
   const SINCE_MS = Date.UTC(2026, 7, 18, 14, 0, 0);
   const elD = document.getElementById("t-d");
   const elH = document.getElementById("t-h");
   const elM = document.getElementById("t-m");
   const elS = document.getElementById("t-s");
+  const annivLabelEl = document.getElementById("anniv-label");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   let lastSec = -1;
+  let isAnniversary = false;
+  let annivMix = 0;
+
+  const annivPreviewParam = new URLSearchParams(window.location.search).get("anniversary");
+
+  function getAnniversaryLabel(nowMs, days) {
+    // Secret preview override: ?anniversary=1, ?anniversary=150d, ?anniversary=6m, ?anniversary=1y
+    if (annivPreviewParam && annivPreviewParam !== "0" && annivPreviewParam !== "false") {
+      const p = annivPreviewParam.trim().toLowerCase();
+      if (/^\d+y$/.test(p)) { const n = Number(p.slice(0, -1)); return `${n} ${n === 1 ? "Year" : "Years"}`; }
+      if (/^\d+m$/.test(p)) { const n = Number(p.slice(0, -1)); return `${n} ${n === 1 ? "Month" : "Months"}`; }
+      if (/^\d+d$/.test(p)) { return `${Number(p.slice(0, -1))} Days`; }
+      return "Anniversary";
+    }
+
+    if (nowMs < SINCE_MS) return null;
+    const d = new Date(nowMs);
+    const utcY = d.getUTCFullYear();
+    const utcM = d.getUTCMonth(); // 7 = August
+    const utcDay = d.getUTCDate();
+
+    // Yearly anniversary (August 18 in Iceland time)
+    if (utcM === 7 && utcDay === 18 && utcY > 2026) {
+      const yrs = utcY - 2026;
+      return `${yrs} ${yrs === 1 ? "Year" : "Years"}`;
+    }
+
+    // Monthly anniversary (18th of every month in Iceland time)
+    const months = (utcY - 2026) * 12 + (utcM - 7);
+    if (utcDay === 18 && months >= 1) {
+      return `${months} ${months === 1 ? "Month" : "Months"}`;
+    }
+
+    // Milestone day anniversaries: 50, 100, 150, 200, 250, 300, 350, 400, ...
+    if (days > 0 && days % 50 === 0) {
+      return `${days} Days`;
+    }
+
+    return null;
+  }
+
+  function syncAnniversary(nowMs, days, celebrateOnEnter = false) {
+    const label = getAnniversaryLabel(nowMs, days);
+    const active = Boolean(label);
+    if (active) {
+      annivLabelEl.textContent = label;
+    }
+    if (active !== isAnniversary) {
+      isAnniversary = active;
+      document.body.classList.toggle("is-anniversary", active);
+      if (themeMeta) themeMeta.setAttribute("content", active ? "#120911" : "#f3eaf1");
+      if (active && celebrateOnEnter) {
+        spawnAnniversaryShower();
+        const r = card.getBoundingClientRect();
+        triggerTapGlare(0.75, -0.45, {
+          duration: 1.5,
+          strength: 1.0,
+          clientX: r.left + r.width * 0.5,
+          clientY: r.top + r.height * 0.5,
+          flare: true,
+        });
+      }
+    }
+  }
 
   function updateTimer() {
-    const totalSec = Math.max(0, Math.floor((Date.now() - SINCE_MS) / 1000));
+    const nowMs = Date.now();
+    const totalSec = Math.max(0, Math.floor((nowMs - SINCE_MS) / 1000));
     if (totalSec === lastSec) return;
+    const hadPrev = lastSec !== -1;
     lastSec = totalSec;
     const days = Math.floor(totalSec / 86400);
     const hrs = Math.floor((totalSec % 86400) / 3600);
@@ -1497,8 +1784,10 @@
     elH.textContent = String(hrs).padStart(2, "0");
     elM.textContent = String(mins).padStart(2, "0");
     elS.textContent = String(secs).padStart(2, "0");
+    syncAnniversary(nowMs, days, hadPrev);
   }
   updateTimer();
+  annivMix = isAnniversary ? 1 : 0;
 
   const MAX_TILT = 17.5;
   let hidden = false;
@@ -1899,7 +2188,9 @@
     rig.setProperty("--press", pressVal.toFixed(3));
     rig.setProperty("--tap-flash", tapFlash.toFixed(3));
 
-    renderStudioGL(x, y, tapFlash);
+    const annivTarget = isAnniversary ? 1 : 0;
+    annivMix += (annivTarget - annivMix) * (1 - Math.exp(-3.2 * dt));
+    renderStudioGL(x, y, tapFlash, annivMix);
     renderGlints(x, y, dt);
   }
 
@@ -1928,11 +2219,12 @@
         const r = card.getBoundingClientRect();
         triggerTapGlare(0.78, -0.46, {
           duration: 1.5,
-          strength: 0.85,
+          strength: isAnniversary ? 1.0 : 0.85,
           clientX: r.left + r.width * 0.56,
           clientY: r.top + r.height * 0.44,
-          flare: false,
+          flare: isAnniversary,
         });
+        if (isAnniversary) spawnAnniversaryShower();
       }, 480);
     }
   });
