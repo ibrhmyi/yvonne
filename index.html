@@ -489,15 +489,13 @@
     flex: 1;
   }
 
-  /* Modern White-Rainbow Opalescent Crystal Heart (no star, no idle animation — gradient & glare react only to movement) */
+  /* Modern White-Rainbow Opalescent Crystal Heart (bright, clean edges, movement-only gradient & glare) */
   .crystal-heart {
     position: relative;
     width: clamp(24px, 6.8cqw, 35px);
     aspect-ratio: 1.08 / 1;
     flex: none;
-    filter:
-      drop-shadow(0 1.5px 4px rgba(104, 48, 88, 0.3))
-      drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.9));
+    filter: drop-shadow(0 1px 2.5px rgba(188, 134, 170, 0.14));
     transform: translate3d(calc(var(--etch-x, 0px) * -0.8), calc(var(--etch-y, 0px) * -0.8), 0);
   }
 
@@ -511,34 +509,35 @@
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
-    /* Pearlescent white-dominant crystal rainbow matching the back swipe strip palette */
+    /* Bright, luminous pearlescent white-rainbow crystal matching the back */
     background-image:
       linear-gradient(
         118deg,
         #ffffff 0%,
-        #f2e4ee 16%,
-        #c8efff 34%,
-        #ffd0ee 52%,
-        #dacaff 70%,
-        #fff0d4 86%,
+        #ffffff 14%,
+        #cef2ff 32%,
+        #ffd8f2 50%,
+        #e2d4ff 68%,
+        #fff5d8 84%,
         #ffffff 100%
       );
     background-size: 260% 260%;
     background-position: var(--px, 50%) var(--py, 50%);
+    filter: brightness(1.06);
   }
 
-  /* Soft crystal sheen + movement/tap-driven specular glare across the heart */
+  /* Pure bright white crystal sheen (zero dark edge tint) */
   .crystal-heart__shape::before {
     content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(
       circle at var(--gx, 40%) var(--gy, 32%),
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 240, 250, 0.35) 36%,
-      rgba(196, 174, 212, 0.22) 100%
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 248, 254, 0.42) 44%,
+      rgba(255, 255, 255, 0) 100%
     );
-    mix-blend-mode: soft-light;
+    mix-blend-mode: screen;
   }
 
   .crystal-heart__shape::after {
@@ -607,6 +606,7 @@
     letter-spacing: -0.02em;
     color: var(--ink-primary);
     opacity: 0.82;
+    padding: 0 0.34em;
   }
 
   .timer-sep {
