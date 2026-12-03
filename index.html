@@ -1831,15 +1831,66 @@
   }
 
   /* ================================================================
-     2B. WHISPER-SOFT WEB AUDIO CRYSTAL GLASS-HARP CHIME ENGINE
-         Pure synthesized glass harmonics (zero external audio files).
+     2B. STUDIO-GRADE PROCEDURAL CRYSTAL & VELVET-CATHEDRAL AUDIO ENGINE
+         Zero external audio files: real algorithmic stereo convolution
+         reverb, physical-modeled crystal celesta harmonics, tactile glass
+         transients, stereo flip whoosh, drag glissando & bowed-glass pad.
   ================================================================ */
   let audioCtx = null;
+  let audioBus = null;
+  let noiseBuf = null;
+  let chargePad = null;
   let annivChordPlayed = false;
+  let lastDragNoteTs = 0;
 
-  // Dreamy Lydian crystal glass-harp notes (Hz)
-  const DAY_NOTES = [698.46, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98]; // F5 G5 A5 C6 D6 E6 G6
-  const ANNIV_NOTES = [880.0, 987.77, 1108.73, 1318.51, 1479.98, 1760.0, 1975.53]; // A5 B5 C#6 E6 F#6 A6 B6
+  // Lush concert-tuned Lydian Maj9 palettes (warm mid-register body + sparkling crystal top)
+  const DAY_NOTES = [349.23, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51]; // F Lydian Maj9
+  const ANNIV_NOTES = [440.0, 554.37, 659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51, 1479.98, 1661.22]; // A Lydian Maj9
+
+  function buildStudioBuffers(ctx) {
+    const sr = ctx.sampleRate;
+
+    // 1. Pre-generated stereo white noise for silky glass-kiss transients & flip air-whooshes
+    const nLen = Math.floor(sr * 1.0);
+    noiseBuf = ctx.createBuffer(2, nLen, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = noiseBuf.getChannelData(ch);
+      for (let i = 0; i < nLen; i++) data[i] = Math.random() * 2 - 1;
+    }
+
+    // 2. Algorithmic 2.7s Velvet-Cathedral Stereo Convolution Impulse Response
+    //    Early crystal reflections + progressively low-pass-damped silky tail (never harsh!)
+    const irDur = 2.7;
+    const irLen = Math.floor(sr * irDur);
+    const irBuf = ctx.createBuffer(2, irLen, sr);
+    const earlyTaps = [
+      [0.015, 0.38], [0.027, 0.28], [0.041, 0.22], [0.062, 0.16], [0.089, 0.12],
+    ];
+
+    for (let ch = 0; ch < 2; ch++) {
+      const out = irBuf.getChannelData(ch);
+      let lp = 0;
+      const chShift = ch === 0 ? 1.0 : 1.07;
+
+      // Early intimate reflections
+      for (const [sec, amp] of earlyTaps) {
+        const idx = Math.floor(sec * chShift * sr);
+        if (idx < irLen) out[idx] += amp * (ch === 0 ? 1 : -1);
+      }
+
+      // Lush diffused exponentially-damped velvet tail
+      for (let i = 0; i < irLen; i++) {
+        const t = i / irLen;
+        const env = Math.pow(1 - t, 2.75) * Math.min(1, i / (sr * 0.025));
+        const raw = (Math.random() * 2 - 1) * env;
+        // Progressive air absorption: highs soften naturally as the tail blooms
+        const coeff = 0.12 + (1 - t) * 0.24;
+        lp += (raw - lp) * coeff;
+        out[i] += lp * 0.42;
+      }
+    }
+    return irBuf;
+  }
 
   function ensureAudio() {
     try {
@@ -1847,6 +1898,47 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         audioCtx = new AC();
+
+        // Mastering Compressor + Warm Output Stage (prevents any clipping on lush chords)
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.008;
+        comp.release.value = 0.22;
+
+        const master = audioCtx.createGain();
+        master.gain.value = 0.88;
+        comp.connect(master);
+        master.connect(audioCtx.destination);
+
+        // Parallel Dry + Velvet-Cathedral Convolution Reverb Bus
+        const dry = audioCtx.createGain();
+        dry.gain.value = 0.82;
+        dry.connect(comp);
+
+        const reverbSend = audioCtx.createGain();
+        reverbSend.gain.value = 0.64;
+
+        const irBuf = buildStudioBuffers(audioCtx);
+        const convolver = audioCtx.createConvolver();
+        convolver.buffer = irBuf;
+
+        const wetLP = audioCtx.createBiquadFilter();
+        wetLP.type = "lowpass";
+        wetLP.frequency.value = 2850;
+        wetLP.Q.value = 0.5;
+
+        const wetHP = audioCtx.createBiquadFilter();
+        wetHP.type = "highpass";
+        wetHP.frequency.value = 140;
+
+        reverbSend.connect(convolver);
+        convolver.connect(wetHP);
+        wetHP.connect(wetLP);
+        wetLP.connect(comp);
+
+        audioBus = { dry, reverbSend, master, comp };
       }
       if (audioCtx.state === "suspended") {
         audioCtx.resume().catch(() => {});
@@ -1857,86 +1949,389 @@
     }
   }
 
-  function playGlassTone(freq, delaySec = 0, peakGain = 0.036, decaySec = 0.9) {
+  function routeVoice(ctx, node, pan = 0, dryAmt = 0.72, wetAmt = 0.78) {
+    let out = node;
+    if (typeof ctx.createStereoPanner === "function") {
+      const panner = ctx.createStereoPanner();
+      panner.pan.value = clamp(pan, -0.85, 0.85);
+      node.connect(panner);
+      out = panner;
+    }
+    const dG = ctx.createGain();
+    dG.gain.value = dryAmt;
+    out.connect(dG);
+    dG.connect(audioBus.dry);
+
+    const wG = ctx.createGain();
+    wG.gain.value = wetAmt;
+    out.connect(wG);
+    wG.connect(audioBus.reverbSend);
+  }
+
+  // Physical-modeled Crystal Glass & Warm Celesta Voice
+  function playCrystalVoice(opts) {
     const ctx = ensureAudio();
-    if (!ctx) return;
+    if (!ctx || !audioBus) return;
+    const {
+      freq,
+      delay = 0,
+      gain = 0.072,
+      decay = 1.6,
+      pan = 0,
+      bright = 1.0,
+      dryMix = 0.72,
+      wetMix = 0.8,
+      tactile = true,
+    } = opts;
+
     try {
-      const t0 = ctx.currentTime + delaySec;
+      const t0 = ctx.currentTime + delay;
+      // Subtle ±1.2 cent organic acoustic humanization
+      const f = freq * (1 + (Math.random() - 0.5) * 0.0014);
 
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(3400, t0);
-      filter.Q.setValueAtTime(0.8, t0);
-      filter.connect(ctx.destination);
+      // Dynamic acoustic brightness filter (opens gently on attack, softens into warm velvet)
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(Math.min(7200, f * 5.2 * bright), t0);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(820, f * 1.85), t0 + decay * 0.78);
+      lp.Q.value = 0.7;
+      routeVoice(ctx, lp, pan, dryMix, wetMix);
 
-      // Pure crystal fundamental
-      const osc1 = ctx.createOscillator();
+      // Partial 1: Pure Fundamental Body
+      const o1 = ctx.createOscillator();
       const g1 = ctx.createGain();
-      osc1.type = "sine";
-      osc1.frequency.setValueAtTime(freq, t0);
+      o1.type = "sine";
+      o1.frequency.setValueAtTime(f, t0);
       g1.gain.setValueAtTime(0.0001, t0);
-      g1.gain.linearRampToValueAtTime(peakGain, t0 + 0.009);
-      g1.gain.exponentialRampToValueAtTime(0.0001, t0 + decaySec);
-      osc1.connect(g1);
-      g1.connect(filter);
-      osc1.start(t0);
-      osc1.stop(t0 + decaySec + 0.03);
+      g1.gain.linearRampToValueAtTime(gain, t0 + 0.008);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+      o1.connect(g1); g1.connect(lp);
+      o1.start(t0); o1.stop(t0 + decay + 0.04);
 
-      // Subtle glassy octave/bell overtone shimmer
-      const osc2 = ctx.createOscillator();
+      // Partial 2: Micro-Detuned Acoustic Twin (natural slow glass shimmer & warmth)
+      const o2 = ctx.createOscillator();
       const g2 = ctx.createGain();
-      osc2.type = "sine";
-      osc2.frequency.setValueAtTime(freq * 2.002, t0);
+      o2.type = "sine";
+      o2.frequency.setValueAtTime(f * 1.0022, t0);
       g2.gain.setValueAtTime(0.0001, t0);
-      g2.gain.linearRampToValueAtTime(peakGain * 0.24, t0 + 0.006);
-      g2.gain.exponentialRampToValueAtTime(0.0001, t0 + decaySec * 0.55);
-      osc2.connect(g2);
-      g2.connect(filter);
-      osc2.start(t0);
-      osc2.stop(t0 + decaySec * 0.6);
+      g2.gain.linearRampToValueAtTime(gain * 0.38, t0 + 0.014);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t0 + decay * 0.92);
+      o2.connect(g2); g2.connect(lp);
+      o2.start(t0); o2.stop(t0 + decay + 0.04);
+
+      // Partial 3: Warm Velvet Sub-Body (grounds higher crystal notes so they never sound thin)
+      if (f > 540) {
+        const oSub = ctx.createOscillator();
+        const gSub = ctx.createGain();
+        oSub.type = "sine";
+        oSub.frequency.setValueAtTime(f * 0.5, t0);
+        gSub.gain.setValueAtTime(0.0001, t0);
+        gSub.gain.linearRampToValueAtTime(gain * 0.24, t0 + 0.018);
+        gSub.gain.exponentialRampToValueAtTime(0.0001, t0 + decay * 0.72);
+        oSub.connect(gSub); gSub.connect(lp);
+        oSub.start(t0); oSub.stop(t0 + decay * 0.76);
+      }
+
+      // Partial 4: Octave Halo + Authentic Crystal-Bell Inharmonic Sparkle (2.756x)
+      const oOct = ctx.createOscillator();
+      const gOct = ctx.createGain();
+      oOct.type = "sine";
+      oOct.frequency.setValueAtTime(f * 2.0, t0);
+      gOct.gain.setValueAtTime(0.0001, t0);
+      gOct.gain.linearRampToValueAtTime(gain * 0.2 * bright, t0 + 0.005);
+      gOct.gain.exponentialRampToValueAtTime(0.0001, t0 + decay * 0.48);
+      oOct.connect(gOct); gOct.connect(lp);
+      oOct.start(t0); oOct.stop(t0 + decay * 0.52);
+
+      const oBell = ctx.createOscillator();
+      const gBell = ctx.createGain();
+      oBell.type = "sine";
+      oBell.frequency.setValueAtTime(f * 2.756, t0);
+      gBell.gain.setValueAtTime(0.0001, t0);
+      gBell.gain.linearRampToValueAtTime(gain * 0.11 * bright, t0 + 0.003);
+      gBell.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(0.32, decay * 0.22));
+      oBell.connect(gBell); gBell.connect(lp);
+      oBell.start(t0); oBell.stop(t0 + Math.min(0.36, decay * 0.26));
+
+      // Tactile Micro-Crystal Fingertip Kiss Transient (15ms tuned air spark)
+      if (tactile && noiseBuf) {
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(clamp(f * 4.5, 2800, 6200), t0);
+        bp.Q.value = 4.2;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t0);
+        ng.gain.linearRampToValueAtTime(gain * 0.22 * bright, t0 + 0.0025);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.019);
+        src.connect(bp); bp.connect(ng); ng.connect(lp);
+        src.start(t0, Math.random() * 0.6, 0.03);
+      }
     } catch {}
   }
 
-  function playCrystalTap(nx) {
+  // Silky Stereo Air-Whoosh (for 3D Card Flips & Supernova Bloom)
+  function playSilkWhoosh(direction = 1, dur = 0.36, peak = 0.042, fStart = 380, fPeak = 1550) {
+    const ctx = ensureAudio();
+    if (!ctx || !audioBus || !noiseBuf) return;
+    try {
+      const t0 = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 1.65;
+      bp.frequency.setValueAtTime(fStart, t0);
+      bp.frequency.exponentialRampToValueAtTime(fPeak, t0 + dur * 0.42);
+      bp.frequency.exponentialRampToValueAtTime(fStart * 1.15, t0 + dur);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(peak, t0 + dur * 0.34);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      src.connect(bp);
+      bp.connect(g);
+
+      if (typeof ctx.createStereoPanner === "function") {
+        const p = ctx.createStereoPanner();
+        p.pan.setValueAtTime(-0.62 * direction, t0);
+        p.pan.linearRampToValueAtTime(0.62 * direction, t0 + dur);
+        g.connect(p);
+        p.connect(audioBus.dry);
+        p.connect(audioBus.reverbSend);
+      } else {
+        g.connect(audioBus.dry);
+        g.connect(audioBus.reverbSend);
+      }
+
+      src.start(t0, Math.random() * 0.4, dur + 0.04);
+    } catch {}
+  }
+
+  function playCrystalTap(nx, ny = 0) {
     const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
     const norm = clamp((nx + 1) * 0.5, 0, 0.999);
     const idx = Math.floor(norm * scale.length);
     const baseFreq = scale[idx];
+    const bright = map(-ny, -1, 1, 0.78, 1.18);
+    const pan = clamp(nx * 0.58, -0.65, 0.65);
 
+    // Regal Golden Harp Swell on first gesture in Anniversary Mode
     if (isAnniversary && !annivChordPlayed) {
       annivChordPlayed = true;
-      playGlassTone(scale[0], 0.0, 0.032, 1.35);
-      playGlassTone(scale[2], 0.075, 0.03, 1.35);
-      playGlassTone(scale[3], 0.15, 0.028, 1.45);
-      playGlassTone(scale[5], 0.23, 0.024, 1.55);
+      const chord = [scale[0], scale[2], scale[4], scale[5], scale[7], scale[9]];
+      chord.forEach((f, i) => {
+        playCrystalVoice({
+          freq: f,
+          delay: i * 0.068,
+          gain: 0.056 - i * 0.004,
+          decay: 2.1 + i * 0.14,
+          pan: map(i, 0, chord.length - 1, -0.55, 0.55),
+          bright: 1.05,
+          wetMix: 0.92,
+        });
+      });
       return;
     }
 
-    playGlassTone(baseFreq, 0, 0.035, 0.88);
-    // Whisper-soft fifth shimmer on strong taps
-    playGlassTone(baseFreq * 1.498, 0.028, 0.011, 0.62);
+    // Primary touched crystal note
+    playCrystalVoice({
+      freq: baseFreq,
+      delay: 0,
+      gain: 0.068,
+      decay: 1.55,
+      pan,
+      bright,
+      dryMix: 0.72,
+      wetMix: 0.78,
+      tactile: true,
+    });
+
+    // Sympathetic fifth/ninth bloom softly in the opposite stereo ear
+    const sympIdx = Math.min(scale.length - 1, idx + 2);
+    playCrystalVoice({
+      freq: scale[sympIdx],
+      delay: 0.042,
+      gain: 0.022,
+      decay: 1.35,
+      pan: -pan * 0.45,
+      bright: bright * 0.85,
+      dryMix: 0.35,
+      wetMix: 0.95,
+      tactile: false,
+    });
+  }
+
+  // Whisper-delicate crystal-dust harp notes while dragging across the holographic foil
+  function playDragSparkle(nx, ny = 0) {
+    if (!audioCtx || audioCtx.state !== "running") return;
+    const now = performance.now();
+    if (now - lastDragNoteTs < 140) return;
+    lastDragNoteTs = now;
+
+    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const hiStart = 4;
+    const idx = hiStart + Math.floor(clamp((nx + 1) * 0.5, 0, 0.999) * (scale.length - hiStart));
+    playCrystalVoice({
+      freq: scale[idx],
+      delay: 0,
+      gain: 0.021,
+      decay: 1.05,
+      pan: clamp(nx * 0.68, -0.7, 0.7),
+      bright: map(-ny, -1, 1, 0.85, 1.15),
+      dryMix: 0.3,
+      wetMix: 0.95,
+      tactile: false,
+    });
   }
 
   function playFlipChime(direction = 1) {
     const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
-    const a = direction > 0 ? scale[2] : scale[4];
-    const b = direction > 0 ? scale[4] : scale[2];
-    playGlassTone(a, 0.0, 0.03, 0.72);
-    playGlassTone(b, 0.068, 0.034, 1.08);
+    playSilkWhoosh(direction, 0.34, 0.044, 340, 1520);
+    const seq = direction > 0 ? [scale[1], scale[4], scale[6]] : [scale[6], scale[4], scale[2]];
+    seq.forEach((f, i) => {
+      playCrystalVoice({
+        freq: f,
+        delay: i * 0.056,
+        gain: i === 2 ? 0.058 : 0.042,
+        decay: 1.25 + i * 0.28,
+        pan: (-0.4 + i * 0.4) * direction,
+        bright: 0.95 + i * 0.08,
+        dryMix: 0.62,
+        wetMix: 0.86,
+        tactile: i === 0,
+      });
+    });
   }
 
+  // Warm, intimate chest-felt velvet lub-dub heartbeat + delicate glass pulse
   function playHeartbeatChime(charge) {
-    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
-    const freq = scale[0] * 0.5; // Warm resonant low crystal pulse
-    playGlassTone(freq, 0.0, 0.018 * charge, 0.36);
-    playGlassTone(freq * 1.498, 0.135, 0.014 * charge, 0.42);
+    const ctx = ensureAudio();
+    if (!ctx || !audioBus) return;
+    try {
+      const t0 = ctx.currentTime;
+      const beats = [[0, 68, 40, 0.14], [0.16, 60, 36, 0.105]];
+      for (const [dt, fHi, fLo, amp] of beats) {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(fHi, t0 + dt);
+        o.frequency.exponentialRampToValueAtTime(fLo, t0 + dt + 0.14);
+        g.gain.setValueAtTime(0.0001, t0 + dt);
+        g.gain.linearRampToValueAtTime(amp * (0.4 + charge * 0.7), t0 + dt + 0.016);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.22);
+        o.connect(g);
+        g.connect(audioBus.dry);
+        o.start(t0 + dt);
+        o.stop(t0 + dt + 0.25);
+      }
+
+      const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+      playCrystalVoice({
+        freq: scale[0],
+        delay: 0.01,
+        gain: 0.028 * charge,
+        decay: 0.95,
+        pan: (Math.random() - 0.5) * 0.35,
+        bright: 0.75 + charge * 0.35,
+        dryMix: 0.35,
+        wetMix: 0.95,
+        tactile: false,
+      });
+    } catch {}
   }
 
+  // Continuous living bowed-crystal choir pad while pressing & holding the card
+  function updateChargePad(charge) {
+    if (!audioCtx || !audioBus) return;
+    const now = audioCtx.currentTime;
+
+    if (charge > 0.03 && !chargePad) {
+      try {
+        const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+        const padGain = audioCtx.createGain();
+        padGain.gain.setValueAtTime(0.0001, now);
+
+        const padLP = audioCtx.createBiquadFilter();
+        padLP.type = "lowpass";
+        padLP.frequency.setValueAtTime(420, now);
+        padLP.Q.value = 1.2;
+
+        padGain.connect(padLP);
+        padLP.connect(audioBus.dry);
+        padLP.connect(audioBus.reverbSend);
+
+        const freqs = [scale[0] * 0.5, scale[0], scale[2], scale[4] * 1.003];
+        const oscs = freqs.map((f, idx) => {
+          const o = audioCtx.createOscillator();
+          const og = audioCtx.createGain();
+          o.type = idx === 0 ? "sine" : "triangle";
+          o.frequency.setValueAtTime(f, now);
+          og.gain.value = idx === 0 ? 0.45 : (idx === 1 ? 0.35 : 0.2);
+          o.connect(og);
+          og.connect(padGain);
+          o.start(now);
+          return o;
+        });
+
+        chargePad = { oscs, padGain, padLP };
+      } catch {}
+    }
+
+    if (chargePad) {
+      try {
+        const targetGain = Math.max(0.0001, charge * charge * 0.055);
+        chargePad.padGain.gain.setTargetAtTime(targetGain, now, 0.08);
+        chargePad.padLP.frequency.setTargetAtTime(380 + charge * 1900, now, 0.09);
+
+        if (charge < 0.005) {
+          const old = chargePad;
+          chargePad = null;
+          old.padGain.gain.setTargetAtTime(0.0001, now, 0.06);
+          setTimeout(() => {
+            old.oscs.forEach((o) => { try { o.stop(); } catch {} });
+          }, 320);
+        }
+      } catch {}
+    }
+  }
+
+  // Wide-Stereo Cascading Crystal-Harp Supernova Arpeggio + Velvet Air Bloom
   function playSupernovaChord(power = 1) {
     const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
-    const notes = [scale[0], scale[2], scale[3], scale[4], scale[5], scale[6]];
-    notes.forEach((f, idx) => {
-      playGlassTone(f, idx * 0.052, (0.028 - idx * 0.0022) * (0.75 + power * 0.35), 1.45 + idx * 0.12);
+    playSilkWhoosh(1, 0.58, 0.048 * (0.7 + power * 0.4), 520, 2600);
+
+    // Warm grounding velvet bass root (octave below)
+    playCrystalVoice({
+      freq: scale[0] * 0.5,
+      delay: 0,
+      gain: 0.078 * (0.7 + power * 0.35),
+      decay: 2.5,
+      pan: 0,
+      bright: 0.72,
+      dryMix: 0.65,
+      wetMix: 0.88,
+      tactile: false,
+    });
+
+    // 7-note wide-stereo ascending Lydian harp cascade
+    const arp = [scale[0], scale[2], scale[4], scale[5], scale[6], scale[7], scale[9]];
+    arp.forEach((f, idx) => {
+      const pan = map(idx, 0, arp.length - 1, -0.72, 0.72);
+      playCrystalVoice({
+        freq: f,
+        delay: 0.025 + idx * 0.048,
+        gain: (0.058 - idx * 0.004) * (0.72 + power * 0.38),
+        decay: 2.1 + idx * 0.16,
+        pan,
+        bright: 0.95 + idx * 0.06,
+        dryMix: 0.58,
+        wetMix: 0.96,
+        tactile: idx < 3,
+      });
     });
   }
 
@@ -2116,7 +2511,7 @@
       if (flare) spawnOpticalFlare(clientX, clientY, strength);
     }
 
-    if (sound) playCrystalTap(nx);
+    if (sound) playCrystalTap(nx, ny);
 
     if (
       haptic &&
@@ -2214,6 +2609,7 @@
 
   stage.addEventListener("pointerdown", (e) => {
     requestGyroOnce();
+    ensureAudio();
     const { nx, ny, inside } = getCardCoords(e.clientX, e.clientY);
     aim = { x: nx, y: ny };
     pointerDown = true;
@@ -2271,6 +2667,7 @@
       if (now - lastTrailTs > 42 && moveDist > 14) {
         lastTrailTs = now;
         spawnDragGlint(e.clientX, e.clientY);
+        playDragSparkle(nx, ny);
       }
     }
   });
@@ -2432,6 +2829,8 @@
     } else if (!holdingLong) {
       lastHeartbeatBeat = -1;
     }
+
+    updateChargePad(chargeVal);
 
     const fForce = (flipTargetDeg - flipAngle) * 145;
     flipVel = (flipVel + fForce * dt) * Math.exp(-15.5 * dt);
