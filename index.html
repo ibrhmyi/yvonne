@@ -192,21 +192,22 @@
     transform: translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
   }
 
-  /* Real-Time Chromatic Caustic Bounce & Grounded Shadow */
+  /* Real-Time Volumetric Prism Backlight & Grounded Shadow */
   .card-caustic {
     position: absolute;
-    inset: -6% -4% -16%;
-    border-radius: 38px;
+    inset: -14% -10% -22%;
+    border-radius: 44px;
     pointer-events: none;
     z-index: -2;
     background:
-      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 152, 210, 0.48) 0%, transparent 66%),
-      radial-gradient(ellipse 56% 52% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(154, 214, 255, 0.38) 0%, transparent 68%);
-    filter: blur(42px) saturate(1.3);
-    opacity: calc(0.56 + var(--off, 0) * 0.34 + var(--tap-flash, 0) * 0.42);
+      radial-gradient(ellipse 68% 60% at var(--gx, 50%) var(--gy, 50%), rgba(255, 148, 214, 0.56) 0%, transparent 64%),
+      radial-gradient(ellipse 60% 56% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(138, 216, 255, 0.44) 0%, transparent 66%),
+      radial-gradient(ellipse 72% 68% at 50% 50%, rgba(226, 174, 255, 0.34) 0%, transparent 72%);
+    filter: blur(46px) saturate(1.4);
+    opacity: calc(0.62 + var(--off, 0) * 0.34 + var(--tap-flash, 0) * 0.44 + var(--charge, 0) * 0.65);
     transform:
-      translate3d(calc(var(--tx, 0) * -26px), calc(var(--ty, 0) * -18px + 28px), -96px)
-      scale(calc(0.95 + var(--tap-flash, 0) * 0.1));
+      translate3d(calc(var(--tx, 0) * -32px), calc(var(--ty, 0) * -22px + 22px), -96px)
+      scale(calc(0.96 + var(--tap-flash, 0) * 0.12 + var(--charge, 0) * 0.24 + var(--hb, 0) * 0.12));
     will-change: transform, opacity;
   }
 
@@ -216,12 +217,12 @@
     border-radius: 26px;
     pointer-events: none;
     z-index: -1;
-    background: rgba(4, 2, 8, 0.62);
+    background: rgba(4, 2, 8, 0.64);
     filter: blur(30px);
-    opacity: calc(0.96 - var(--press, 0) * 0.24);
+    opacity: calc(0.96 - var(--press, 0) * 0.22 - var(--charge, 0) * 0.34);
     transform:
-      translate3d(calc(var(--tx, 0) * -20px), calc(var(--ty, 0) * -14px + 26px - var(--press, 0) * 9px), -74px)
-      scale(calc(0.955 - var(--press, 0) * 0.025));
+      translate3d(calc(var(--tx, 0) * -22px), calc(var(--ty, 0) * -14px + 26px - var(--press, 0) * 8px + var(--charge, 0) * 18px), -74px)
+      scale(calc(0.955 - var(--press, 0) * 0.02 + var(--charge, 0) * 0.06));
     will-change: transform, opacity;
   }
 
@@ -245,19 +246,19 @@
     cursor: pointer;
     outline: none;
     transform:
-      translate3d(0, var(--float-y, 0px), calc(var(--lift-z, 0px) - var(--press, 0) * 16px))
+      translate3d(0, var(--float-y, 0px), calc(var(--lift-z, 0px) - var(--press, 0) * 14px + var(--charge, 0) * 52px + var(--hb, 0) * 10px))
       rotateX(var(--rx, 0deg))
       rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg)))
-      scale(calc(1 - var(--press, 0) * 0.016));
+      scale(calc(1 - var(--press, 0) * 0.014 + var(--charge, 0) * 0.048 + var(--hb, 0) * 0.018));
     will-change: transform;
   }
 
   .card-shell:focus-visible {
-    outline: 2px solid rgba(118, 42, 82, 0.55);
+    outline: 2px solid rgba(255, 198, 232, 0.7);
     outline-offset: 10px;
   }
 
-  /* Multi-slice machined metallic thickness visible during 3D spin */
+  /* 6-slice diamond-cut machined metallic edge visible during 3D spin */
   .card-slice {
     position: absolute;
     inset: 0;
@@ -265,18 +266,21 @@
     pointer-events: none;
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      #dfc0d1 34%,
-      #c297b0 52%,
-      #f8e8f2 76%,
-      rgba(255, 255, 255, 0.82) 100%
+      rgba(255, 255, 255, 0.94) 0%,
+      #e9c6db 28%,
+      #c69bb8 50%,
+      #b7e0ff 72%,
+      #fff0fa 88%,
+      rgba(255, 255, 255, 0.88) 100%
     );
-    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, 0.78);
   }
-  .card-slice--1 { transform: translateZ(1.0px); }
-  .card-slice--2 { transform: translateZ(0.35px); }
-  .card-slice--3 { transform: translateZ(-0.35px); }
-  .card-slice--4 { transform: translateZ(-1.0px); }
+  .card-slice--1 { transform: translateZ(1.4px); }
+  .card-slice--2 { transform: translateZ(0.84px); }
+  .card-slice--3 { transform: translateZ(0.28px); }
+  .card-slice--4 { transform: translateZ(-0.28px); }
+  .card-slice--5 { transform: translateZ(-0.84px); }
+  .card-slice--6 { transform: translateZ(-1.4px); }
 
   /* ===== Card Faces (Elevated Opalescent Rose-Crystal Aesthetic) ===== */
   .card-face {
@@ -295,8 +299,8 @@
       0 1px 3px rgba(32, 14, 24, 0.1);
   }
 
-  .card-face--front { transform: translateZ(1.8px); }
-  .card-face--back  { transform: rotateY(180deg) translateZ(1.8px); }
+  .card-face--front { transform: translateZ(2.0px); }
+  .card-face--back  { transform: rotateY(180deg) translateZ(2.0px); }
 
   .card-face > * {
     position: absolute;
@@ -360,7 +364,26 @@
     background-position: var(--px, 50%) var(--py, 50%);
     mix-blend-mode: overlay;
     filter: saturate(1.42) contrast(1.28);
-    opacity: calc(0.14 + var(--off, 0) * 0.48 + var(--tap-flash, 0) * 0.4);
+    opacity: calc(0.14 + var(--off, 0) * 0.48 + var(--tap-flash, 0) * 0.42 + var(--charge, 0) * 0.42);
+  }
+
+  /* 5B. Angle-Dependent Micro-Diamond Dust Shimmer (twinkles strictly as light moves across the lacquer) */
+  .layer-glitter {
+    background-image:
+      radial-gradient(circle 1.1px at 14% 24%, rgba(255, 255, 255, 0.95), transparent 100%),
+      radial-gradient(circle 1px at 38% 68%, rgba(255, 214, 244, 0.9), transparent 100%),
+      radial-gradient(circle 1.2px at 66% 18%, rgba(196, 238, 255, 0.92), transparent 100%),
+      radial-gradient(circle 1px at 84% 52%, rgba(255, 255, 255, 0.95), transparent 100%),
+      radial-gradient(circle 1.1px at 24% 84%, rgba(232, 204, 255, 0.9), transparent 100%),
+      radial-gradient(circle 1px at 54% 42%, rgba(255, 242, 208, 0.9), transparent 100%),
+      radial-gradient(circle 1.2px at 76% 82%, rgba(255, 255, 255, 0.95), transparent 100%),
+      radial-gradient(circle 0.9px at 92% 28%, rgba(186, 236, 255, 0.9), transparent 100%);
+    background-size: 92px 92px;
+    background-position: calc(var(--px, 50%) * 0.6) calc(var(--py, 50%) * 0.6);
+    -webkit-mask-image: radial-gradient(ellipse 56% 64% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.55) 48%, transparent 82%);
+    mask-image: radial-gradient(ellipse 56% 64% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.55) 48%, transparent 82%);
+    mix-blend-mode: screen;
+    opacity: calc(var(--off, 0) * 0.45 + var(--tap-flash, 0) * 0.65 + var(--charge, 0) * 0.72);
   }
 
   /* 6. Dual-Layer Hidden Laser-Etched Micro-Hearts */
@@ -1035,6 +1058,8 @@
         <div class="card-slice card-slice--2" aria-hidden="true"></div>
         <div class="card-slice card-slice--3" aria-hidden="true"></div>
         <div class="card-slice card-slice--4" aria-hidden="true"></div>
+        <div class="card-slice card-slice--5" aria-hidden="true"></div>
+        <div class="card-slice card-slice--6" aria-hidden="true"></div>
 
         <!-- FRONT FACE -->
         <div class="card-face card-face--front">
@@ -1043,6 +1068,7 @@
           <div class="layer-guilloche"></div>
           <div class="layer-iridescence"></div>
           <div class="layer-prism"></div>
+          <div class="layer-glitter"></div>
           <div class="layer-hearts"></div>
           <div class="layer-hearts--spec"></div>
           <div class="layer-softbox"></div>
@@ -1088,6 +1114,7 @@
           <div class="layer-guilloche"></div>
           <div class="layer-iridescence"></div>
           <div class="layer-prism"></div>
+          <div class="layer-glitter"></div>
           <div class="layer-hearts"></div>
           <div class="layer-hearts--spec"></div>
           <div class="layer-softbox"></div>
@@ -1177,6 +1204,7 @@
       uniform vec2 uTilt;
       uniform float uFlash;
       uniform float uAnniv;
+      uniform float uCharge;
       uniform vec4 uWaves[4];
 
       mat2 rot(float a) {
@@ -1192,9 +1220,9 @@
         return fract(p.x * p.y);
       }
 
-      // Smooth 2D Heart SDF (smooth abs removes any center derivative crease for seamless 3D liquid normals)
+      // Smooth 2D Heart SDF (smooth abs removes any center derivative crease for seamless 3D glass refraction)
       float sdHeart(vec2 p) {
-        p.x = sqrt(p.x * p.x + 0.0005);
+        p.x = sqrt(p.x * p.x + 0.00045);
         if (p.y + p.x > 1.0)
           return sqrt(dot2(p - vec2(0.25, 0.75))) - 0.35355339;
         return sqrt(min(
@@ -1203,207 +1231,239 @@
         )) * sign(p.x - p.y);
       }
 
-      // Luminous liquid-crystal spectrum (Calm Twilight Rose-Opal-Ice for normal, Molten 24K Champagne Gold for Anniversary)
+      // Opalescent crystal-nebula palette (Velvet Rose-Opal-Aqua in twilight, Molten 24K Champagne-Rose-Gold in Anniversary)
       vec3 spectrum(float t) {
-        vec3 dayC = vec3(0.72, 0.58, 0.82) + vec3(0.22, 0.20, 0.22) * cos(6.28318 * (t + vec3(0.04, 0.32, 0.62)));
-        vec3 annC = vec3(0.92, 0.70, 0.46) + vec3(0.16, 0.14, 0.18) * cos(6.28318 * (t + vec3(0.0, 0.14, 0.36)));
+        vec3 dayC = vec3(0.76, 0.62, 0.90) + vec3(0.28, 0.24, 0.24) * cos(6.28318 * (t + vec3(0.02, 0.30, 0.58)));
+        vec3 annC = vec3(0.96, 0.74, 0.48) + vec3(0.18, 0.16, 0.20) * cos(6.28318 * (t + vec3(0.0, 0.12, 0.34)));
         return mix(dayC, annC, uAnniv);
       }
 
-      // Smooth dark liquid-silk undercurrent (soothing, calm, slow organic flow)
-      float silkFlow(vec2 p, float t) {
-        vec2 q = p * 2.0;
-        q += 0.26 * vec2(sin(q.y * 1.35 + t * 0.42), cos(q.x * 1.25 - t * 0.36));
-        q += 0.16 * vec2(cos(q.y * 2.1 - t * 0.32), sin(q.x * 2.0 + t * 0.38));
-        return 0.5 + 0.5 * sin(q.x * 1.5 + q.y * 1.35 + t * 0.28);
+      // Flowing celestial silk-aurora undercurrent
+      float auroraSilk(vec2 p, float t) {
+        vec2 q = p * 1.85;
+        q += 0.32 * vec2(sin(q.y * 1.45 + t * 0.42), cos(q.x * 1.35 - t * 0.35));
+        q += 0.18 * vec2(cos(q.y * 2.35 - t * 0.30), sin(q.x * 2.15 + t * 0.38));
+        float w1 = 0.5 + 0.5 * sin(q.x * 1.4 + q.y * 1.2 + t * 0.26);
+        float w2 = 0.5 + 0.5 * cos(q.x * 0.9 - q.y * 1.6 - t * 0.22);
+        return w1 * 0.62 + w2 * 0.38;
       }
 
-      // Evaluates a single sculpted liquid-crystal heart contribution at local coordinates
-      // Returns vec3(domeHeight, crispRimGlow, softFill)
-      vec3 evalLiquidHeart(vec2 rel, vec2 dir, float invSize, float ripplePhase) {
+      // Sculpted translucent crystal-glass heart with real RGB chromatic dispersion & inner caustic glow!
+      // Returns vec4(rgbCrystalLight, glassHeightContribution)
+      vec4 evalCrystalHeart(vec2 rel, vec2 dir, float invSize, float phase, float depthFade, float waveBoost) {
         vec2 tanv = vec2(-dir.y, dir.x);
-        // Pointed tip gently aims inward toward the card; rounded lobes bloom gracefully outward
+        // Pointed tip gently aims inward toward Yvonne's card; rounded lobes bloom outward like lotus crystal petals
         vec2 lh = vec2(dot(rel, tanv), dot(rel, dir)) * invSize + vec2(0.0, 0.54);
-        float d = sdHeart(lh);
-        float dome = smoothstep(0.06, -0.32, d);
-        float rim = exp(-pow(d * 12.5, 2.0));
-        float echo = exp(-pow((d - 0.15 - 0.04 * sin(ripplePhase)) * 13.5, 2.0)) * 0.34;
-        return vec3(dome * 0.52 + rim * 0.14, rim + echo, dome);
-      }
 
-      // Evaluates 100% seamless oscillating liquid-crystal heart kaleidoscope (zero sector cuts or creases!)
-      // Returns vec3(height, crispHeartGlow, softHeartFill)
-      vec3 heartKaleidoscope(vec2 p, float t) {
-        vec2 q = p - uTilt * 0.12;
+        // True chromatic dispersion: evaluate R, G, B channels slightly offset along radial refraction vector
+        float dG = sdHeart(lh);
+        vec2 disp = vec2(0.015, 0.011) * (1.0 + uFlash * 0.7 + uCharge * 0.8 + waveBoost * 0.9);
+        float dR = sdHeart(lh + disp);
+        float dB = sdHeart(lh - disp);
 
-        // Gentle liquid silk wobble (subtle enough that every single heart stays unmistakably clear)
-        vec2 liquidWobble = vec2(
-          sin(q.y * 4.2 + t * 0.6),
-          cos(q.x * 4.2 - t * 0.5)
-        ) * 0.014;
-        vec2 ql = q + liquidWobble;
-        float qr = length(ql);
+        // Soft convex glass interior + luminous jewel edge caustics
+        float body = smoothstep(0.05, -0.26, dG);
+        float innerCore = smoothstep(-0.04, -0.34, dG);
+        float rimR = exp(-pow(dR * 15.5, 2.0));
+        float rimG = exp(-pow(dG * 15.5, 2.0));
+        float rimB = exp(-pow(dB * 15.5, 2.0));
 
-        // 1. Concentric oscillating liquid-heart ripples radiating softly from behind the card
-        float hMain = sdHeart(ql * 1.2 + vec2(0.0, 0.54));
-        float echoWave = 0.5 + 0.5 * sin(hMain * 11.5 - t * 1.05);
-        float echoRing = pow(echoWave, 6.0) * smoothstep(1.35, 0.08, abs(hMain)) * 0.34;
-        float echoHeight = sin(hMain * 11.5 - t * 1.05) * exp(-abs(hMain) * 1.85) * 0.14;
+        // Gossamer outer liquid-light halo echoing around the crystal heart
+        float echo = exp(-pow((dG - 0.15 - 0.035 * sin(phase)) * 14.0, 2.0)) * 0.32;
 
-        float heartHeight = 0.0;
-        float heartGlow = echoRing;
-        float heartFill = 0.0;
+        // Faceted inner sparkle glint near the upper-left crystal lobe
+        float lobeGlint = exp(-dot2((lh - vec2(-0.24, 0.74)) * 5.2)) * body;
 
-        // 2. Inner 6-fold kaleidoscope ring of refined liquid-crystal hearts (fully visible around card on mobile & desktop)
-        if (qr > 0.12 && qr < 0.66) {
-          for (int i = 0; i < 6; i++) {
-            float fi = float(i);
-            float ang = fi * 1.04719755 + t * 0.085 + uTilt.x * 0.16;
-            float rad = 0.37 + 0.026 * sin(t * 0.56 + fi * 2.094395);
-            vec2 dir = vec2(cos(ang), sin(ang));
-            vec2 rel = ql - dir * rad;
-            if (dot(rel, rel) < 0.09) {
-              vec3 c = evalLiquidHeart(rel, dir, 6.15, t * 0.85 + fi);
-              heartHeight += c.x * 0.92;
-              heartGlow += c.y * 0.72;
-              heartFill = 1.0 - (1.0 - heartFill) * (1.0 - c.z * 0.65);
-            }
-          }
-        }
+        vec3 baseTint = spectrum(phase * 0.14 + lh.y * 0.25 + dG * 0.4);
+        vec3 prismRim = vec3(rimR * 1.15, rimG * 0.96, rimB * 1.18) * mix(baseTint, vec3(1.0, 0.96, 1.0), 0.38);
 
-        // 3. Outer 8-fold counter-rotating kaleidoscope ring of liquid-crystal hearts
-        if (qr > 0.34 && qr < 0.96) {
-          for (int j = 0; j < 8; j++) {
-            float fj = float(j);
-            float ang = fj * 0.78539816 - t * 0.062 + 0.392699 - uTilt.y * 0.14;
-            float rad = 0.62 + 0.032 * cos(t * 0.44 + fj * 1.570796);
-            vec2 dir = vec2(cos(ang), sin(ang));
-            vec2 rel = ql - dir * rad;
-            if (dot(rel, rel) < 0.11) {
-              vec3 c = evalLiquidHeart(rel, dir, 5.15, t * 0.72 + fj * 1.3);
-              heartHeight += c.x * 0.84;
-              heartGlow += c.y * 0.64;
-              heartFill = 1.0 - (1.0 - heartFill) * (1.0 - c.z * 0.56);
-            }
-          }
-        }
+        // Translucent gem body: glowing near edges, deep jewel tint at center, lit by waves & charge
+        vec3 gemFill = baseTint * (body * 0.24 - innerCore * 0.09 + pow(1.0 - innerCore, 2.0) * body * 0.36);
+        vec3 col = (gemFill + prismRim * (0.58 + waveBoost * 0.55) + baseTint * echo + vec3(1.0, 0.97, 1.0) * lobeGlint * 0.48) * depthFade;
 
-        // 4. Wide-screen outer 10-fold framing ring (lush full-bleed kaleidoscope on desktop & landscape)
-        if (qr > 0.62) {
-          for (int k = 0; k < 10; k++) {
-            float fk = float(k);
-            float ang = fk * 0.62831853 + t * 0.044 + uTilt.x * 0.1;
-            float rad = 0.92 + 0.034 * sin(t * 0.38 + fk * 1.256637);
-            vec2 dir = vec2(cos(ang), sin(ang));
-            vec2 rel = ql - dir * rad;
-            if (dot(rel, rel) < 0.13) {
-              vec3 c = evalLiquidHeart(rel, dir, 4.45, t * 0.65 + fk);
-              heartHeight += c.x * 0.72;
-              heartGlow += c.y * 0.52;
-              heartFill = 1.0 - (1.0 - heartFill) * (1.0 - c.z * 0.48);
-            }
-          }
-        }
-
-        // Combine calm flowing liquid silk + seamless liquid heart relief
-        float silk = silkFlow(q, t);
-        float height = silk * 0.40 + echoHeight + heartHeight;
-
-        return vec3(height, clamp(heartGlow, 0.0, 1.35), clamp(heartFill, 0.0, 1.0));
+        float h = (body * 0.42 + rimG * 0.16) * depthFade;
+        return vec4(col, h);
       }
 
       void main() {
         vec2 uv = vUv;
         float aspect = uRes.x / max(uRes.y, 1.0);
-        // Frame the heart kaleidoscope gracefully on both tall portrait phones & desktop
         float scale = mix(1.42, 1.66, smoothstep(0.45, 1.3, aspect));
         vec2 p = (uv - 0.5) * vec2(aspect, 1.0) * scale;
 
-        // Expanding tap-driven liquid refraction waves
+        // Living heartbeat pulse during hold-to-charge supernova
+        float hbPhase = fract(uTime * 1.18);
+        float hb = (exp(-pow((hbPhase - 0.14) * 14.0, 2.0)) + 0.65 * exp(-pow((hbPhase - 0.30) * 16.0, 2.0))) * uCharge;
+
+        // Expanding HEART-SHAPED chromatic shockwaves from every tap, flip & supernova!
         vec2 refractShift = vec2(0.0);
         vec3 tapGlow = vec3(0.0);
+        float waveExcite = 0.0;
         for (int i = 0; i < 4; i++) {
           vec4 w = uWaves[i];
           float age = uTime - w.z;
-          if (age > 0.0 && age < 2.1 && w.w > 0.01) {
+          if (age > 0.0 && age < 2.35 && w.w > 0.01) {
             vec2 c = (w.xy - 0.5) * vec2(aspect, 1.0) * scale;
             vec2 d = p - c;
-            float dist = length(d) + 0.0001;
-            float rad = age * 1.15;
-            float fade = exp(-age * 1.45) * w.w;
+            // Transform into centered heart SDF space so every shockwave blooms as a CRYSTAL HEART!
+            float rad = 0.12 + age * (0.92 + w.w * 0.25);
+            float hDist = sdHeart((d / max(rad, 0.08)) * 0.72 + vec2(0.0, 0.54)) * rad;
+            float fade = exp(-age * 1.32) * w.w;
 
-            float ring = exp(-pow((dist - rad) * 7.5, 2.0)) * fade;
-            refractShift += (d / dist) * ring * 0.085;
+            float ring = exp(-pow(hDist * 11.0, 2.0)) * fade;
+            float distLen = length(d) + 0.001;
+            refractShift += (d / distLen) * ring * 0.075;
+            waveExcite += ring * 1.35;
 
-            float rCh = exp(-pow((dist - rad + 0.02) * 10.0, 2.0)) * fade;
-            float gCh = exp(-pow((dist - rad) * 10.0, 2.0)) * fade;
-            float bCh = exp(-pow((dist - rad - 0.02) * 10.0, 2.0)) * fade;
-            tapGlow += vec3(rCh * 1.0, gCh * 0.82, bCh * 1.1) * 0.42;
+            float rCh = exp(-pow((hDist + 0.018) * 14.0, 2.0)) * fade;
+            float gCh = exp(-pow(hDist * 14.0, 2.0)) * fade;
+            float bCh = exp(-pow((hDist - 0.018) * 14.0, 2.0)) * fade;
+            vec3 wCol = mix(vec3(rCh * 1.05, gCh * 0.84, bCh * 1.16), vec3(rCh * 1.15, gCh * 0.92, bCh * 0.62), uAnniv);
+            tapGlow += wCol * 0.56;
           }
         }
 
         vec2 sp = p + refractShift;
-        float t = uTime * 0.58;
+        float t = uTime * (0.56 + uCharge * 0.35);
 
-        vec3 kf = heartKaleidoscope(sp, t);
-        float h = kf.x;
-        float crispGlow = kf.y;
-        float softFill = kf.z;
+        // Gentle liquid wobble (keeps every single crystal heart crisp & unmistakably recognizable)
+        vec2 wobble = vec2(sin(sp.y * 4.0 + t * 0.55), cos(sp.x * 4.0 - t * 0.48)) * 0.012;
 
-        // Analytical 3D liquid surface normal for soft glossy crystal highlights
-        float eps = 0.0065;
-        float hx = heartKaleidoscope(sp + vec2(eps, 0.0), t).x - h;
-        float hy = heartKaleidoscope(sp + vec2(0.0, eps), t).x - h;
-        vec3 n = normalize(vec3(-hx * 8.2, -hy * 8.2, 0.72));
+        // 1. Deep Celestial Velvet-Silk Aurora Base (calm, soothing, rich depth)
+        vec2 qFar = sp - uTilt * 0.055;
+        float silk = auroraSilk(qFar, t);
+        vec3 dayAbyss = mix(vec3(0.036, 0.020, 0.058), vec3(0.115, 0.058, 0.158), silk);
+        vec3 annAbyss = mix(vec3(0.042, 0.020, 0.032), vec3(0.165, 0.082, 0.068), silk);
+        vec3 col = mix(dayAbyss, annAbyss, uAnniv);
 
-        vec3 viewDir = vec3(0.0, 0.0, 1.0);
-        vec3 l1 = normalize(vec3(0.45 + uTilt.x * 0.65, 0.65 - uTilt.y * 0.55, 0.78));
-        vec3 l2 = normalize(vec3(-0.6 - uTilt.x * 0.3, -0.45 + uTilt.y * 0.4, 0.72));
+        // Soft drifting iridescent nebula veil across deep space
+        vec3 nebSpec = spectrum(silk * 0.55 + length(qFar) * 0.28 - uTime * 0.04);
+        col += nebSpec * smoothstep(0.42, 0.95, silk) * (0.095 + uCharge * 0.08);
 
-        float spec1 = pow(max(dot(n, normalize(l1 + viewDir)), 0.0), 32.0);
-        float spec2 = pow(max(dot(n, normalize(l2 + viewDir)), 0.0), 16.0);
-        float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.2);
+        // 2. Volumetric Celestial God-Rays radiating softly from behind Yvonne's card!
+        vec2 qRay = sp - uTilt * 0.08;
+        float rayA = atan(qRay.y, qRay.x);
+        float rayR = length(qRay);
+        float shafts =
+          0.5 + 0.5 * sin(rayA * 6.0 + uTime * 0.22 + silk * 1.4) *
+          (0.65 + 0.35 * cos(rayA * 12.0 - uTime * 0.34));
+        float rayMask = pow(max(shafts, 0.0), 3.0) * exp(-rayR * 1.65) * smoothstep(0.05, 0.34, rayR);
+        vec3 rayCol = mix(vec3(0.76, 0.52, 0.92), vec3(1.0, 0.78, 0.48), uAnniv);
+        col += rayCol * rayMask * (0.19 + uFlash * 0.22 + uCharge * 0.44 + hb * 0.32);
 
-        float iridPhase = length(sp) * 0.48 + h * 0.34 - uTime * 0.065 + (n.x - n.y) * 0.2 + uFlash * 0.26;
-        vec3 irid = spectrum(iridPhase);
+        // 3. Concentric Living Heart-Wave Ripples radiating outward from behind the card
+        vec2 qMid = sp - uTilt * 0.13 + wobble;
+        float hCenter = sdHeart(qMid * (1.22 - hb * 0.06) + vec2(0.0, 0.54));
+        float echoWave = 0.5 + 0.5 * sin(hCenter * 11.5 - t * 1.15);
+        float echoLine = pow(echoWave, 8.0) * smoothstep(1.38, 0.08, abs(hCenter));
+        col += spectrum(hCenter * 0.4 - uTime * 0.08) * echoLine * (0.24 + uCharge * 0.28 + hb * 0.24);
 
-        // Calm, soothing deep velvet-twilight base (easy on the eyes + dramatic contrast for the bright pearl card)
-        vec3 dayBase = mix(vec3(0.052, 0.030, 0.072), vec3(0.132, 0.074, 0.156), smoothstep(0.08, 0.85, h));
-        vec3 annBase = mix(vec3(0.048, 0.025, 0.040), vec3(0.165, 0.088, 0.084), smoothstep(0.08, 0.85, h));
-        vec3 col = mix(dayBase, annBase, uAnniv);
-
-        // Soft opalescent liquid-glass interior inside each floating heart
-        col = mix(col, irid * 0.42, softFill * 0.52);
-
-        // Delicate luminous liquid-crystal heart rims & oscillating echoes
-        vec3 edgeTint = mix(irid * 1.05, vec3(1.0, 0.96, 1.0), 0.25);
-        col += edgeTint * crispGlow * (0.38 + uFlash * 0.24);
-
-        // Soft liquid-glass specular highlights along the flowing silk & heart domes
-        vec3 specTint = mix(vec3(1.0, 0.94, 1.0), vec3(1.0, 0.90, 0.72), uAnniv);
-        col += specTint * (spec1 * 0.44 + spec2 * 0.18) * (0.85 + uFlash * 0.45);
-        col += irid * fresnel * (0.24 + uFlash * 0.18);
-
-        // Subtle starlight dust (gentle in twilight, richer gold in Anniversary Mode)
-        vec2 sc = floor(uv * uRes * 0.055);
-        vec2 sl = fract(uv * uRes * 0.055) - 0.5;
-        float rnd = hash21(sc);
-        if (rnd > 0.986) {
-          float tw = 0.35 + 0.65 * sin(uTime * (1.2 + fract(rnd * 17.3) * 1.8) + rnd * 62.8);
-          vec3 starCol = mix(vec3(0.95, 0.88, 1.0), vec3(1.0, 0.88, 0.66), uAnniv);
-          col += starCol * smoothstep(0.22, 0.0, length(sl)) * tw * mix(0.32, 0.75, uAnniv);
+        // 4. FAR Z-DEPTH LAYER: Dreamy Bokeh-Soft Distant Constellation Hearts (vast 3D depth!)
+        vec2 qBokeh = sp - uTilt * 0.045;
+        float rBokeh = length(qBokeh);
+        if (rBokeh > 0.22 && rBokeh < 1.15) {
+          for (int b = 0; b < 8; b++) {
+            float fb = float(b);
+            float ang = fb * 0.78539816 + uTime * 0.025 + 0.22;
+            float rad = 0.48 + 0.26 * fract(fb * 0.618034) + 0.025 * sin(t * 0.4 + fb);
+            vec2 dir = vec2(cos(ang), sin(ang));
+            vec2 rel = qBokeh - dir * rad;
+            if (dot(rel, rel) < 0.045) {
+              vec2 tanv = vec2(-dir.y, dir.x);
+              vec2 lh = vec2(dot(rel, tanv), dot(rel, dir)) * 9.5 + vec2(0.0, 0.54);
+              float db = sdHeart(lh);
+              float bokehGlow = smoothstep(0.28, -0.18, db) * 0.22 + exp(-pow(db * 6.5, 2.0)) * 0.16;
+              col += spectrum(fb * 0.19 - uTime * 0.04) * bokehGlow * (0.58 + uCharge * 0.35);
+            }
+          }
         }
 
-        // Expanding chromatic tap shockwaves
+        // 5. MID & NEAR Z-DEPTH CRYSTAL HEART KALEIDOSCOPE (Multi-Ring Translucent Prismatic Hearts!)
+        float totalH = silk * 0.28 + echoLine * 0.18;
+        vec3 crystalAcc = vec3(0.0);
+
+        // Subtle inward vortex pull during hold-to-charge supernova
+        float pull = 1.0 - uCharge * 0.13 - hb * 0.035;
+        float qr = length(qMid);
+
+        // Inner 6-fold luminous crystal heart crown orbiting closely around the card
+        if (qr > 0.10 && qr < 0.68) {
+          for (int i = 0; i < 6; i++) {
+            float fi = float(i);
+            float ang = fi * 1.04719755 + t * 0.095 + uTilt.x * 0.18 + uCharge * 0.55;
+            float rad = (0.37 + 0.026 * sin(t * 0.56 + fi * 2.094395)) * pull;
+            vec2 dir = vec2(cos(ang), sin(ang));
+            vec2 rel = qMid - dir * rad;
+            if (dot(rel, rel) < 0.085) {
+              vec4 ch = evalCrystalHeart(rel, dir, 6.25, t * 0.85 + fi, 0.96, waveExcite + uCharge * 0.6);
+              crystalAcc += ch.rgb;
+              totalH += ch.w;
+            }
+          }
+        }
+
+        // Outer 8-fold counter-rotating crystal heart kaleidoscope (stronger near-plane parallax!)
+        vec2 qNear = sp - uTilt * 0.18 + wobble * 1.15;
+        float qrNear = length(qNear);
+        if (qrNear > 0.32 && qrNear < 0.98) {
+          for (int j = 0; j < 8; j++) {
+            float fj = float(j);
+            float ang = fj * 0.78539816 - t * 0.072 + 0.392699 - uTilt.y * 0.16 - uCharge * 0.45;
+            float rad = (0.62 + 0.032 * cos(t * 0.44 + fj * 1.570796)) * mix(1.0, pull, 0.75);
+            vec2 dir = vec2(cos(ang), sin(ang));
+            vec2 rel = qNear - dir * rad;
+            if (dot(rel, rel) < 0.105) {
+              vec4 ch = evalCrystalHeart(rel, dir, 5.25, t * 0.72 + fj * 1.3, 0.88, waveExcite + uCharge * 0.45);
+              crystalAcc += ch.rgb;
+              totalH += ch.w;
+            }
+          }
+        }
+
+        // Wide-screen 10-fold celestial framing ring (lush full-bleed mandala on desktop & OG card)
+        if (qrNear > 0.60) {
+          for (int k = 0; k < 10; k++) {
+            float fk = float(k);
+            float ang = fk * 0.62831853 + t * 0.048 + uTilt.x * 0.12 + uCharge * 0.3;
+            float rad = 0.92 + 0.034 * sin(t * 0.38 + fk * 1.256637);
+            vec2 dir = vec2(cos(ang), sin(ang));
+            vec2 rel = qNear - dir * rad;
+            if (dot(rel, rel) < 0.125) {
+              vec4 ch = evalCrystalHeart(rel, dir, 4.55, t * 0.65 + fk, 0.76, waveExcite);
+              crystalAcc += ch.rgb;
+              totalH += ch.w;
+            }
+          }
+        }
+
+        // Composite translucent crystal hearts over the silk aurora (soft filmic highlight rolloff)
+        col += crystalAcc * (0.86 + uFlash * 0.28 + uCharge * 0.32);
+
+        // 6. Delicate Twinkling Celestial Starfield (multi-scale micro-stars)
+        vec2 sc1 = floor(uv * uRes * 0.052);
+        vec2 sl1 = fract(uv * uRes * 0.052) - 0.5;
+        float rnd1 = hash21(sc1);
+        if (rnd1 > 0.984) {
+          float tw = 0.3 + 0.7 * sin(uTime * (1.2 + fract(rnd1 * 17.3) * 2.0) + rnd1 * 62.8);
+          float starDot = smoothstep(0.24, 0.0, length(sl1));
+          float starCross = exp(-abs(sl1.x) * 26.0) * exp(-abs(sl1.y) * 5.0) + exp(-abs(sl1.y) * 26.0) * exp(-abs(sl1.x) * 5.0);
+          vec3 starCol = mix(vec3(0.95, 0.90, 1.0), vec3(1.0, 0.88, 0.66), uAnniv);
+          col += starCol * (starDot * 0.7 + starCross * 0.55) * tw * mix(0.42, 0.85, uAnniv);
+        }
+
+        // Expanding heart-shaped chromatic shockwaves
         col += tapGlow;
 
-        // Soft warm/pearl halo behind center card for dramatic 3D lift
-        float centerHalo = exp(-dot(p, p) * 1.9);
-        col += mix(vec3(0.34, 0.16, 0.30), vec3(0.45, 0.26, 0.16), uAnniv) * centerHalo * (0.32 + uFlash * 0.22);
+        // Luminous ethereal halo behind center card (dramatic 3D lift + warm supernova bloom on hold!)
+        float centerHalo = exp(-dot(p, p) * (1.95 - uCharge * 0.55));
+        vec3 haloTint = mix(vec3(0.42, 0.20, 0.44), vec3(0.56, 0.34, 0.18), uAnniv);
+        col += haloTint * centerHalo * (0.34 + uFlash * 0.26 + uCharge * 0.58 + hb * 0.38);
 
-        // Gentle outer framing vignette
+        // Gentle cinematic framing vignette + subtle filmic highlight rolloff
         float vig = 1.0 - dot(p, p) * 0.14;
-        col *= clamp(vig, 0.68, 1.0);
+        col *= clamp(vig, 0.64, 1.0);
+        // Smooth Reinhard shoulder keeps bright prism bursts luminous and never harsh/clipped
+        col = col / (1.0 + col * 0.22);
 
         gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
       }
@@ -1443,6 +1503,7 @@
       uTilt: gl.getUniformLocation(glProg, "uTilt"),
       uFlash: gl.getUniformLocation(glProg, "uFlash"),
       uAnniv: gl.getUniformLocation(glProg, "uAnniv"),
+      uCharge: gl.getUniformLocation(glProg, "uCharge"),
       uWaves: gl.getUniformLocation(glProg, "uWaves"),
     };
 
@@ -1468,7 +1529,7 @@
     waveIdx = (waveIdx + 1) % MAX_WAVES;
   }
 
-  function renderStudioGL(tiltX, tiltY, flashVal, annivVal) {
+  function renderStudioGL(tiltX, tiltY, flashVal, annivVal, chargeVal) {
     if (!gl || !glProg) return;
     gl.useProgram(glProg);
     gl.uniform2f(glUni.uRes, glCanvas.width, glCanvas.height);
@@ -1476,6 +1537,7 @@
     gl.uniform2f(glUni.uTilt, tiltX, tiltY);
     gl.uniform1f(glUni.uFlash, flashVal);
     gl.uniform1f(glUni.uAnniv, annivVal);
+    gl.uniform1f(glUni.uCharge, chargeVal);
 
     const flat = new Float32Array(MAX_WAVES * 4);
     for (let i = 0; i < MAX_WAVES; i++) {
@@ -1510,19 +1572,37 @@
 
   function seedDust() {
     dust.length = 0;
-    const n = window.innerWidth < 640 ? 18 : 26;
+    const n = window.innerWidth < 640 ? 22 : 30;
     for (let i = 0; i < n; i++) {
       dust.push({
         x: Math.random() * gW,
         y: Math.random() * gH,
-        z: 0.35 + Math.random() * 0.9,
+        z: 0.35 + Math.random() * 0.95,
         r: 1.0 + Math.random() * 1.9,
         vx: (Math.random() - 0.5) * 0.14,
         vy: -0.06 - Math.random() * 0.16,
         phase: Math.random() * Math.PI * 2,
-        cross: Math.random() > 0.55,
+        kind: i % 6 === 0 ? "heart" : (Math.random() > 0.52 ? "cross" : "dot"),
       });
     }
+  }
+
+  function drawCrystalHeart(ctx, x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.72);
+    ctx.bezierCurveTo(-r * 1.05, r * 0.12, -r * 1.05, -r * 0.76, -r * 0.44, -r * 0.76);
+    ctx.bezierCurveTo(-r * 0.14, -r * 0.76, 0, -r * 0.46, 0, -r * 0.32);
+    ctx.bezierCurveTo(0, -r * 0.46, r * 0.14, -r * 0.76, r * 0.44, -r * 0.76);
+    ctx.bezierCurveTo(r * 1.05, -r * 0.76, r * 1.05, r * 0.12, 0, r * 0.72);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.lineWidth = Math.max(0.55, r * 0.12);
+    ctx.stroke();
+    ctx.restore();
   }
 
   function drawLensGlint(ctx, x, y, r, rot) {
@@ -1543,7 +1623,7 @@
     ctx.restore();
   }
 
-  const DAY_GLINTS = ["#ffffff", "#ffd6eb", "#d8ecff", "#f3dcff", "#fff2db"];
+  const DAY_GLINTS = ["#ffffff", "#ffd6eb", "#c8ecff", "#f0d4ff", "#ffeec8"];
   const ANNIV_GLINTS = ["#fff9eb", "#ffd896", "#ffb8d8", "#ffffff", "#f5c27a"];
 
   function activeGlintColors() {
@@ -1556,24 +1636,55 @@
 
     opticalRings.push({
       x, y, r: 10,
-      maxR: (window.innerWidth < 640 ? 115 : 155) * intensity,
+      maxR: (window.innerWidth < 640 ? 120 : 165) * intensity,
       life: 1,
+      heart: true,
     });
 
-    const count = Math.round((window.innerWidth < 640 ? 14 : 20) * intensity * (isAnniversary ? 1.35 : 1));
+    const count = Math.round((window.innerWidth < 640 ? 15 : 22) * intensity * (isAnniversary ? 1.3 : 1));
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
       const spd = (1.3 + Math.random() * 3.8) * intensity;
+      const kind = i % 5 === 0 ? "heart" : (i % 2 === 0 ? "cross" : "dot");
       glints.push({
         x, y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.3,
-        size: i % 3 === 0 ? 5.5 + Math.random() * 6.5 : 1.6 + Math.random() * 2.4,
-        cross: i % 3 === 0,
-        rot: Math.random() * Math.PI * 0.5,
-        vrot: (Math.random() - 0.5) * 0.045,
+        vy: Math.sin(ang) * spd - 0.35,
+        size: kind === "heart" ? 5.2 + Math.random() * 4.2 : (kind === "cross" ? 5.5 + Math.random() * 6.5 : 1.6 + Math.random() * 2.4),
+        kind,
+        rot: (Math.random() - 0.5) * 0.8,
+        vrot: (Math.random() - 0.5) * 0.042,
         life: 1,
-        decay: 0.015 + Math.random() * 0.014,
+        decay: (kind === "heart" ? 0.012 : 0.015) + Math.random() * 0.012,
+        color: colors[i % colors.length],
+      });
+    }
+  }
+
+  function spawnSupernovaBurst(x, y, power = 1) {
+    if (reducedMotion) return;
+    const colors = activeGlintColors();
+    opticalRings.push({
+      x, y, r: 14,
+      maxR: (window.innerWidth < 640 ? 220 : 320) * (0.75 + power * 0.5),
+      life: 1,
+      heart: true,
+    });
+    const count = Math.round((window.innerWidth < 640 ? 30 : 44) * (0.65 + power * 0.55));
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = (2.2 + Math.random() * 5.8) * (0.7 + power * 0.45);
+      const kind = i % 3 === 0 ? "heart" : (i % 3 === 1 ? "cross" : "dot");
+      glints.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.55,
+        size: kind === "heart" ? 6.0 + Math.random() * 5.5 : (kind === "cross" ? 6.5 + Math.random() * 8.0 : 1.8 + Math.random() * 2.6),
+        kind,
+        rot: (Math.random() - 0.5) * 0.9,
+        vrot: (Math.random() - 0.5) * 0.05,
+        life: 1,
+        decay: 0.009 + Math.random() * 0.009,
         color: colors[i % colors.length],
       });
     }
@@ -1583,15 +1694,16 @@
     if (reducedMotion) return;
     const count = window.innerWidth < 640 ? 28 : 42;
     for (let i = 0; i < count; i++) {
+      const kind = i % 4 === 0 ? "heart" : (i % 2 === 0 ? "cross" : "dot");
       glints.push({
         x: Math.random() * gW,
         y: gH * (0.2 + Math.random() * 0.7),
         vx: (Math.random() - 0.5) * 0.9,
         vy: -0.9 - Math.random() * 1.9,
-        size: i % 2 === 0 ? 5 + Math.random() * 7 : 1.8 + Math.random() * 2.6,
-        cross: i % 2 === 0,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.04,
+        size: kind === "heart" ? 5.5 + Math.random() * 4.5 : (kind === "cross" ? 5 + Math.random() * 7 : 1.8 + Math.random() * 2.6),
+        kind,
+        rot: (Math.random() - 0.5) * 0.7,
+        vrot: (Math.random() - 0.5) * 0.036,
         life: 1,
         decay: 0.0065 + Math.random() * 0.006,
         color: ANNIV_GLINTS[i % ANNIV_GLINTS.length],
@@ -1600,19 +1712,21 @@
   }
 
   function spawnDragGlint(x, y) {
-    if (reducedMotion || glints.length > 72) return;
+    if (reducedMotion || glints.length > 96) return;
     const colors = activeGlintColors();
+    const r = Math.random();
+    const kind = r > 0.72 ? "heart" : (r > 0.3 ? "cross" : "dot");
     glints.push({
       x: x + (Math.random() - 0.5) * 12,
       y: y + (Math.random() - 0.5) * 12,
       vx: (Math.random() - 0.5) * 0.5,
       vy: -0.35 - Math.random() * 0.55,
-      size: 3.2 + Math.random() * 4.2,
-      cross: Math.random() > 0.35,
-      rot: Math.random() * Math.PI,
-      vrot: (Math.random() - 0.5) * 0.04,
+      size: kind === "heart" ? 4.4 + Math.random() * 3.0 : 3.2 + Math.random() * 4.2,
+      kind,
+      rot: (Math.random() - 0.5) * 0.7,
+      vrot: (Math.random() - 0.5) * 0.038,
       life: 1,
-      decay: 0.03 + Math.random() * 0.02,
+      decay: 0.025 + Math.random() * 0.018,
       color: colors[Math.floor(Math.random() * colors.length)],
     });
   }
@@ -1630,15 +1744,18 @@
       if (m.x < -18) m.x = gW + 18;
       if (m.x > gW + 18) m.x = -18;
 
-      const px = m.x - tiltX * 28 * m.z;
-      const py = m.y - tiltY * 22 * m.z;
+      const px = m.x - tiltX * 30 * m.z;
+      const py = m.y - tiltY * 24 * m.z;
       const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(simTime * 1.5 + m.phase));
-      gCtx.globalAlpha = tw * (isAnniversary ? 0.82 : 0.62) * m.z;
+      gCtx.globalAlpha = tw * (isAnniversary ? 0.8 : 0.6) * m.z * (m.kind === "heart" ? 0.55 : 1);
       gCtx.fillStyle = isAnniversary
-        ? (m.cross ? "#fff4d4" : "rgba(255, 214, 148, 0.92)")
-        : (m.cross ? "#ffffff" : "rgba(255, 224, 240, 0.9)");
-      if (m.cross) drawLensGlint(gCtx, px, py, m.r * 3.4, m.phase * 0.5);
-      else {
+        ? (m.kind === "cross" ? "#fff4d4" : "rgba(255, 214, 148, 0.9)")
+        : (m.kind === "cross" ? "#ffffff" : "rgba(255, 214, 240, 0.88)");
+      if (m.kind === "heart") {
+        drawCrystalHeart(gCtx, px, py, m.r * 2.5, Math.sin(simTime * 0.6 + m.phase) * 0.25);
+      } else if (m.kind === "cross") {
+        drawLensGlint(gCtx, px, py, m.r * 3.4, m.phase * 0.5);
+      } else {
         gCtx.beginPath();
         gCtx.arc(px, py, m.r, 0, Math.PI * 2);
         gCtx.fill();
@@ -1647,33 +1764,48 @@
 
     for (let i = opticalRings.length - 1; i >= 0; i--) {
       const r = opticalRings[i];
-      r.life -= dt * 1.4;
+      r.life -= dt * 1.3;
       if (r.life <= 0) { opticalRings.splice(i, 1); continue; }
       const prog = 1 - r.life;
       const eased = 1 - Math.pow(1 - prog, 3);
       const rad = r.r + (r.maxR - r.r) * eased;
-      gCtx.globalAlpha = r.life * 0.52;
-      gCtx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-      gCtx.lineWidth = Math.max(0.7, r.life * 1.6);
-      gCtx.beginPath();
-      gCtx.arc(r.x, r.y, rad, 0, Math.PI * 2);
-      gCtx.stroke();
+      gCtx.globalAlpha = r.life * 0.5;
+      gCtx.strokeStyle = isAnniversary ? "rgba(255, 232, 186, 0.92)" : "rgba(255, 232, 248, 0.92)";
+      gCtx.lineWidth = Math.max(0.75, r.life * 1.8);
+      if (r.heart) {
+        gCtx.save();
+        gCtx.translate(r.x, r.y);
+        gCtx.beginPath();
+        gCtx.moveTo(0, rad * 0.72);
+        gCtx.bezierCurveTo(-rad * 1.05, rad * 0.12, -rad * 1.05, -rad * 0.76, -rad * 0.44, -rad * 0.76);
+        gCtx.bezierCurveTo(-rad * 0.14, -rad * 0.76, 0, -rad * 0.46, 0, -rad * 0.32);
+        gCtx.bezierCurveTo(0, -rad * 0.46, rad * 0.14, -rad * 0.76, rad * 0.44, -rad * 0.76);
+        gCtx.bezierCurveTo(rad * 1.05, -rad * 0.76, rad * 1.05, rad * 0.12, 0, rad * 0.72);
+        gCtx.closePath();
+        gCtx.stroke();
+        gCtx.restore();
+      } else {
+        gCtx.beginPath();
+        gCtx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+        gCtx.stroke();
+      }
     }
 
     for (let i = glints.length - 1; i >= 0; i--) {
       const p = glints[i];
       p.x += p.vx * dt60;
       p.y += p.vy * dt60;
-      p.vx *= 0.935;
-      p.vy = p.vy * 0.935 - 0.01;
+      p.vx *= 0.942;
+      p.vy = p.vy * 0.942 - 0.012;
       p.rot += p.vrot * dt60;
       p.life -= p.decay * dt60;
       if (p.life <= 0) { glints.splice(i, 1); continue; }
-      const alpha = Math.pow(p.life, 1.35);
-      gCtx.globalAlpha = alpha * 0.9;
+      const alpha = Math.pow(p.life, 1.3);
+      gCtx.globalAlpha = alpha * (p.kind === "heart" ? 0.78 : 0.9);
       gCtx.fillStyle = p.color;
       const sz = p.size * (0.4 + 0.7 * Math.sin(p.life * Math.PI * 0.85));
-      if (p.cross) drawLensGlint(gCtx, p.x, p.y, sz, p.rot);
+      if (p.kind === "heart") drawCrystalHeart(gCtx, p.x, p.y, sz, p.rot);
+      else if (p.kind === "cross") drawLensGlint(gCtx, p.x, p.y, sz, p.rot);
       else {
         gCtx.beginPath();
         gCtx.arc(p.x, p.y, sz * 0.65, 0, Math.PI * 2);
@@ -1777,6 +1909,21 @@
     const b = direction > 0 ? scale[4] : scale[2];
     playGlassTone(a, 0.0, 0.03, 0.72);
     playGlassTone(b, 0.068, 0.034, 1.08);
+  }
+
+  function playHeartbeatChime(charge) {
+    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const freq = scale[0] * 0.5; // Warm resonant low crystal pulse
+    playGlassTone(freq, 0.0, 0.018 * charge, 0.36);
+    playGlassTone(freq * 1.498, 0.135, 0.014 * charge, 0.42);
+  }
+
+  function playSupernovaChord(power = 1) {
+    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const notes = [scale[0], scale[2], scale[3], scale[4], scale[5], scale[6]];
+    notes.forEach((f, idx) => {
+      playGlassTone(f, idx * 0.052, (0.028 - idx * 0.0022) * (0.75 + power * 0.35), 1.45 + idx * 0.12);
+    });
   }
 
   /* ================================================================
@@ -1995,6 +2142,9 @@
   let activePointerId = null;
   let pressVal = 0;
   let pressTarget = 0;
+  let chargeVal = 0;
+  let chargeHoldEligible = false;
+  let lastHeartbeatBeat = -1;
   let aim = { x: 0, y: 0 };
   let lastTapTime = 0;
   let lastTapPos = { x: 0, y: 0 };
@@ -2060,12 +2210,14 @@
 
     if (inside) {
       pressTarget = 1;
+      chargeHoldEligible = true;
       const now = performance.now();
       const dt = now - lastTapTime;
       const dist = Math.hypot(e.clientX - lastTapPos.x, e.clientY - lastTapPos.y);
 
       if (dt < 330 && dist < 48) {
         lastTapTime = 0;
+        chargeHoldEligible = false;
         flipCard(1, e.clientX, e.clientY, true);
       } else {
         lastTapTime = now;
@@ -2079,6 +2231,7 @@
         });
       }
     } else {
+      chargeHoldEligible = false;
       triggerTapGlare(nx * 0.7, ny * 0.7, {
         duration: 0.98,
         strength: 0.8,
@@ -2098,8 +2251,10 @@
     if (e.pointerType !== "touch") hoverActive = true;
 
     if (pointerDown) {
+      const moveDist = Math.hypot(e.clientX - downStart.x, e.clientY - downStart.y);
+      if (moveDist > 42 && chargeVal < 0.15) chargeHoldEligible = false;
       const now = performance.now();
-      if (now - lastTrailTs > 42 && Math.hypot(e.clientX - downStart.x, e.clientY - downStart.y) > 14) {
+      if (now - lastTrailTs > 42 && moveDist > 14) {
         lastTrailTs = now;
         spawnDragGlint(e.clientX, e.clientY);
       }
@@ -2111,8 +2266,28 @@
     pointerDown = false;
     activePointerId = null;
     pressTarget = 0;
+    const releasedCharge = chargeVal;
+    chargeHoldEligible = false;
 
-    if (downStart.inside) {
+    if (releasedCharge > 0.22) {
+      // HEART SUPERNOVA RELEASE!
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      pushWave(cx, cy, 1.35 + releasedCharge * 0.55);
+      spawnSupernovaBurst(cx, cy, releasedCharge);
+      playSupernovaChord(releasedCharge);
+      triggerTapGlare(0.76, -0.46, {
+        duration: 1.55,
+        strength: 1.12,
+        clientX: cx,
+        clientY: cy,
+        flare: false,
+        haptic: true,
+        sound: false,
+      });
+      lastTapTime = 0;
+    } else if (downStart.inside) {
       const dx = e.clientX - downStart.x;
       const dy = e.clientY - downStart.y;
       const elapsed = Math.max(1, performance.now() - downStart.t);
@@ -2213,6 +2388,37 @@
 
     pressVal += (pressTarget - pressVal) * (1 - Math.exp(-18 * dt));
 
+    // Hold-to-Awaken / Heartbeat Supernova charging physics
+    const holdingLong = pointerDown && chargeHoldEligible && (performance.now() - downStart.t > 280);
+    if (holdingLong && !reducedMotion) {
+      chargeVal = Math.min(1, chargeVal + dt * 0.72);
+    } else {
+      chargeVal *= Math.exp(-6.5 * dt);
+      if (chargeVal < 0.002) chargeVal = 0;
+    }
+
+    const hbCycle = simTime * 1.18;
+    const hbBeat = Math.floor(hbCycle);
+    const hbFrac = hbCycle - hbBeat;
+    const hbPulse =
+      (Math.exp(-Math.pow((hbFrac - 0.14) * 14, 2)) + 0.65 * Math.exp(-Math.pow((hbFrac - 0.3) * 16, 2))) *
+      chargeVal;
+
+    if (holdingLong && chargeVal > 0.18 && hbBeat !== lastHeartbeatBeat) {
+      lastHeartbeatBeat = hbBeat;
+      playHeartbeatChime(chargeVal);
+      const rect = card.getBoundingClientRect();
+      spawnDragGlint(rect.left + rect.width * (0.25 + Math.random() * 0.5), rect.top + rect.height * (0.25 + Math.random() * 0.5));
+      if (
+        typeof navigator.vibrate === "function" &&
+        (!navigator.userActivation || navigator.userActivation.hasBeenActive)
+      ) {
+        try { navigator.vibrate([10, 95, 16]); } catch {}
+      }
+    } else if (!holdingLong) {
+      lastHeartbeatBeat = -1;
+    }
+
     const fForce = (flipTargetDeg - flipAngle) * 145;
     flipVel = (flipVel + fForce * dt) * Math.exp(-15.5 * dt);
     flipAngle += flipVel * dt;
@@ -2275,6 +2481,8 @@
     s.setProperty("--tap-sweep", tapSweep.toFixed(3));
     s.setProperty("--tap-flash", tapFlash.toFixed(3));
     s.setProperty("--tap-bloom", tapBloom.toFixed(3));
+    s.setProperty("--charge", chargeVal.toFixed(3));
+    s.setProperty("--hb", hbPulse.toFixed(3));
 
     const rig = cardRig.style;
     rig.setProperty("--tx", x.toFixed(3));
@@ -2284,10 +2492,12 @@
     rig.setProperty("--off", off.toFixed(3));
     rig.setProperty("--press", pressVal.toFixed(3));
     rig.setProperty("--tap-flash", tapFlash.toFixed(3));
+    rig.setProperty("--charge", chargeVal.toFixed(3));
+    rig.setProperty("--hb", hbPulse.toFixed(3));
 
     const annivTarget = isAnniversary ? 1 : 0;
     annivMix += (annivTarget - annivMix) * (1 - Math.exp(-3.2 * dt));
-    renderStudioGL(x, y, tapFlash, annivMix);
+    renderStudioGL(x, y, tapFlash, annivMix, chargeVal);
     renderGlints(x, y, dt);
   }
 
