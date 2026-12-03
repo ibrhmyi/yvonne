@@ -4,9 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f3eaf1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Yvonne" />
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23161014'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f7dce9'%3EY%3C/text%3E%3C/svg%3E" />
 <title>Yvonne</title>
-<meta name="description" content="Yvonne — GF since August 2026." />
+<meta name="description" content="1/1" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://iyildiz.me/yvonne/" />
+<meta property="og:title" content="Yvonne" />
+<meta property="og:description" content="1/1" />
+<meta property="og:image" content="https://iyildiz.me/yvonne/og-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Yvonne" />
+<meta name="twitter:description" content="1/1" />
+<meta name="twitter:image" content="https://iyildiz.me/yvonne/og-preview.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,25,500;9..144,25,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1636,6 +1651,101 @@
   }
 
   /* ================================================================
+     2B. WHISPER-SOFT WEB AUDIO CRYSTAL GLASS-HARP CHIME ENGINE
+         Pure synthesized glass harmonics (zero external audio files).
+  ================================================================ */
+  let audioCtx = null;
+  let annivChordPlayed = false;
+
+  // Dreamy Lydian crystal glass-harp notes (Hz)
+  const DAY_NOTES = [698.46, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98]; // F5 G5 A5 C6 D6 E6 G6
+  const ANNIV_NOTES = [880.0, 987.77, 1108.73, 1318.51, 1479.98, 1760.0, 1975.53]; // A5 B5 C#6 E6 F#6 A6 B6
+
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    } catch {
+      return null;
+    }
+  }
+
+  function playGlassTone(freq, delaySec = 0, peakGain = 0.036, decaySec = 0.9) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + delaySec;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(3400, t0);
+      filter.Q.setValueAtTime(0.8, t0);
+      filter.connect(ctx.destination);
+
+      // Pure crystal fundamental
+      const osc1 = ctx.createOscillator();
+      const g1 = ctx.createGain();
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, t0);
+      g1.gain.setValueAtTime(0.0001, t0);
+      g1.gain.linearRampToValueAtTime(peakGain, t0 + 0.009);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t0 + decaySec);
+      osc1.connect(g1);
+      g1.connect(filter);
+      osc1.start(t0);
+      osc1.stop(t0 + decaySec + 0.03);
+
+      // Subtle glassy octave/bell overtone shimmer
+      const osc2 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2.002, t0);
+      g2.gain.setValueAtTime(0.0001, t0);
+      g2.gain.linearRampToValueAtTime(peakGain * 0.24, t0 + 0.006);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t0 + decaySec * 0.55);
+      osc2.connect(g2);
+      g2.connect(filter);
+      osc2.start(t0);
+      osc2.stop(t0 + decaySec * 0.6);
+    } catch {}
+  }
+
+  function playCrystalTap(nx) {
+    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const norm = clamp((nx + 1) * 0.5, 0, 0.999);
+    const idx = Math.floor(norm * scale.length);
+    const baseFreq = scale[idx];
+
+    if (isAnniversary && !annivChordPlayed) {
+      annivChordPlayed = true;
+      playGlassTone(scale[0], 0.0, 0.032, 1.35);
+      playGlassTone(scale[2], 0.075, 0.03, 1.35);
+      playGlassTone(scale[3], 0.15, 0.028, 1.45);
+      playGlassTone(scale[5], 0.23, 0.024, 1.55);
+      return;
+    }
+
+    playGlassTone(baseFreq, 0, 0.035, 0.88);
+    // Whisper-soft fifth shimmer on strong taps
+    playGlassTone(baseFreq * 1.498, 0.028, 0.011, 0.62);
+  }
+
+  function playFlipChime(direction = 1) {
+    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const a = direction > 0 ? scale[2] : scale[4];
+    const b = direction > 0 ? scale[4] : scale[2];
+    playGlassTone(a, 0.0, 0.03, 0.72);
+    playGlassTone(b, 0.068, 0.034, 1.08);
+  }
+
+  /* ================================================================
      3. 3D RIGID-BODY SPRING PHYSICS, TAP-TO-GLARE & SWIPE-TO-FLIP
   ================================================================ */
   const stage = document.getElementById("stage");
@@ -1779,7 +1889,7 @@
   };
 
   function triggerTapGlare(nx, ny, options = {}) {
-    const { duration = 1.12, strength = 1.0, clientX = null, clientY = null, flare = true, haptic = false } = options;
+    const { duration = 1.12, strength = 1.0, clientX = null, clientY = null, flare = true, haptic = false, sound = false } = options;
     tapGlare.seq++;
     tapGlare.active = true;
     tapGlare.progress = 0;
@@ -1811,6 +1921,8 @@
       if (flare) spawnOpticalFlare(clientX, clientY, strength);
     }
 
+    if (sound) playCrystalTap(nx);
+
     if (
       haptic &&
       typeof navigator.vibrate === "function" &&
@@ -1829,6 +1941,7 @@
     const rect = card.getBoundingClientRect();
     const cx = clientX ?? rect.left + rect.width * 0.5;
     const cy = clientY ?? rect.top + rect.height * 0.5;
+    playFlipChime(direction);
     triggerTapGlare(direction * 0.82, -0.32, {
       duration: 1.22,
       strength: 1.05,
@@ -1836,6 +1949,7 @@
       clientY: cy,
       flare: true,
       haptic,
+      sound: false,
     });
   }
 
@@ -1927,6 +2041,7 @@
           clientY: e.clientY,
           flare: true,
           haptic: true,
+          sound: true,
         });
       }
     } else {
@@ -1936,6 +2051,7 @@
         clientX: e.clientX,
         clientY: e.clientY,
         flare: true,
+        sound: true,
       });
     }
   });
@@ -1987,7 +2103,7 @@
     const cy = r.top + r.height * 0.5;
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      triggerTapGlare(0, 0, { clientX: cx, clientY: cy, flare: true });
+      triggerTapGlare(0, 0, { clientX: cx, clientY: cy, flare: true, sound: true });
     } else if (e.key === "f" || e.key === "F") {
       e.preventDefault();
       flipCard(1, cx, cy, false);
