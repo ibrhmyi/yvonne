@@ -735,7 +735,6 @@
 
   /* ===== Back Face (Opaque Holographic Swipe Strip + Prominent Sculpted Infinity Symbol) ===== */
   .back-layout {
-    z-index: 5;
     color: var(--ink-primary);
     display: flex;
     flex-direction: column;
@@ -745,7 +744,7 @@
   /* Completely opaque brushed metallic-prism swipe strip — hearts can NEVER bleed through */
   .back-strip {
     position: relative;
-    z-index: 6;
+    z-index: 2;
     margin-top: 9.2%;
     width: 100%;
     height: 17.5%;
@@ -770,7 +769,7 @@
     position: absolute;
     inset: 0;
     background-image: repeating-linear-gradient(
-      106deg,
+      114deg,
       rgba(255, 168, 214, 0.56) 0%,
       rgba(255, 226, 174, 0.44) 6%,
       rgba(168, 242, 232, 0.48) 12%,
@@ -779,7 +778,7 @@
       rgba(255, 168, 214, 0.56) 30%
     );
     background-size: 260% 260%;
-    background-position: var(--px, 50%) 50%;
+    background-position: var(--px, 50%) var(--py, 50%);
     mix-blend-mode: overlay;
     opacity: calc(0.45 + var(--off, 0) * 0.42 + var(--tap-flash, 0) * 0.32);
   }
@@ -788,17 +787,27 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      110deg,
-      transparent calc(var(--tap-sweep, -0.35) * 100% - 14%),
-      rgba(255, 255, 255, 0.92) calc(var(--tap-sweep, -0.35) * 100%),
-      transparent calc(var(--tap-sweep, -0.35) * 100% + 14%)
+    background: radial-gradient(
+      ellipse 62% 240% at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(255, 244, 252, 0.16) 38%,
+      transparent 74%
     );
     mix-blend-mode: screen;
-    opacity: calc(0.18 + var(--tap-flash, 0) * 0.82);
+    opacity: calc(0.28 + var(--off, 0) * 0.36 + var(--tap-flash, 0) * 0.24);
+  }
+
+  /* Continuous surface light reflections pass seamlessly across both card body and .back-strip */
+  .card-face--back .layer-softbox,
+  .card-face--back .layer-tap-glare,
+  .card-face--back .layer-tap-core,
+  .card-face--back .layer-tap-spot {
+    z-index: 3;
   }
 
   .back-footer {
+    position: relative;
+    z-index: 4;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -2370,11 +2379,14 @@
 
   function flipCard(direction = 1, clientX = null, clientY = null, haptic = false) {
     flipTargetDeg += 180 * direction;
-    const rect = card.getBoundingClientRect();
+    const rect = cardRig.getBoundingClientRect();
     const cx = clientX ?? rect.left + rect.width * 0.5;
     const cy = clientY ?? rect.top + rect.height * 0.5;
+    const flipNy = clientY != null
+      ? clamp(((clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1) * 0.55
+      : -0.32;
     playFlipChime(direction);
-    triggerTapGlare(direction * 0.82, -0.32, {
+    triggerTapGlare(direction * 0.82, flipNy, {
       duration: 1.22,
       strength: 1.05,
       clientX: cx,
@@ -2471,7 +2483,8 @@
       if (dt < 330 && dist < 48) {
         lastTapTime = 0;
         chargeHoldEligible = false;
-        flipCard(1, e.clientX, e.clientY, true);
+        const flipDir = nx < 0 ? -1 : 1;
+        flipCard(flipDir, e.clientX, e.clientY, true);
       } else {
         lastTapTime = now;
         lastTapPos = { x: e.clientX, y: e.clientY };
@@ -2687,11 +2700,10 @@
     const flipLift = Math.abs(Math.sin((flipAngle * Math.PI) / 180)) * 52;
     const floatY = reducedMotion ? 0 : Math.sin(simTime * 0.68) * 1.6;
 
-    const faceSign = Math.cos((flipAngle * Math.PI) / 180) >= 0 ? 1 : -1;
     const x = tiltSpring.x;
     const y = tiltSpring.y;
-    const lx = x * faceSign;
-    const sx = lightSpring.x * faceSign;
+    const lx = x;
+    const sx = lightSpring.x;
     const sy = lightSpring.y;
 
     const off = Math.min(1, Math.hypot(x, y));
