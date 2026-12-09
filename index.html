@@ -2054,15 +2054,18 @@
             mix(vec3(0.96, 0.44, 0.62), vec3(1.00, 0.78, 0.68), petalFold2) *
             pow(max(0.0001, petalFold), 1.8) * bloomEnv * 0.42;
 
-          // Two ultra-clean concentric 18K rose-gold satin rings pulsing & contracting with the heartbeat
-          float r1 = (0.50 + 0.012 * sin(uTime * 0.75)) * pull;
-          float r2 = (0.78 + 0.016 * cos(uTime * 0.55)) * mix(1.0, pull, 0.8);
+          // Three ultra-clean concentric 18K rose-gold satin loops pulsing & contracting with the heartbeat
+          float r1 = (0.48 + 0.012 * sin(uTime * 0.75)) * pull;
+          float r2 = (0.74 + 0.016 * cos(uTime * 0.55)) * mix(1.0, pull, 0.82);
+          float r3 = (1.02 + 0.020 * sin(uTime * 0.42 + 1.4)) * mix(1.0, pull, 0.66);
           float ring1 = exp(-sq1((mR - r1) * 44.0)) * (0.42 + hb * 0.38);
-          float ring2 = exp(-sq1((mR - r2) * 58.0)) * (0.24 + hb * 0.25);
+          float ring2 = exp(-sq1((mR - r2) * 54.0)) * (0.28 + hb * 0.28);
+          float ring3 = exp(-sq1((mR - r3) * 64.0)) * (0.19 + hb * 0.22);
           float ringSoft = exp(-sq1((mR - r1) * 11.0)) * 0.16;
           vec3 roseRings =
-            vec3(1.00, 0.86, 0.78) * ring1 +
-            vec3(0.98, 0.68, 0.78) * (ring2 + ringSoft);
+            vec3(1.00, 0.88, 0.80) * ring1 +
+            vec3(0.99, 0.74, 0.78) * (ring2 + ringSoft) +
+            vec3(0.96, 0.62, 0.76) * ring3;
 
           col += (velvetBloom + roseRings) * uTierMix.x * pulseBoost;
         }
