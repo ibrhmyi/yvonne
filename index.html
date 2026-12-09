@@ -1145,23 +1145,23 @@
     opacity: calc(0.06 + var(--off, 0) * 0.18 + var(--tap-flash, 0) * 0.22 + var(--charge, 0) * 0.26);
   }
 
-  /* Custom Monthly Engraving Motif: Embossed Crescent Moons, Slender Hearts & Petite Rose-Blossom Sparks */
+  /* Custom Monthly Engraving Motif (2 shapes): Original Hearts + Minimal Couture 4-Petal Quatrefoils */
   body.anniv-monthly .layer-hearts {
     mix-blend-mode: multiply;
-    opacity: calc(0.34 + var(--heart-reveal, 0) * 0.44);
-    background-size: 21%;
+    opacity: calc(0.34 + var(--heart-reveal, 0) * 0.46);
+    background-size: 20%;
     background-position: 0.6px 0.8px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2312030a' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 15A10 10 0 1 0 36 31A7.6 7.6 0 1 1 28 15Z'/%3E%3Cpath d='M82 26c-4.4-5.8-.7-12 3.7-11 2.2.5 3.3 2.4 3.9 3.7.8-1.3 2.2-3.1 4.6-2.9 4.8.4 6.6 7 1 11.7-2.5 2.1-4.9 3.6-6.2 4.7-1.3-1.2-4.3-3.6-7-6.2z' transform='rotate(10 89 22)'/%3E%3Cpath d='M54 58C56 54 60 54 60 58C64 58 64 62 60 62C60 66 56 66 56 62C52 62 52 58 56 58Z'/%3E%3Ccircle cx='58' cy='60' r='1.4' fill='%2312030a'/%3E%3Cpath d='M96 76A9.5 9.5 0 1 0 104 91A7.2 7.2 0 1 1 96 76Z' transform='rotate(18 98 84)'/%3E%3Cpath d='M18 94c-4.8-6.2-.8-12.8 4-11.7 2.3.5 3.6 2.6 4.2 4 .9-1.4 2.4-3.3 4.9-3.1 5.2.4 7.2 7.5 1.1 12.5-2.7 2.2-5.3 3.9-6.6 5.1-1.4-1.3-4.6-3.9-7.6-6.8z' transform='rotate(-10 26 90)'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2312030a' stroke-width='2.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-6 25 22)'/%3E%3Cpath d='M84 13C87.2 13 88.6 15.8 87.2 18.4C90.6 17.8 94 19.6 94 23C94 26.4 90.6 28.2 87.2 27.6C88.6 30.2 87.2 33 84 33C80.8 33 79.4 30.2 80.8 27.6C77.4 28.2 74 26.4 74 23C74 19.6 77.4 17.8 80.8 18.4C79.4 15.8 80.8 13 84 13Z'/%3E%3Cpath d='M48 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-3 57 60)'/%3E%3Cpath d='M100 71.5C102.8 71.5 104 73.9 102.8 76.2C105.8 75.7 108.5 77.3 108.5 80.2C108.5 83.1 105.8 84.7 102.8 84.2C104 86.5 102.8 88.9 100 88.9C97.2 88.9 96 86.5 97.2 84.2C94.2 84.7 91.5 83.1 91.5 80.2C91.5 77.3 94.2 75.7 97.2 76.2C96 73.9 97.2 71.5 100 71.5Z'/%3E%3Cpath d='M22 96c-5.4-6.7-1-13.8 4.3-12.6 2.5.6 3.9 2.8 4.5 4.1.9-1.5 2.7-3.5 5.3-3.2 5.6.4 7.7 8 1.1 13.4-2.9 2.3-5.7 4.1-7.2 5.2-1.5-1.3-4.9-4.2-8-6.9z' transform='rotate(-10 30 92)'/%3E%3C/g%3E%3C/svg%3E");
     -webkit-mask-image: radial-gradient(ellipse 94% 104% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 56%, rgba(0, 0, 0, 0.24) 100%);
     mask-image: radial-gradient(ellipse 94% 104% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 56%, rgba(0, 0, 0, 0.24) 100%);
   }
 
-  /* Warm Rose-Gold Silk Sheen catching the Moon & Blossom engraving rim on tilt */
+  /* Warm Rose-Gold Silk Sheen catching the Heart & Quatrefoil engraving rim on tilt */
   body.anniv-monthly .layer-hearts--spec {
     mix-blend-mode: screen;
     opacity: calc(0.12 + var(--heart-reveal, 0) * 0.42 + var(--tap-flash, 0) * 0.24);
-    background-size: 21%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fad0be' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 15A10 10 0 1 0 36 31A7.6 7.6 0 1 1 28 15Z'/%3E%3Cpath d='M82 26c-4.4-5.8-.7-12 3.7-11 2.2.5 3.3 2.4 3.9 3.7.8-1.3 2.2-3.1 4.6-2.9 4.8.4 6.6 7 1 11.7-2.5 2.1-4.9 3.6-6.2 4.7-1.3-1.2-4.3-3.6-7-6.2z' transform='rotate(10 89 22)'/%3E%3Cpath d='M54 58C56 54 60 54 60 58C64 58 64 62 60 62C60 66 56 66 56 62C52 62 52 58 56 58Z'/%3E%3Ccircle cx='58' cy='60' r='1.3' fill='%23fad0be'/%3E%3Cpath d='M96 76A9.5 9.5 0 1 0 104 91A7.2 7.2 0 1 1 96 76Z' transform='rotate(18 98 84)'/%3E%3Cpath d='M18 94c-4.8-6.2-.8-12.8 4-11.7 2.3.5 3.6 2.6 4.2 4 .9-1.4 2.4-3.3 4.9-3.1 5.2.4 7.2 7.5 1.1 12.5-2.7 2.2-5.3 3.9-6.6 5.1-1.4-1.3-4.6-3.9-7.6-6.8z' transform='rotate(-10 26 90)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 20%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fad0be' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-6 25 22)'/%3E%3Cpath d='M84 13C87.2 13 88.6 15.8 87.2 18.4C90.6 17.8 94 19.6 94 23C94 26.4 90.6 28.2 87.2 27.6C88.6 30.2 87.2 33 84 33C80.8 33 79.4 30.2 80.8 27.6C77.4 28.2 74 26.4 74 23C74 19.6 77.4 17.8 80.8 18.4C79.4 15.8 80.8 13 84 13Z'/%3E%3Cpath d='M48 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-3 57 60)'/%3E%3Cpath d='M100 71.5C102.8 71.5 104 73.9 102.8 76.2C105.8 75.7 108.5 77.3 108.5 80.2C108.5 83.1 105.8 84.7 102.8 84.2C104 86.5 102.8 88.9 100 88.9C97.2 88.9 96 86.5 97.2 84.2C94.2 84.7 91.5 83.1 91.5 80.2C91.5 77.3 94.2 75.7 97.2 76.2C96 73.9 97.2 71.5 100 71.5Z'/%3E%3Cpath d='M22 96c-5.4-6.7-1-13.8 4.3-12.6 2.5.6 3.9 2.8 4.5 4.1.9-1.5 2.7-3.5 5.3-3.2 5.6.4 7.7 8 1.1 13.4-2.9 2.3-5.7 4.1-7.2 5.2-1.5-1.3-4.9-4.2-8-6.9z' transform='rotate(-10 30 92)'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   body.anniv-monthly .layer-softbox {
@@ -1330,17 +1330,17 @@
     opacity: calc(0.24 + var(--off, 0) * 0.54 + var(--tap-flash, 0) * 0.46 + var(--charge, 0) * 0.44);
   }
 
-  /* Custom Special Day Engraving Motif: Faceted Diamond Lozenges, 8-Point North Stars & Geometric Crystal Hearts */
+  /* Custom Special Day Engraving Motif (2 shapes): Original Hearts + Faceted Cut Diamond Lozenges */
   body.anniv-special .layer-hearts {
     opacity: calc(0.10 + var(--heart-reveal, 0) * 0.38);
     background-size: 20%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2329468e' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 10L34 22L24 34L14 22Z M18 22L24 16L30 22L24 28Z'/%3E%3Cpath d='M86 12V32M76 22H96M79.5 15.5L92.5 28.5M92.5 15.5L79.5 28.5'/%3E%3Cpath d='M58 72L47 61L52.5 53L58 58L63.5 53L69 61Z'/%3E%3Cpath d='M100 68L108 78L100 88L92 78Z'/%3E%3Cpath d='M26 84V102M17 93H35M20.5 87.5L31.5 98.5M31.5 87.5L20.5 98.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2329468e' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-6 25 22)'/%3E%3Cpath d='M84 12L93 23L84 34L75 23Z M79 23L84 17L89 23L84 29Z'/%3E%3Cpath d='M48 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-3 57 60)'/%3E%3Cpath d='M100 71L108 80.2L100 89.4L92 80.2Z M95.8 80.2L100 75.4L104.2 80.2L100 85Z'/%3E%3Cpath d='M22 96c-5.4-6.7-1-13.8 4.3-12.6 2.5.6 3.9 2.8 4.5 4.1.9-1.5 2.7-3.5 5.3-3.2 5.6.4 7.7 8 1.1 13.4-2.9 2.3-5.7 4.1-7.2 5.2-1.5-1.3-4.9-4.2-8-6.9z' transform='rotate(-10 30 92)'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   body.anniv-special .layer-hearts--spec {
     opacity: calc(0.14 + var(--heart-reveal, 0) * 0.82);
     background-size: 20%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 10L34 22L24 34L14 22Z M18 22L24 16L30 22L24 28Z'/%3E%3Cpath d='M86 12V32M76 22H96M79.5 15.5L92.5 28.5M92.5 15.5L79.5 28.5'/%3E%3Cpath d='M58 72L47 61L52.5 53L58 58L63.5 53L69 61Z'/%3E%3Cpath d='M100 68L108 78L100 88L92 78Z'/%3E%3Cpath d='M26 84V102M17 93H35M20.5 87.5L31.5 98.5M31.5 87.5L20.5 98.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-6 25 22)'/%3E%3Cpath d='M84 12L93 23L84 34L75 23Z M79 23L84 17L89 23L84 29Z'/%3E%3Cpath d='M48 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-3 57 60)'/%3E%3Cpath d='M100 71L108 80.2L100 89.4L92 80.2Z M95.8 80.2L100 75.4L104.2 80.2L100 85Z'/%3E%3Cpath d='M22 96c-5.4-6.7-1-13.8 4.3-12.6 2.5.6 3.9 2.8 4.5 4.1.9-1.5 2.7-3.5 5.3-3.2 5.6.4 7.7 8 1.1 13.4-2.9 2.3-5.7 4.1-7.2 5.2-1.5-1.3-4.9-4.2-8-6.9z' transform='rotate(-10 30 92)'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   body.anniv-special .layer-rim {
@@ -1985,45 +1985,27 @@
         col += rayCol * rayMask * (0.18 + uFlash * 0.20 + uCharge * 0.44 + hb * 0.32 + uTierMix.x * 0.05 + uTierMix.y * 0.09 + uTierMix.z * 0.16);
 
         // Sovereign Celestial Orrery Vault (Major), 3D Sapphire Astrolabe & Ice Halo (Special), & Icelandic Vertical Aurora (Monthly)
-        // TIER 1 — MONTHLY: Sculpted Luminous Crescent Moon + Vivid Icelandic Vertical Northern Lights + Rose-Silk Bokeh
+        // TIER 1 — MONTHLY: Flowing Velvet Rose-Gold Liquid-Silk Waves + Luminous Specular Crests + Floating Bokeh
         if (uTierMix.x > 0.01) {
-          vec2 qa = sp - uTilt * 0.06;
+          vec2 qa = sp - uTilt * 0.07;
           float surge = 1.0 + uFlash * 0.65 + waveExcite * 0.55;
 
-          // Vivid shimmering vertical Northern Lights curtains sweeping across the velvet rose-wine sky
-          float spine1 = 0.02 + 0.18 * sin(qa.x * 2.0 + uTime * 0.26) + 0.07 * cos(qa.x * 4.2 - uTime * 0.20);
+          // Sculpted billowing rose-gold & orchid liquid-silk waves folding gracefully across the velvet canvas
+          float spine1 = 0.14 + 0.22 * sin(qa.x * 1.9 + uTime * 0.28) + 0.08 * cos(qa.x * 3.8 - uTime * 0.22);
           float dy1 = qa.y - spine1;
-          float vertFade1 = smoothstep(-0.20, 0.06, dy1) * exp(-max(0.0, dy1) * 2.1);
-          float rays1 = pow(max(0.0001, 0.5 + 0.5 * sin(qa.x * 12.0 + sin(qa.y * 1.9 - uTime * 0.28) * 1.15 + uTime * 0.45)), 2.0);
-          float curtain1 = vertFade1 * (0.45 + 0.55 * rays1);
+          float body1 = exp(-sq1(dy1 * 2.4)) * (0.45 + 0.55 * pow(max(0.0001, 0.5 + 0.5 * sin(qa.x * 9.5 + dy1 * 3.2 + uTime * 0.42)), 2.0));
+          float crest1 = exp(-sq1(dy1 * 22.0)) * 0.48;
 
-          float spine2 = -0.30 + 0.15 * cos(qa.x * 2.4 - uTime * 0.22) + 0.06 * sin(qa.x * 4.8 + uTime * 0.18);
+          float spine2 = -0.28 + 0.18 * cos(qa.x * 2.2 - uTime * 0.24) + 0.07 * sin(qa.x * 4.5 + uTime * 0.19);
           float dy2 = qa.y - spine2;
-          float vertFade2 = smoothstep(-0.18, 0.06, dy2) * exp(-max(0.0, dy2) * 2.65);
-          float rays2 = pow(max(0.0001, 0.5 + 0.5 * cos(qa.x * 15.0 - uTime * 0.38 + sin(qa.y * 2.2) * 0.9)), 2.2);
-          float curtain2 = vertFade2 * (0.42 + 0.58 * rays2);
+          float body2 = exp(-sq1(dy2 * 2.8)) * (0.42 + 0.58 * pow(max(0.0001, 0.5 + 0.5 * cos(qa.x * 12.0 - dy2 * 2.8 - uTime * 0.36)), 2.2));
+          float crest2 = exp(-sq1(dy2 * 26.0)) * 0.36;
 
-          vec3 aurCol1 = mix(vec3(1.00, 0.72, 0.62), vec3(1.00, 0.52, 0.76), smoothstep(-0.08, 0.55, dy1));
-          vec3 aurCol2 = mix(vec3(1.00, 0.86, 0.72), vec3(0.86, 0.48, 0.88), smoothstep(-0.06, 0.48, dy2));
-          col += (aurCol1 * curtain1 * 0.52 + aurCol2 * curtain2 * 0.36) * uTierMix.x * surge;
+          vec3 silkCol1 = mix(vec3(1.00, 0.72, 0.62), vec3(1.00, 0.48, 0.74), 0.5 + 0.5 * sin(qa.x * 1.6 + uTime * 0.2));
+          vec3 silkCol2 = mix(vec3(1.00, 0.84, 0.72), vec3(0.88, 0.44, 0.82), 0.5 + 0.5 * cos(qa.x * 1.9 - uTime * 0.18));
+          col += (silkCol1 * body1 * 0.52 + vec3(1.00, 0.90, 0.84) * crest1 + silkCol2 * body2 * 0.38 + vec3(1.00, 0.86, 0.82) * crest2) * uTierMix.x * surge;
 
-          // Sculpted Raymarched Pearl-Champagne Crescent Moon in the upper sky (3D parallax + ethereal moon halo)
-          vec2 moonCenter = vec2(min(0.76, aspect * 0.46), 0.46) + uTilt * 0.065;
-          vec2 mp = sp - moonCenter;
-          float dOuter = length(mp) - 0.115;
-          float dCut = length(mp - vec2(0.052, 0.032)) - 0.102;
-          float dCrescent = max(dOuter, -dCut);
-          float moonDisc = smoothstep(0.008, -0.004, dCrescent);
-          float moonRim = exp(-sq1(dCrescent * 38.0)) * 0.55;
-          float mDist = length(mp);
-          float moonAura = exp(-mDist * mDist * 8.5) * 0.34 + exp(-mDist * 2.6) * 0.14;
-          float moonHalo = exp(-sq1((mDist - 0.29) * 38.0)) * 0.22;
-          vec3 moonLight =
-            vec3(1.00, 0.96, 0.90) * moonDisc * 0.95 +
-            vec3(1.00, 0.88, 0.80) * (moonRim + moonAura + moonHalo);
-          col += moonLight * uTierMix.x * (1.0 + uFlash * 0.25);
-
-          // Gently rising luminous rose-champagne lantern bokeh orbs drifting upward across the velvet sky
+          // Gently rising luminous rose-champagne bokeh orbs drifting upward across the velvet backdrop
           for (int mb = 0; mb < 8; mb++) {
             float fmb = float(mb);
             float bx = (fract(fmb * 0.618034 + 0.11) - 0.5) * 2.2 + 0.11 * sin(uTime * 0.36 + fmb * 2.1);
