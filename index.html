@@ -1062,93 +1062,214 @@
     opacity: 0.88;
   }
 
-  /* ---------- TIER 1: MONTHLY ("Champagne-Silk & Moonlit Pearl" — e.g., 4 Months, 5 Months) ---------- */
+  /* ---------- TIER 1: MONTHLY ("Velvet-Bordeaux Silk & Moonlit Rose-Gold" — e.g., 4 Months, 5 Months) ---------- */
   body.anniv-monthly {
-    --bg-base: #130a12;
-    --card-base: #efd8be;
-    --ink-primary: #2b150d;
-    --ink-secondary: rgba(43, 21, 13, 0.68);
-    --ink-mono: rgba(43, 21, 13, 0.56);
-    --ink-etch-hi: rgba(255, 250, 238, 0.88);
-    --ink-etch-lo: rgba(88, 42, 18, 0.22);
+    --bg-base: #13050d;
+    --card-base: #34101f;
+    --ink-primary: #fce8dc;
+    --ink-secondary: rgba(252, 224, 212, 0.78);
+    --ink-mono: rgba(248, 214, 202, 0.70);
+    --ink-etch-hi: rgba(18, 4, 10, 0.72);
+    --ink-etch-lo: rgba(18, 4, 10, 0.48);
   }
 
   body.anniv-monthly .studio-fallback {
     background:
-      radial-gradient(ellipse 85% 65% at 28% 22% var(--in-oklab), #2c1524, transparent 68%),
-      radial-gradient(ellipse 75% 70% at 76% 78% var(--in-oklab), #291a14, transparent 70%),
-      linear-gradient(180deg var(--in-oklab), #160a14 0%, #10080f 55%, #090509 100%);
+      radial-gradient(ellipse 85% 65% at 72% 24% var(--in-oklab), #3e1429, transparent 68%),
+      radial-gradient(ellipse 75% 70% at 24% 80% var(--in-oklab), #2a0d1c, transparent 70%),
+      linear-gradient(180deg var(--in-oklab), #190711 0%, #11050c 55%, #090307 100%);
   }
 
   body.anniv-monthly .card-caustic {
     background:
-      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 202, 138, 0.62) 0%, transparent 66%),
-      radial-gradient(ellipse 56% 52% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(255, 162, 210, 0.46) 0%, transparent 68%);
+      radial-gradient(ellipse 70% 60% at var(--gx, 50%) var(--gy, 50%), rgba(255, 166, 188, 0.66) 0%, transparent 64%),
+      radial-gradient(ellipse 58% 54% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(255, 202, 164, 0.52) 0%, transparent 66%),
+      radial-gradient(ellipse 74% 68% at 50% 50%, rgba(196, 76, 128, 0.36) 0%, transparent 72%);
+    opacity: calc(0.68 + var(--off, 0) * 0.34 + var(--tap-flash, 0) * 0.44 + var(--charge, 0) * 0.65);
   }
 
-  body.anniv-monthly .card-shadow { background: rgba(0, 0, 0, 0.65); }
+  body.anniv-monthly .card-shadow { background: rgba(8, 2, 6, 0.80); }
 
   body.anniv-monthly .card-slice {
-    background: linear-gradient(135deg, #fff6e2 0%, #e2ba8b 34%, #b88556 54%, #f8e2c4 78%, #fff5df 100%);
+    background: linear-gradient(135deg, #fff0e6 0%, #e4a998 32%, #9e5c54 52%, #f6cfc2 78%, #fff2ea 100%);
+    box-shadow: inset 0 0 0 0.6px rgba(255, 232, 222, 0.82);
   }
 
   body.anniv-monthly .card-face {
     box-shadow:
-      0 0 0 0.75px rgba(255, 240, 210, 0.76),
-      0 0 0 1.35px rgba(196, 142, 84, 0.32),
-      0 2px 6px rgba(0, 0, 0, 0.45);
+      0 0 0 0.85px rgba(248, 202, 188, 0.62),
+      0 0 0 1.55px rgba(154, 72, 92, 0.42),
+      0 4px 14px rgba(10, 2, 8, 0.72);
   }
 
+  /* Deep Cartier Velvet-Bordeaux Silk surface with plush cushion edge shading */
   body.anniv-monthly .layer-body {
     background-image:
-      radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 251, 240, 0.92) 0%, transparent 60%),
-      radial-gradient(ellipse 75% 70% at 88% 88% var(--in-oklab), rgba(246, 180, 202, 0.44) 0%, transparent 64%),
-      linear-gradient(138deg var(--in-oklab), #fff9ee 0%, #f5dec0 38%, #e9c39c 72%, #e6bca8 100%);
-    box-shadow: inset 0 0 22px rgba(146, 94, 52, 0.14);
+      radial-gradient(ellipse 90% 82% at 18% 14% var(--in-oklab), rgba(124, 42, 74, 0.62) 0%, transparent 60%),
+      radial-gradient(ellipse 76% 72% at 88% 88% var(--in-oklab), rgba(104, 38, 52, 0.48) 0%, transparent 64%),
+      linear-gradient(138deg var(--in-oklab), #4e1a2f 0%, #371021 44%, #250a16 78%, #3c1425 100%);
+    box-shadow: inset 0 0 30px rgba(14, 2, 8, 0.56);
   }
 
-  /* Tactile 3D-lit woven champagne silk-vellum cotton-rag grain (Cartier / Hermès invitation feel) */
+  /* Tactile 3D-lit fine silk-twill weave catching warm rose-champagne light */
   body.anniv-monthly .layer-grain {
-    opacity: 0.44;
+    opacity: 0.50;
     mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.58 0.24' numOctaves='3' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='1.7' lighting-color='%23fff8ea'%3E%3CfeDistantLight azimuth='52' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23s)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.64 0.22' numOctaves='3' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='2.2' lighting-color='%23ffe4dc'%3E%3CfeDistantLight azimuth='52' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23s)'/%3E%3C/svg%3E");
+    background-size: 150px 150px;
   }
 
+  body.anniv-monthly .layer-iridescence {
+    background-image: conic-gradient(
+      from var(--spin, 24deg) at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 198, 184, 0.36) 0deg,
+      rgba(255, 152, 198, 0.28) 78deg,
+      rgba(255, 224, 194, 0.34) 156deg,
+      rgba(222, 148, 206, 0.28) 236deg,
+      rgba(255, 198, 184, 0.36) 360deg
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.12 + var(--off, 0) * 0.20 + var(--tap-flash, 0) * 0.22);
+  }
+
+  body.anniv-monthly .layer-prism {
+    background-image: repeating-linear-gradient(
+      114deg,
+      rgba(255, 188, 182, 0.32) 0%,
+      rgba(255, 234, 214, 0.28) 5%,
+      rgba(255, 156, 204, 0.28) 10%,
+      rgba(232, 168, 154, 0.32) 15%,
+      rgba(255, 188, 182, 0.32) 20%
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.06 + var(--off, 0) * 0.18 + var(--tap-flash, 0) * 0.22 + var(--charge, 0) * 0.26);
+  }
+
+  /* Custom Monthly Engraving Motif: Embossed Crescent Moons, Slender Hearts & Petite Rose-Blossom Sparks */
   body.anniv-monthly .layer-hearts {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238c4e24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: calc(0.34 + var(--heart-reveal, 0) * 0.44);
+    background-size: 21%;
+    background-position: 0.6px 0.8px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2312030a' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 15A10 10 0 1 0 36 31A7.6 7.6 0 1 1 28 15Z'/%3E%3Cpath d='M82 26c-4.4-5.8-.7-12 3.7-11 2.2.5 3.3 2.4 3.9 3.7.8-1.3 2.2-3.1 4.6-2.9 4.8.4 6.6 7 1 11.7-2.5 2.1-4.9 3.6-6.2 4.7-1.3-1.2-4.3-3.6-7-6.2z' transform='rotate(10 89 22)'/%3E%3Cpath d='M54 58C56 54 60 54 60 58C64 58 64 62 60 62C60 66 56 66 56 62C52 62 52 58 56 58Z'/%3E%3Ccircle cx='58' cy='60' r='1.4' fill='%2312030a'/%3E%3Cpath d='M96 76A9.5 9.5 0 1 0 104 91A7.2 7.2 0 1 1 96 76Z' transform='rotate(18 98 84)'/%3E%3Cpath d='M18 94c-4.8-6.2-.8-12.8 4-11.7 2.3.5 3.6 2.6 4.2 4 .9-1.4 2.4-3.3 4.9-3.1 5.2.4 7.2 7.5 1.1 12.5-2.7 2.2-5.3 3.9-6.6 5.1-1.4-1.3-4.6-3.9-7.6-6.8z' transform='rotate(-10 26 90)'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(ellipse 94% 104% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 56%, rgba(0, 0, 0, 0.24) 100%);
+    mask-image: radial-gradient(ellipse 94% 104% at var(--hx, 50%) var(--hy, 50%), #000 0%, rgba(0, 0, 0, 0.7) 56%, rgba(0, 0, 0, 0.24) 100%);
+  }
+
+  /* Warm Rose-Gold Silk Sheen catching the Moon & Blossom engraving rim on tilt */
+  body.anniv-monthly .layer-hearts--spec {
+    mix-blend-mode: screen;
+    opacity: calc(0.12 + var(--heart-reveal, 0) * 0.42 + var(--tap-flash, 0) * 0.24);
+    background-size: 21%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fad0be' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 15A10 10 0 1 0 36 31A7.6 7.6 0 1 1 28 15Z'/%3E%3Cpath d='M82 26c-4.4-5.8-.7-12 3.7-11 2.2.5 3.3 2.4 3.9 3.7.8-1.3 2.2-3.1 4.6-2.9 4.8.4 6.6 7 1 11.7-2.5 2.1-4.9 3.6-6.2 4.7-1.3-1.2-4.3-3.6-7-6.2z' transform='rotate(10 89 22)'/%3E%3Cpath d='M54 58C56 54 60 54 60 58C64 58 64 62 60 62C60 66 56 66 56 62C52 62 52 58 56 58Z'/%3E%3Ccircle cx='58' cy='60' r='1.3' fill='%23fad0be'/%3E%3Cpath d='M96 76A9.5 9.5 0 1 0 104 91A7.2 7.2 0 1 1 96 76Z' transform='rotate(18 98 84)'/%3E%3Cpath d='M18 94c-4.8-6.2-.8-12.8 4-11.7 2.3.5 3.6 2.6 4.2 4 .9-1.4 2.4-3.3 4.9-3.1 5.2.4 7.2 7.5 1.1 12.5-2.7 2.2-5.3 3.9-6.6 5.1-1.4-1.3-4.6-3.9-7.6-6.8z' transform='rotate(-10 26 90)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-monthly .layer-softbox {
+    background: radial-gradient(
+      ellipse 86% 80% at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 214, 202, 0.32) 0%,
+      rgba(244, 158, 178, 0.12) 38%,
+      transparent 74%
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.74 + var(--tap-flash, 0) * 0.26);
+  }
+
+  body.anniv-monthly .layer-tap-glare {
+    background: linear-gradient(
+      var(--tap-angle, 122deg),
+      transparent calc(var(--tap-sweep, -0.35) * 100% - 22%),
+      rgba(255, 178, 172, 0.48) calc(var(--tap-sweep, -0.35) * 100% - 10%),
+      rgba(255, 246, 238, 0.96) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(255, 162, 204, 0.42) calc(var(--tap-sweep, -0.35) * 100% + 10%),
+      transparent calc(var(--tap-sweep, -0.35) * 100% + 22%)
+    );
+    mix-blend-mode: screen;
+    opacity: calc(var(--tap-flash, 0) * 0.80);
   }
 
   body.anniv-monthly .layer-rim {
     background: conic-gradient(
       from var(--rim-angle),
       transparent 0deg,
-      rgba(255, 218, 154, 0.9) 34deg,
-      rgba(255, 255, 255, 1) 64deg,
-      rgba(255, 188, 218, 0.85) 94deg,
+      rgba(255, 204, 186, 0.94) 34deg,
+      rgba(255, 252, 248, 0.98) 64deg,
+      rgba(255, 174, 206, 0.86) 94deg,
       transparent 146deg,
       transparent 224deg,
-      rgba(255, 248, 224, 0.96) 268deg,
-      rgba(255, 206, 140, 0.78) 298deg,
+      rgba(255, 238, 224, 0.94) 268deg,
+      rgba(242, 178, 156, 0.82) 298deg,
       transparent 334deg
     );
-    opacity: calc(0.68 + var(--off, 0) * 0.28 + var(--tap-flash, 0) * 0.35);
+    opacity: calc(0.76 + var(--off, 0) * 0.22 + var(--tap-flash, 0) * 0.26);
+  }
+
+  body.anniv-monthly .layer-chamfer {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 226, 214, calc(0.32 + var(--edge-t, 0) * 0.48 + var(--tap-flash, 0) * 0.22)),
+      inset 0 -1px 0 rgba(246, 194, 182, calc(0.16 + var(--edge-b, 0) * 0.36)),
+      inset 1px 0 0 rgba(252, 212, 198, calc(0.20 + var(--edge-l, 0) * 0.42)),
+      inset -1px 0 0 rgba(252, 212, 198, calc(0.20 + var(--edge-r, 0) * 0.42));
   }
 
   body.anniv-monthly .identity-name {
-    background-image: linear-gradient(112deg, #2b130a 0%, #5c2d16 32%, #a86832 calc(var(--gx, 50%)), #421e0e 68%, #241008 100%);
+    background-image: linear-gradient(112deg, #ffefe4 0%, #e8ad9a 30%, #fffaf6 calc(var(--gx, 50%)), #dfa08c 70%, #fce5d6 100%);
+    filter: drop-shadow(0 1.2px 0 rgba(22, 4, 12, 0.82)) drop-shadow(0 2px 4px rgba(18, 2, 10, 0.45));
+  }
+
+  body.anniv-monthly .timer-nums {
+    color: #fff4ec;
+    opacity: 0.95;
+  }
+
+  body.anniv-monthly .crystal-heart {
+    filter: drop-shadow(0 2px 5px rgba(24, 4, 14, 0.55)) drop-shadow(0 0 6px rgba(255, 196, 182, 0.36));
   }
 
   body.anniv-monthly .crystal-heart__shape {
-    background-image: linear-gradient(118deg, #ffffff 0%, #fff2d6 20%, #ffd0a8 38%, #ffd4ec 56%, #e6d8ff 74%, #fff6d8 90%, #ffffff 100%);
+    background-image: linear-gradient(118deg, #ffffff 0%, #ffe8df 22%, #ffc2bc 44%, #ffd4ec 66%, #ffe6d0 86%, #ffffff 100%);
+    filter: brightness(1.05) saturate(1.12);
+  }
+
+  body.anniv-monthly .portrait-frame {
+    box-shadow:
+      0 0 0 1px rgba(252, 216, 202, 0.86),
+      0 0 0 2.2px rgba(146, 72, 76, 0.48),
+      0 0 0 3px rgba(16, 2, 8, 0.62),
+      calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 8px) 22px -4px rgba(16, 2, 8, 0.72);
   }
 
   body.anniv-monthly .back-strip {
-    background: linear-gradient(102deg, #c49d74 0%, #ebd3b2 26%, #b58a62 50%, #f2ddc0 74%, #be966e 100%);
+    background: linear-gradient(102deg, #b87e70 0%, #f2cbc0 24%, #9e6458 48%, #f8dcd2 74%, #ba8072 100%);
+    box-shadow:
+      inset 0 0.8px 0 rgba(255, 242, 236, 0.7),
+      inset 0 -0.8px 0 rgba(48, 14, 22, 0.65),
+      0 -1.5px 3px rgba(16, 2, 8, 0.65),
+      0 1.5px 3px rgba(16, 2, 8, 0.55);
+  }
+
+  body.anniv-monthly .back-title {
+    background-image: linear-gradient(112deg, #ffece0 0%, #fffaf5 calc(var(--gx, 50%)), #e2a490 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 0 rgba(20, 4, 10, 0.8));
+  }
+
+  body.anniv-monthly .anniv-badge {
+    background: linear-gradient(135deg, rgba(255, 206, 190, 0.18), rgba(154, 62, 86, 0.24));
+    border-color: rgba(255, 222, 210, 0.52);
+    box-shadow:
+      0 2px 12px -4px rgba(14, 2, 8, 0.65),
+      inset 0 0.5px 0 rgba(255, 242, 236, 0.45);
+    color: #ffece2;
+    text-shadow: 0 1px 1px rgba(18, 3, 10, 0.7);
   }
 
   body.anniv-monthly .anniv-watermark__text {
-    background-image: linear-gradient(122deg, rgba(164, 98, 42, 0.26) 0%, rgba(255, 252, 242, 0.95) calc(var(--gx, 50%)), rgba(176, 114, 58, 0.24) 100%);
+    background-image: linear-gradient(122deg, rgba(232, 166, 148, 0.34) 0%, rgba(255, 244, 238, 0.88) calc(var(--gx, 50%)), rgba(226, 148, 162, 0.28) 100%);
+    filter: drop-shadow(0 1px 0 rgba(20, 4, 10, 0.6));
   }
 
   /* ---------- TIER 2: SPECIAL DAYS ("Liquid-Platinum & Sapphire-Diamond Prism" — e.g., 150, 200, 222, 520 Days) ---------- */
@@ -1209,8 +1330,17 @@
     opacity: calc(0.24 + var(--off, 0) * 0.54 + var(--tap-flash, 0) * 0.46 + var(--charge, 0) * 0.44);
   }
 
+  /* Custom Special Day Engraving Motif: Faceted Diamond Lozenges, 8-Point North Stars & Geometric Crystal Hearts */
   body.anniv-special .layer-hearts {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233d5a9e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: calc(0.10 + var(--heart-reveal, 0) * 0.38);
+    background-size: 20%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2329468e' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 10L34 22L24 34L14 22Z M18 22L24 16L30 22L24 28Z'/%3E%3Cpath d='M86 12V32M76 22H96M79.5 15.5L92.5 28.5M92.5 15.5L79.5 28.5'/%3E%3Cpath d='M58 72L47 61L52.5 53L58 58L63.5 53L69 61Z'/%3E%3Cpath d='M100 68L108 78L100 88L92 78Z'/%3E%3Cpath d='M26 84V102M17 93H35M20.5 87.5L31.5 98.5M31.5 87.5L20.5 98.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-special .layer-hearts--spec {
+    opacity: calc(0.14 + var(--heart-reveal, 0) * 0.82);
+    background-size: 20%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 10L34 22L24 34L14 22Z M18 22L24 16L30 22L24 28Z'/%3E%3Cpath d='M86 12V32M76 22H96M79.5 15.5L92.5 28.5M92.5 15.5L79.5 28.5'/%3E%3Cpath d='M58 72L47 61L52.5 53L58 58L63.5 53L69 61Z'/%3E%3Cpath d='M100 68L108 78L100 88L92 78Z'/%3E%3Cpath d='M26 84V102M17 93H35M20.5 87.5L31.5 98.5M31.5 87.5L20.5 98.5'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   body.anniv-special .layer-rim {
@@ -1830,7 +1960,7 @@
         float silk = auroraSilk(qFar, t);
         float baseW = max(0.0, 1.0 - (uTierMix.x + uTierMix.y + uTierMix.z));
         vec3 dayAbyss = mix(vec3(0.036, 0.020, 0.058), vec3(0.115, 0.058, 0.158), silk);
-        vec3 monAbyss = mix(vec3(0.044, 0.022, 0.034), vec3(0.165, 0.084, 0.072), silk);
+        vec3 monAbyss = mix(vec3(0.058, 0.014, 0.036), vec3(0.195, 0.052, 0.112), silk);
         vec3 spcAbyss = mix(vec3(0.018, 0.032, 0.082), vec3(0.058, 0.115, 0.220), silk);
         vec3 majAbyss = mix(vec3(0.024, 0.012, 0.020), vec3(0.138, 0.074, 0.036), silk);
         vec3 col = dayAbyss * baseW + monAbyss * uTierMix.x + spcAbyss * uTierMix.y + majAbyss * uTierMix.z;
@@ -1855,44 +1985,53 @@
         col += rayCol * rayMask * (0.18 + uFlash * 0.20 + uCharge * 0.44 + hb * 0.32 + uTierMix.x * 0.05 + uTierMix.y * 0.09 + uTierMix.z * 0.16);
 
         // Sovereign Celestial Orrery Vault (Major), 3D Sapphire Astrolabe & Ice Halo (Special), & Icelandic Vertical Aurora (Monthly)
-        // TIER 1 — MONTHLY: Shimmering Icelandic Vertical Northern Lights Curtains + Moonlit Halo + Rising Pearl Bokeh
+        // TIER 1 — MONTHLY: Sculpted Luminous Crescent Moon + Vivid Icelandic Vertical Northern Lights + Rose-Silk Bokeh
         if (uTierMix.x > 0.01) {
           vec2 qa = sp - uTilt * 0.06;
-          float surge = 1.0 + uFlash * 0.55 + waveExcite * 0.45;
+          float surge = 1.0 + uFlash * 0.65 + waveExcite * 0.55;
 
-          // True vertical undulating aurora light pillars rising out of two sweeping silk curtain spines
-          float spine1 = 0.06 + 0.16 * sin(qa.x * 2.1 + uTime * 0.24) + 0.06 * cos(qa.x * 4.3 - uTime * 0.19);
+          // Vivid shimmering vertical Northern Lights curtains sweeping across the velvet rose-wine sky
+          float spine1 = 0.02 + 0.18 * sin(qa.x * 2.0 + uTime * 0.26) + 0.07 * cos(qa.x * 4.2 - uTime * 0.20);
           float dy1 = qa.y - spine1;
-          float vertFade1 = smoothstep(-0.22, 0.08, dy1) * exp(-max(0.0, dy1) * 2.45);
-          float rays1 = pow(max(0.0001, 0.5 + 0.5 * sin(qa.x * 11.5 + sin(qa.y * 1.8 - uTime * 0.25) * 1.1 + uTime * 0.42)), 2.2);
-          float curtain1 = vertFade1 * (0.42 + 0.58 * rays1);
+          float vertFade1 = smoothstep(-0.20, 0.06, dy1) * exp(-max(0.0, dy1) * 2.1);
+          float rays1 = pow(max(0.0001, 0.5 + 0.5 * sin(qa.x * 12.0 + sin(qa.y * 1.9 - uTime * 0.28) * 1.15 + uTime * 0.45)), 2.0);
+          float curtain1 = vertFade1 * (0.45 + 0.55 * rays1);
 
-          float spine2 = -0.26 + 0.13 * cos(qa.x * 2.5 - uTime * 0.21) + 0.05 * sin(qa.x * 5.0 + uTime * 0.16);
+          float spine2 = -0.30 + 0.15 * cos(qa.x * 2.4 - uTime * 0.22) + 0.06 * sin(qa.x * 4.8 + uTime * 0.18);
           float dy2 = qa.y - spine2;
-          float vertFade2 = smoothstep(-0.18, 0.06, dy2) * exp(-max(0.0, dy2) * 3.1);
-          float rays2 = pow(max(0.0001, 0.5 + 0.5 * cos(qa.x * 14.0 - uTime * 0.36 + sin(qa.y * 2.1) * 0.8)), 2.6);
-          float curtain2 = vertFade2 * (0.38 + 0.62 * rays2);
+          float vertFade2 = smoothstep(-0.18, 0.06, dy2) * exp(-max(0.0, dy2) * 2.65);
+          float rays2 = pow(max(0.0001, 0.5 + 0.5 * cos(qa.x * 15.0 - uTime * 0.38 + sin(qa.y * 2.2) * 0.9)), 2.2);
+          float curtain2 = vertFade2 * (0.42 + 0.58 * rays2);
 
-          vec3 aurCol1 = mix(vec3(1.00, 0.80, 0.58), vec3(0.98, 0.66, 0.84), smoothstep(-0.08, 0.55, dy1));
-          vec3 aurCol2 = mix(vec3(1.00, 0.90, 0.72), vec3(0.82, 0.60, 0.96), smoothstep(-0.06, 0.45, dy2));
-          col += (aurCol1 * curtain1 * 0.34 + aurCol2 * curtain2 * 0.22) * uTierMix.x * surge;
+          vec3 aurCol1 = mix(vec3(1.00, 0.72, 0.62), vec3(1.00, 0.52, 0.76), smoothstep(-0.08, 0.55, dy1));
+          vec3 aurCol2 = mix(vec3(1.00, 0.86, 0.72), vec3(0.86, 0.48, 0.88), smoothstep(-0.06, 0.48, dy2));
+          col += (aurCol1 * curtain1 * 0.52 + aurCol2 * curtain2 * 0.36) * uTierMix.x * surge;
 
-          // Soft moonlit pearl-ivory halo bloom in the upper corner shifting gently in 3D parallax
-          vec2 moonPos = vec2(0.68, 0.44) + uTilt * 0.055;
-          float mDist = length(sp - moonPos);
-          float moonGlow = exp(-mDist * mDist * 6.5) * 0.22 + exp(-mDist * 2.8) * 0.09;
-          float moonRing = exp(-sq1((mDist - 0.30) * 34.0)) * 0.14;
-          col += vec3(1.00, 0.93, 0.82) * (moonGlow + moonRing) * uTierMix.x;
+          // Sculpted Raymarched Pearl-Champagne Crescent Moon in the upper sky (3D parallax + ethereal moon halo)
+          vec2 moonCenter = vec2(min(0.76, aspect * 0.46), 0.46) + uTilt * 0.065;
+          vec2 mp = sp - moonCenter;
+          float dOuter = length(mp) - 0.115;
+          float dCut = length(mp - vec2(0.052, 0.032)) - 0.102;
+          float dCrescent = max(dOuter, -dCut);
+          float moonDisc = smoothstep(0.008, -0.004, dCrescent);
+          float moonRim = exp(-sq1(dCrescent * 38.0)) * 0.55;
+          float mDist = length(mp);
+          float moonAura = exp(-mDist * mDist * 8.5) * 0.34 + exp(-mDist * 2.6) * 0.14;
+          float moonHalo = exp(-sq1((mDist - 0.29) * 38.0)) * 0.22;
+          vec3 moonLight =
+            vec3(1.00, 0.96, 0.90) * moonDisc * 0.95 +
+            vec3(1.00, 0.88, 0.80) * (moonRim + moonAura + moonHalo);
+          col += moonLight * uTierMix.x * (1.0 + uFlash * 0.25);
 
-          // Gently rising warm pearl-rose bokeh orbs drifting upward across the aurora sky
-          for (int mb = 0; mb < 6; mb++) {
+          // Gently rising luminous rose-champagne lantern bokeh orbs drifting upward across the velvet sky
+          for (int mb = 0; mb < 8; mb++) {
             float fmb = float(mb);
-            float bx = (fract(fmb * 0.618034 + 0.13) - 0.5) * 2.1 + 0.09 * sin(uTime * 0.35 + fmb * 2.1);
-            float by = mod(fract(fmb * 0.37 + 0.2) + uTime * (0.045 + 0.012 * fract(fmb * 0.73)), 1.0) * 2.2 - 1.1;
-            vec2 relM = (sp - uTilt * 0.09) - vec2(bx, by);
+            float bx = (fract(fmb * 0.618034 + 0.11) - 0.5) * 2.2 + 0.11 * sin(uTime * 0.36 + fmb * 2.1);
+            float by = mod(fract(fmb * 0.37 + 0.18) + uTime * (0.048 + 0.014 * fract(fmb * 0.73)), 1.0) * 2.2 - 1.1;
+            vec2 relM = (sp - uTilt * 0.10) - vec2(bx, by);
             float dM = length(relM);
-            float orb = exp(-dM * dM * 42.0) * 0.16 + exp(-sq1((dM - 0.085) * 32.0)) * 0.09;
-            vec3 orbCol = mix(vec3(1.0, 0.86, 0.66), vec3(1.0, 0.72, 0.86), fract(fmb * 0.43));
+            float orb = exp(-dM * dM * 36.0) * 0.24 + exp(-sq1((dM - 0.088) * 32.0)) * 0.14;
+            vec3 orbCol = mix(vec3(1.00, 0.84, 0.72), vec3(1.00, 0.62, 0.82), fract(fmb * 0.43));
             col += orbCol * orb * uTierMix.x;
           }
         }
@@ -2100,7 +2239,7 @@
         }
 
         // Composite translucent crystal hearts over the silk aurora (softly balanced per tier so each world shines distinctly)
-        float kaleidoScale = baseW * 0.86 + uTierMix.x * 0.54 + uTierMix.y * 0.44 + uTierMix.z * 0.50;
+        float kaleidoScale = baseW * 0.86 + uTierMix.x * 0.26 + uTierMix.y * 0.44 + uTierMix.z * 0.50;
         col += crystalAcc * (kaleidoScale + uFlash * 0.26 + uCharge * 0.32);
 
         // 6. Delicate Twinkling Celestial Starfield (multi-scale micro-stars; sharper 4-point diamond flares on special/major)
