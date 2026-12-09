@@ -45,6 +45,8 @@
     --ink-mono: rgba(38, 18, 29, 0.5);
     --ink-etch-hi: rgba(255, 255, 255, 0.88);
     --ink-etch-lo: rgba(74, 30, 54, 0.18);
+    --tap-spot-tint: rgba(255, 224, 246, 0.34);
+    --focus-ring: rgba(255, 198, 232, 0.72);
   }
 
   @supports (background: linear-gradient(in oklab, white, black)) {
@@ -352,7 +354,7 @@
   }
 
   .card-shell:focus-visible {
-    outline: 2px solid rgba(255, 198, 232, 0.7);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 10px;
   }
 
@@ -415,24 +417,15 @@
       linear-gradient(138deg var(--in-oklab), #fbeaf3 0%, #f5dce9 38%, #ecd0e3 72%, #e6c6df 100%);
   }
 
-  /* 2. Micro-Beadblasted Crystal-Pearl Grain */
+  /* 2. Micro-Beadblasted Satin Rose-Quartz Pearl Grain */
   .layer-grain {
-    opacity: 0.2;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.18' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    opacity: 0.24;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='1.05' lighting-color='%23fff6fb'%3E%3CfeDistantLight azimuth='48' elevation='64'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 160px 160px;
   }
 
-  /* 3. Whisper-Fine Luxury Guilloché Filigree */
-  .layer-guilloche {
-    opacity: calc(0.09 + var(--off, 0) * 0.24 + var(--tap-flash, 0) * 0.26);
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' opacity='0.78'%3E%3Cpath d='M0 30 Q 25 8 50 30 T 100 30 T 150 30 T 200 30'/%3E%3Cpath d='M0 30 Q 25 52 50 30 T 100 30 T 150 30 T 200 30'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 36%;
-    background-position: var(--px, 50%) var(--py, 50%);
-  }
-
-  /* 4. Anisotropic Thin-Film Mother-of-Pearl Iridescence */
+  /* 3. Anisotropic Thin-Film Mother-of-Pearl Iridescence */
   .layer-iridescence {
     background-image: conic-gradient(
       from var(--spin, 24deg) at var(--gx, 50%) var(--gy, 50%),
@@ -532,7 +525,7 @@
     background: radial-gradient(
       circle at var(--tap-x, 50%) var(--tap-y, 50%),
       rgba(255, 255, 255, 0.8) 0%,
-      rgba(255, 224, 246, 0.32) 22%,
+      var(--tap-spot-tint) 22%,
       transparent 56%
     );
     mix-blend-mode: screen;
@@ -915,8 +908,18 @@
     font-size: clamp(22px, 6.2cqw, 35px);
     line-height: 0.95;
     letter-spacing: -0.025em;
-    color: var(--ink-primary);
-    text-shadow: 0 0.75px 0 var(--ink-etch-hi);
+    background-image: linear-gradient(
+      112deg,
+      #220e1a 0%,
+      #4a1d36 32%,
+      #8e4c70 calc(var(--gx, 50%)),
+      #341326 68%,
+      #1b0b14 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.75px 0 var(--ink-etch-hi));
   }
 
   .back-sub {
@@ -966,35 +969,22 @@
   }
 
   /* ===== 3-Tier Couture Anniversary System (Monthly · Special Days · Major Milestones) ===== */
-  /* Hidden on normal days; only revealed on anniversaries */
+  /* Hidden on normal days & Monthly; revealed exclusively on the spacious caseback of Special & Major */
   .layer-anniv-watermark {
     display: none;
   }
 
-  /* Keep anniversary cards ultra-clean: hide spiral guilloché filigree */
-  body.is-anniversary .layer-guilloche {
-    display: none;
-  }
-
-  /* Optical light-revealed milestone hologram engraving (exact same upright Fraunces serif as "Yvonne") */
-  body.is-anniversary .layer-anniv-watermark {
+  /* Optical light-revealed caseback hallmark engraving (exact same upright Fraunces serif as "Yvonne") */
+  body.is-anniversary .card-face--back .layer-anniv-watermark {
     display: flex;
     align-items: center;
+    justify-content: center;
+    padding: 20% 8% 14%;
     z-index: 1;
     overflow: visible;
     -webkit-mask-image: radial-gradient(ellipse 84% 92% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.56) 52%, transparent 90%);
     mask-image: radial-gradient(ellipse 84% 92% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.56) 52%, transparent 90%);
-    opacity: calc(0.16 + var(--heart-reveal, 0) * 0.38 + var(--tap-flash, 0) * 0.4);
-  }
-
-  .card-face--front .layer-anniv-watermark {
-    justify-content: flex-start;
-    padding: 0 34% 14% 7.4%;
-  }
-
-  .card-face--back .layer-anniv-watermark {
-    justify-content: center;
-    padding: 20% 8% 14%;
+    opacity: calc(0.18 + var(--heart-reveal, 0) * 0.40 + var(--tap-flash, 0) * 0.40);
   }
 
   .anniv-watermark__text {
@@ -1003,10 +993,10 @@
     font-weight: 500;
     font-optical-sizing: auto;
     font-variation-settings: "SOFT" 25, "WONK" 0;
-    font-size: clamp(30px, 11.2cqw, 58px);
+    font-size: clamp(36px, 13.8cqw, 74px);
     line-height: 1.2;
     letter-spacing: -0.03em;
-    padding: 0.12em 0.22em;
+    padding: 0.12em 0.24em;
     white-space: nowrap;
     user-select: none;
     color: transparent;
@@ -1021,10 +1011,6 @@
     transform: translate3d(calc(var(--etch-x, 0px) * 1.1), calc(var(--etch-y, 0px) * 1.1), 0);
   }
 
-  .card-face--back .anniv-watermark__text {
-    font-size: clamp(36px, 13.8cqw, 74px);
-  }
-
   /* Quiet luxury top-right anniversary seal */
   .anniv-badge {
     position: absolute;
@@ -1036,6 +1022,8 @@
     gap: 0.42em;
     padding: 0.34em 0.74em;
     border-radius: 999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     background: linear-gradient(135deg, rgba(255, 252, 244, 0.72), rgba(246, 216, 178, 0.45));
     border: 0.75px solid rgba(255, 248, 232, 0.86);
     box-shadow:
@@ -1062,7 +1050,7 @@
     opacity: 0.88;
   }
 
-  /* ---------- TIER 1: MONTHLY ("Velvet-Bordeaux Silk & Moonlit Rose-Gold" — e.g., 4 Months, 5 Months) ---------- */
+  /* ---------- TIER 1: MONTHLY ("Velvet-Bordeaux Silk & 18K Rose-Gold" — e.g., 4 Months, 5 Months) ---------- */
   body.anniv-monthly {
     --bg-base: #13050d;
     --card-base: #34101f;
@@ -1071,6 +1059,8 @@
     --ink-mono: rgba(248, 214, 202, 0.70);
     --ink-etch-hi: rgba(18, 4, 10, 0.72);
     --ink-etch-lo: rgba(18, 4, 10, 0.48);
+    --tap-spot-tint: rgba(255, 206, 194, 0.36);
+    --focus-ring: rgba(255, 208, 194, 0.74);
   }
 
   body.anniv-monthly .studio-fallback {
@@ -1244,6 +1234,21 @@
       calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 8px) 22px -4px rgba(16, 2, 8, 0.72);
   }
 
+  /* Warm velvet-rose & champagne crystal portrait grade harmonized with Bordeaux silk */
+  body.anniv-monthly .portrait-crystal-tone {
+    background: linear-gradient(148deg, rgba(168, 62, 92, 0.52) 0%, rgba(124, 44, 68, 0.46) 50%, rgba(176, 108, 92, 0.38) 100%);
+  }
+
+  body.anniv-monthly .portrait-crystal-facets {
+    background: linear-gradient(calc(128deg + var(--ry, 0deg) * 1.4), rgba(255, 224, 212, 0.22) 0%, rgba(132, 42, 68, 0.28) 36%, rgba(44, 14, 28, 0.34) 66%, rgba(232, 162, 146, 0.22) 100%);
+  }
+
+  body.anniv-monthly .portrait-rim {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 226, 214, 0.72),
+      inset 0 2px 10px rgba(248, 178, 166, 0.26);
+  }
+
   body.anniv-monthly .back-strip {
     background: linear-gradient(102deg, #b87e70 0%, #f2cbc0 24%, #9e6458 48%, #f8dcd2 74%, #ba8072 100%);
     box-shadow:
@@ -1253,12 +1258,20 @@
       0 1.5px 3px rgba(16, 2, 8, 0.55);
   }
 
+  /* Pure brushed 18K rose-gold metallic sheen (no clashing cyan rainbow) */
+  body.anniv-monthly .back-strip::before {
+    background-image: repeating-linear-gradient(
+      114deg,
+      rgba(255, 228, 218, 0.42) 0%,
+      rgba(244, 176, 164, 0.34) 7%,
+      rgba(255, 246, 240, 0.46) 14%,
+      rgba(214, 134, 138, 0.34) 21%,
+      rgba(255, 228, 218, 0.42) 28%
+    );
+  }
+
   body.anniv-monthly .back-title {
     background-image: linear-gradient(112deg, #ffece0 0%, #fffaf5 calc(var(--gx, 50%)), #e2a490 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: none;
     filter: drop-shadow(0 1px 0 rgba(20, 4, 10, 0.8));
   }
 
@@ -1272,12 +1285,7 @@
     text-shadow: 0 1px 1px rgba(18, 3, 10, 0.7);
   }
 
-  body.anniv-monthly .anniv-watermark__text {
-    background-image: linear-gradient(122deg, rgba(232, 166, 148, 0.34) 0%, rgba(255, 244, 238, 0.88) calc(var(--gx, 50%)), rgba(226, 148, 162, 0.28) 100%);
-    filter: drop-shadow(0 1px 0 rgba(20, 4, 10, 0.6));
-  }
-
-  /* ---------- TIER 2: SPECIAL DAYS ("Liquid-Platinum & Sapphire-Diamond Prism" — e.g., 150, 200, 222, 520 Days) ---------- */
+  /* ---------- TIER 2: SPECIAL DAYS ("Brushed Platinum-Titanium & Midnight Sapphire" — e.g., 150, 200, 222, 520 Days) ---------- */
   body.anniv-special {
     --bg-base: #070b18;
     --card-base: #dfe9f7;
@@ -1286,6 +1294,8 @@
     --ink-mono: rgba(17, 25, 54, 0.56);
     --ink-etch-hi: rgba(255, 255, 255, 0.94);
     --ink-etch-lo: rgba(34, 58, 118, 0.22);
+    --tap-spot-tint: rgba(174, 232, 255, 0.38);
+    --focus-ring: rgba(158, 222, 255, 0.78);
   }
 
   body.anniv-special .studio-fallback {
@@ -1365,8 +1375,27 @@
     opacity: calc(0.76 + var(--off, 0) * 0.24 + var(--tap-flash, 0) * 0.32);
   }
 
-  body.anniv-special .identity-name {
+  body.anniv-special .identity-name,
+  body.anniv-special .back-title {
     background-image: linear-gradient(112deg, #0d1530 0%, #243970 30%, #5b8de0 calc(var(--gx, 50%)), #223062 70%, #0e142c 100%);
+  }
+
+  body.anniv-special .portrait-frame {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.92),
+      0 0 0 2px rgba(88, 144, 226, 0.36),
+      calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 6px) 18px -4px rgba(14, 34, 86, 0.36),
+      0 1px 2px rgba(0, 0, 0, 0.16);
+  }
+
+  body.anniv-special .portrait-crystal-tone {
+    background: linear-gradient(148deg, rgba(64, 114, 198, 0.50) 0%, rgba(88, 76, 178, 0.46) 50%, rgba(62, 152, 206, 0.46) 100%);
+  }
+
+  body.anniv-special .portrait-rim {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.78),
+      inset 0 2px 10px rgba(164, 216, 255, 0.32);
   }
 
   body.anniv-special .crystal-heart__shape {
@@ -1405,6 +1434,8 @@
     --ink-mono: rgba(238, 208, 158, 0.70);
     --ink-etch-hi: rgba(0, 0, 0, 0.78);
     --ink-etch-lo: rgba(0, 0, 0, 0.55);
+    --tap-spot-tint: rgba(255, 224, 162, 0.38);
+    --focus-ring: rgba(248, 208, 134, 0.78);
   }
 
   body.anniv-major .studio-fallback {
@@ -1594,6 +1625,15 @@
       calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 8px) 22px -4px rgba(0, 0, 0, 0.78);
   }
 
+  /* Warm smoked-amber & dark bronze crystal portrait grade harmonized with Noir calfskin & 24K gold */
+  body.anniv-major .portrait-crystal-tone {
+    background: linear-gradient(148deg, rgba(164, 112, 54, 0.46) 0%, rgba(86, 52, 32, 0.46) 50%, rgba(182, 132, 66, 0.36) 100%);
+  }
+
+  body.anniv-major .portrait-crystal-facets {
+    background: linear-gradient(calc(128deg + var(--ry, 0deg) * 1.4), rgba(255, 232, 186, 0.22) 0%, rgba(116, 72, 34, 0.30) 36%, rgba(34, 18, 12, 0.38) 68%, rgba(226, 176, 98, 0.24) 100%);
+  }
+
   body.anniv-major .portrait-rim {
     box-shadow:
       inset 0 0 0 1px rgba(252, 224, 168, 0.72),
@@ -1617,12 +1657,20 @@
       0 1.5px 3px rgba(0, 0, 0, 0.62);
   }
 
+  /* Pure brushed 24K champagne-gold metallic sheen (no clashing cyan rainbow) */
+  body.anniv-major .back-strip::before {
+    background-image: repeating-linear-gradient(
+      114deg,
+      rgba(255, 236, 188, 0.44) 0%,
+      rgba(222, 168, 86, 0.36) 7%,
+      rgba(255, 248, 224, 0.48) 14%,
+      rgba(196, 134, 62, 0.34) 21%,
+      rgba(255, 236, 188, 0.44) 28%
+    );
+  }
+
   body.anniv-major .back-title {
     background-image: linear-gradient(112deg, #f8dca0 0%, #fff6e0 calc(var(--gx, 50%)), #d49a48 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: none;
     filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.86));
   }
 
@@ -1691,10 +1739,8 @@
         <div class="card-face card-face--front">
           <div class="layer-body"></div>
           <div class="layer-grain"></div>
-          <div class="layer-guilloche"></div>
           <div class="layer-iridescence"></div>
           <div class="layer-prism"></div>
-          <div class="layer-anniv-watermark"><span class="anniv-watermark__text" id="anniv-wm-front"></span></div>
           <div class="layer-hearts"></div>
           <div class="layer-hearts--spec"></div>
           <div class="layer-softbox"></div>
@@ -1737,7 +1783,6 @@
         <div class="card-face card-face--back" aria-hidden="true">
           <div class="layer-body"></div>
           <div class="layer-grain"></div>
-          <div class="layer-guilloche"></div>
           <div class="layer-iridescence"></div>
           <div class="layer-prism"></div>
           <div class="layer-anniv-watermark"><span class="anniv-watermark__text" id="anniv-wm-back"></span></div>
@@ -3253,7 +3298,6 @@
   const elM = document.getElementById("t-m");
   const elS = document.getElementById("t-s");
   const annivLabelEl = document.getElementById("anniv-label");
-  const annivWmFront = document.getElementById("anniv-wm-front");
   const annivWmBack = document.getElementById("anniv-wm-back");
   const backSerialEl = document.getElementById("back-serial");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -3394,17 +3438,17 @@
 
     if (info) {
       annivLabelEl.textContent = info.label;
-      if (annivWmFront) annivWmFront.textContent = info.watermark;
       if (annivWmBack) annivWmBack.textContent = info.watermark;
       if (backSerialEl) backSerialEl.textContent = info.serial;
+      card.setAttribute("aria-label", `Yvonne — ${info.label} Anniversary. Tap to catch the light, drag to tilt, swipe or double-tap to flip.`);
       if (info.tier === "monthly" && info.monthNum != null) {
         document.body.style.setProperty("--monthly-pattern-deboss", buildMonthlyEngravingUrl(info.monthNum, "#12030a", false));
         document.body.style.setProperty("--monthly-pattern-spec", buildMonthlyEngravingUrl(info.monthNum, "#fad0be", true));
       }
     } else {
-      if (annivWmFront) annivWmFront.textContent = "";
       if (annivWmBack) annivWmBack.textContent = "";
       if (backSerialEl) backSerialEl.textContent = "1/1";
+      card.setAttribute("aria-label", "Yvonne, GF since August 2026. Tap to catch the light, drag to tilt, swipe or double-tap to flip.");
     }
 
     if (active !== isAnniversary || nextTier !== annivTier) {
