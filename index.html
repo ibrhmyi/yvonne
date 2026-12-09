@@ -131,9 +131,89 @@
     filter: blur(0.6px);
   }
 
+  .aperture-slit--v {
+    display: none;
+    width: 1.5px;
+    height: min(68vh, 480px);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 216, 154, 0.55) 26%,
+      rgba(255, 255, 255, 0.98) 50%,
+      rgba(255, 200, 140, 0.55) 74%,
+      transparent 100%
+    );
+    transform: translate(-50%, -50%) scaleY(0);
+  }
+
+  body.anniv-special .aperture-slit--v,
+  body.anniv-major .aperture-slit--v {
+    display: block;
+  }
+
+  body.anniv-monthly .aperture-slit {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 210, 152, 0.62) 26%,
+      rgba(255, 252, 240, 0.98) 50%,
+      rgba(255, 186, 212, 0.58) 74%,
+      transparent 100%
+    );
+  }
+
+  body.anniv-special .aperture-slit {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(148, 224, 255, 0.72) 24%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(204, 174, 255, 0.72) 76%,
+      transparent 100%
+    );
+  }
+
+  body.anniv-special .aperture-slit--v {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(148, 224, 255, 0.68) 24%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(204, 174, 255, 0.68) 76%,
+      transparent 100%
+    );
+  }
+
+  body.anniv-major .aperture-slit {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 206, 120, 0.78) 22%,
+      rgba(255, 252, 236, 1) 50%,
+      rgba(255, 182, 126, 0.78) 78%,
+      transparent 100%
+    );
+  }
+
+  body.anniv-major .aperture-slit--v {
+    width: 2px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 206, 120, 0.74) 22%,
+      rgba(255, 252, 236, 1) 50%,
+      rgba(255, 182, 126, 0.74) 78%,
+      transparent 100%
+    );
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .aperture-slit.play {
       animation: slit-bloom 1350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .aperture-slit--v.play {
+      animation: slit-bloom-v 1500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   }
 
@@ -141,6 +221,12 @@
     0% { transform: translate(-50%, -50%) scaleX(0); opacity: 0; }
     32% { transform: translate(-50%, -50%) scaleX(1.06); opacity: 1; }
     100% { transform: translate(-50%, -50%) scaleX(1.42); opacity: 0; }
+  }
+
+  @keyframes slit-bloom-v {
+    0% { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+    30% { transform: translate(-50%, -50%) scaleY(1.08); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scaleY(1.38); opacity: 0; }
   }
 
   /* ===== Zero-Chrome Full-Screen Interactive Stage ===== */
@@ -879,115 +965,72 @@
     text-shadow: 0 0.75px 0 var(--ink-etch-hi);
   }
 
-  /* ===== Anniversary Mode — Limited-Edition 24K Rose-Gold & Midnight Starlight Couture ===== */
-  body.is-anniversary {
-    --bg-base: #120911;
-    --card-base: #edd1b4;
-    --ink-primary: #2d160e;
-    --ink-secondary: rgba(45, 22, 14, 0.68);
-    --ink-mono: rgba(45, 22, 14, 0.56);
-    --ink-etch-hi: rgba(255, 248, 234, 0.85);
-    --ink-etch-lo: rgba(88, 42, 18, 0.22);
+  /* ===== 3-Tier Couture Anniversary System (Monthly · Special Days · Major Milestones) ===== */
+  /* Hidden on normal days; only revealed on anniversaries */
+  .layer-anniv-facets,
+  .layer-anniv-watermark,
+  .layer-anniv-frame {
+    display: none;
   }
 
-  body.is-anniversary .studio-fallback {
-    background:
-      radial-gradient(ellipse 85% 65% at 28% 22% var(--in-oklab), #2c1424, transparent 68%),
-      radial-gradient(ellipse 75% 70% at 76% 78% var(--in-oklab), #291a14, transparent 70%),
-      linear-gradient(180deg var(--in-oklab), #160a14 0%, #10080f 55%, #090509 100%);
+  /* Optical light-revealed milestone hologram watermark (banknote / watch-case security seal) */
+  body.is-anniversary .layer-anniv-watermark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 76% 88% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.52) 48%, transparent 86%);
+    mask-image: radial-gradient(ellipse 76% 88% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.52) 48%, transparent 86%);
+    opacity: calc(0.12 + var(--heart-reveal, 0) * 0.44 + var(--tap-flash, 0) * 0.44);
   }
 
-  body.is-anniversary .card-caustic {
-    background:
-      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 198, 132, 0.6) 0%, transparent 66%),
-      radial-gradient(ellipse 56% 52% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(255, 152, 206, 0.46) 0%, transparent 68%);
+  .card-face--front .layer-anniv-watermark {
+    padding-right: 26%;
+    padding-bottom: 10%;
   }
 
-  body.is-anniversary .card-shadow {
-    background: rgba(0, 0, 0, 0.65);
+  .card-face--back .layer-anniv-watermark {
+    padding-top: 16%;
+    padding-bottom: 8%;
   }
 
-  body.is-anniversary .card-slice {
-    background: linear-gradient(
-      135deg,
-      #fff5de 0%,
-      #dfb584 34%,
-      #b58252 54%,
-      #f8dfbe 78%,
-      #fff4dc 100%
-    );
-  }
-
-  body.is-anniversary .card-face {
-    box-shadow:
-      0 0 0 0.75px rgba(255, 238, 204, 0.72),
-      0 0 0 1.35px rgba(196, 138, 78, 0.32),
-      0 2px 6px rgba(0, 0, 0, 0.45);
-  }
-
-  body.is-anniversary .layer-body {
-    background-image:
-      radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 250, 238, 0.9) 0%, transparent 60%),
-      radial-gradient(ellipse 75% 70% at 88% 88% var(--in-oklab), rgba(244, 174, 196, 0.46) 0%, transparent 64%),
-      linear-gradient(138deg var(--in-oklab), #fff8eb 0%, #f5dbb9 38%, #e8be96 72%, #e6b9a8 100%);
-  }
-
-  body.is-anniversary .layer-hearts {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238c4e24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
-  }
-
-  body.is-anniversary .layer-rim {
-    background: conic-gradient(
-      from var(--rim-angle),
-      transparent 0deg,
-      rgba(255, 214, 146, 0.9) 34deg,
-      rgba(255, 255, 255, 1) 64deg,
-      rgba(255, 184, 216, 0.85) 94deg,
-      transparent 146deg,
-      transparent 224deg,
-      rgba(255, 246, 218, 0.96) 268deg,
-      rgba(255, 202, 134, 0.78) 298deg,
-      transparent 334deg
-    );
-    opacity: calc(0.68 + var(--off, 0) * 0.28 + var(--tap-flash, 0) * 0.35);
-  }
-
-  body.is-anniversary .identity-name {
-    background-image: linear-gradient(
-      112deg,
-      #2d140a 0%,
-      #5c2d16 32%,
-      #a86832 calc(var(--gx, 50%)),
-      #421e0e 68%,
-      #241008 100%
-    );
-  }
-
-  body.is-anniversary .crystal-heart__shape {
+  .anniv-watermark__text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 25, "WONK" 0;
+    font-size: clamp(46px, 20cqw, 108px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    user-select: none;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
     background-image: linear-gradient(
       118deg,
-      #ffffff 0%,
-      #fff2d6 20%,
-      #ffd0a8 38%,
-      #ffd4ec 56%,
-      #e6d8ff 74%,
-      #fff6d8 90%,
-      #ffffff 100%
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(222, 174, 114, 0.65) calc(var(--gx, 50%)),
+      rgba(255, 255, 255, 0.25) 100%
     );
+    transform: translate3d(calc(var(--etch-x, 0px) * 1.4), calc(var(--etch-y, 0px) * 1.4), 0);
   }
 
-  body.is-anniversary .back-strip {
-    background: linear-gradient(
-      102deg,
-      #c49d74 0%,
-      #ebd3b2 26%,
-      #b58a62 50%,
-      #f2ddc0 74%,
-      #be966e 100%
-    );
+  /* Fine watch-case hairline frame catching specular light along the card bevel */
+  body.is-anniversary .layer-anniv-frame {
+    display: block;
+    z-index: 5;
+    inset: 3.1%;
+    border-radius: calc(clamp(19px, 4.2vw, 25px) - 7px);
+    border: 0.75px solid rgba(255, 248, 232, 0.55);
+    -webkit-mask-image: radial-gradient(ellipse 95% 110% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.14) 100%);
+    mask-image: radial-gradient(ellipse 95% 110% at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.14) 100%);
+    opacity: calc(0.45 + var(--off, 0) * 0.35 + var(--tap-flash, 0) * 0.35);
   }
 
-  /* Quiet luxury top-right anniversary seal (hidden on normal days, fades in only on anniversaries!) */
+  /* Quiet luxury top-right anniversary seal */
   .anniv-badge {
     position: absolute;
     top: 7.4%;
@@ -996,10 +1039,10 @@
     display: none;
     align-items: center;
     gap: 0.42em;
-    padding: 0.34em 0.72em;
+    padding: 0.34em 0.74em;
     border-radius: 999px;
-    background: linear-gradient(135deg, rgba(255, 252, 244, 0.68), rgba(246, 216, 178, 0.42));
-    border: 0.75px solid rgba(255, 248, 232, 0.84);
+    background: linear-gradient(135deg, rgba(255, 252, 244, 0.72), rgba(246, 216, 178, 0.45));
+    border: 0.75px solid rgba(255, 248, 232, 0.86);
     box-shadow:
       0 2px 10px -4px rgba(102, 54, 18, 0.28),
       inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
@@ -1021,7 +1064,444 @@
     width: 0.85em;
     height: 0.85em;
     fill: currentColor;
-    opacity: 0.82;
+    opacity: 0.88;
+  }
+
+  /* ---------- TIER 1: MONTHLY ("Champagne-Silk & Moonlit Pearl" — e.g., 4 Months, 5 Months) ---------- */
+  body.anniv-monthly {
+    --bg-base: #130a12;
+    --card-base: #efd8be;
+    --ink-primary: #2b150d;
+    --ink-secondary: rgba(43, 21, 13, 0.68);
+    --ink-mono: rgba(43, 21, 13, 0.56);
+    --ink-etch-hi: rgba(255, 250, 238, 0.88);
+    --ink-etch-lo: rgba(88, 42, 18, 0.22);
+  }
+
+  body.anniv-monthly .studio-fallback {
+    background:
+      radial-gradient(ellipse 85% 65% at 28% 22% var(--in-oklab), #2c1524, transparent 68%),
+      radial-gradient(ellipse 75% 70% at 76% 78% var(--in-oklab), #291a14, transparent 70%),
+      linear-gradient(180deg var(--in-oklab), #160a14 0%, #10080f 55%, #090509 100%);
+  }
+
+  body.anniv-monthly .card-caustic {
+    background:
+      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 202, 138, 0.62) 0%, transparent 66%),
+      radial-gradient(ellipse 56% 52% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(255, 162, 210, 0.46) 0%, transparent 68%);
+  }
+
+  body.anniv-monthly .card-shadow { background: rgba(0, 0, 0, 0.65); }
+
+  body.anniv-monthly .card-slice {
+    background: linear-gradient(135deg, #fff6e2 0%, #e2ba8b 34%, #b88556 54%, #f8e2c4 78%, #fff5df 100%);
+  }
+
+  body.anniv-monthly .card-face {
+    box-shadow:
+      0 0 0 0.75px rgba(255, 240, 210, 0.76),
+      0 0 0 1.35px rgba(196, 142, 84, 0.32),
+      0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  body.anniv-monthly .layer-body {
+    background-image:
+      radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 251, 240, 0.92) 0%, transparent 60%),
+      radial-gradient(ellipse 75% 70% at 88% 88% var(--in-oklab), rgba(246, 180, 202, 0.44) 0%, transparent 64%),
+      linear-gradient(138deg var(--in-oklab), #fff9ee 0%, #f5dec0 38%, #e9c39c 72%, #e6bca8 100%);
+  }
+
+  body.anniv-monthly .layer-hearts {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238c4e24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-monthly .layer-rim {
+    background: conic-gradient(
+      from var(--rim-angle),
+      transparent 0deg,
+      rgba(255, 218, 154, 0.9) 34deg,
+      rgba(255, 255, 255, 1) 64deg,
+      rgba(255, 188, 218, 0.85) 94deg,
+      transparent 146deg,
+      transparent 224deg,
+      rgba(255, 248, 224, 0.96) 268deg,
+      rgba(255, 206, 140, 0.78) 298deg,
+      transparent 334deg
+    );
+    opacity: calc(0.68 + var(--off, 0) * 0.28 + var(--tap-flash, 0) * 0.35);
+  }
+
+  body.anniv-monthly .identity-name {
+    background-image: linear-gradient(112deg, #2b130a 0%, #5c2d16 32%, #a86832 calc(var(--gx, 50%)), #421e0e 68%, #241008 100%);
+  }
+
+  body.anniv-monthly .crystal-heart__shape {
+    background-image: linear-gradient(118deg, #ffffff 0%, #fff2d6 20%, #ffd0a8 38%, #ffd4ec 56%, #e6d8ff 74%, #fff6d8 90%, #ffffff 100%);
+  }
+
+  body.anniv-monthly .back-strip {
+    background: linear-gradient(102deg, #c49d74 0%, #ebd3b2 26%, #b58a62 50%, #f2ddc0 74%, #be966e 100%);
+  }
+
+  body.anniv-monthly .anniv-watermark__text {
+    background-image: linear-gradient(122deg, rgba(164, 98, 42, 0.26) 0%, rgba(255, 252, 242, 0.95) calc(var(--gx, 50%)), rgba(176, 114, 58, 0.24) 100%);
+  }
+
+  /* ---------- TIER 2: SPECIAL DAYS ("Liquid-Platinum & Sapphire-Diamond Prism" — e.g., 150, 200, 222, 520 Days) ---------- */
+  body.anniv-special {
+    --bg-base: #070b18;
+    --card-base: #dfe9f7;
+    --ink-primary: #111936;
+    --ink-secondary: rgba(17, 25, 54, 0.66);
+    --ink-mono: rgba(17, 25, 54, 0.56);
+    --ink-etch-hi: rgba(255, 255, 255, 0.94);
+    --ink-etch-lo: rgba(34, 58, 118, 0.22);
+  }
+
+  body.anniv-special .studio-fallback {
+    background:
+      radial-gradient(ellipse 84% 66% at 24% 24% var(--in-oklab), #132145, transparent 68%),
+      radial-gradient(ellipse 76% 72% at 78% 78% var(--in-oklab), #1e143a, transparent 70%),
+      linear-gradient(180deg var(--in-oklab), #090e20 0%, #070a18 55%, #04060f 100%);
+  }
+
+  body.anniv-special .card-caustic {
+    background:
+      radial-gradient(ellipse 68% 58% at var(--gx, 50%) var(--gy, 50%), rgba(136, 224, 255, 0.68) 0%, transparent 66%),
+      radial-gradient(ellipse 60% 54% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(196, 158, 255, 0.58) 0%, transparent 66%),
+      radial-gradient(ellipse 72% 66% at 50% 50%, rgba(255, 174, 232, 0.34) 0%, transparent 72%);
+  }
+
+  body.anniv-special .card-shadow { background: rgba(2, 5, 16, 0.68); }
+
+  body.anniv-special .card-slice {
+    background: linear-gradient(135deg, #ffffff 0%, #c6e6ff 28%, #95b5e2 50%, #e4d4ff 76%, #ffffff 100%);
+  }
+
+  body.anniv-special .card-face {
+    box-shadow:
+      0 0 0 0.8px rgba(255, 255, 255, 0.9),
+      0 0 0 1.45px rgba(108, 168, 245, 0.38),
+      0 2px 8px rgba(4, 12, 34, 0.45);
+  }
+
+  body.anniv-special .layer-body {
+    background-image:
+      radial-gradient(ellipse 88% 78% at 14% 12% var(--in-oklab), rgba(255, 255, 255, 0.92) 0%, transparent 58%),
+      radial-gradient(ellipse 78% 74% at 88% 86% var(--in-oklab), rgba(188, 176, 252, 0.48) 0%, transparent 64%),
+      linear-gradient(138deg var(--in-oklab), #f7fbff 0%, #e4effb 36%, #d9e4f7 70%, #e5ddf7 100%);
+  }
+
+  /* Diamond-cut crystalline prism facets revealed only as light angles shift */
+  body.anniv-special .layer-anniv-facets {
+    display: block;
+    z-index: 1;
+    background-image:
+      linear-gradient(calc(126deg + var(--ry, 0deg) * 1.6), transparent 0%, rgba(255, 255, 255, 0.52) 48%, rgba(142, 222, 255, 0.24) 51%, transparent 54%),
+      linear-gradient(calc(48deg - var(--rx, 0deg) * 1.4), transparent 0%, rgba(196, 168, 255, 0.22) 44%, rgba(255, 255, 255, 0.44) 47%, transparent 50%),
+      linear-gradient(calc(162deg + var(--ry, 0deg) * 0.9), transparent 24%, rgba(255, 255, 255, 0.28) 64%, transparent 66%);
+    mix-blend-mode: overlay;
+    opacity: calc(0.22 + var(--off, 0) * 0.55 + var(--tap-flash, 0) * 0.45);
+  }
+
+  body.anniv-special .layer-prism {
+    filter: saturate(1.62) contrast(1.36);
+    opacity: calc(0.24 + var(--off, 0) * 0.54 + var(--tap-flash, 0) * 0.46 + var(--charge, 0) * 0.44);
+  }
+
+  body.anniv-special .layer-hearts {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233d5a9e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-special .layer-rim {
+    background: conic-gradient(
+      from var(--rim-angle),
+      transparent 0deg,
+      rgba(136, 224, 255, 0.96) 32deg,
+      rgba(255, 255, 255, 1) 62deg,
+      rgba(202, 168, 255, 0.92) 96deg,
+      transparent 148deg,
+      transparent 216deg,
+      rgba(255, 198, 240, 0.9) 256deg,
+      rgba(255, 255, 255, 0.98) 280deg,
+      rgba(148, 232, 255, 0.85) 310deg,
+      transparent 340deg
+    );
+    opacity: calc(0.76 + var(--off, 0) * 0.24 + var(--tap-flash, 0) * 0.32);
+  }
+
+  body.anniv-special .layer-anniv-frame {
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 0 0 0.75px rgba(102, 152, 232, 0.26);
+  }
+
+  body.anniv-special .identity-name {
+    background-image: linear-gradient(112deg, #0d1530 0%, #243970 30%, #5b8de0 calc(var(--gx, 50%)), #223062 70%, #0e142c 100%);
+  }
+
+  body.anniv-special .crystal-heart__shape {
+    background-image: linear-gradient(118deg, #ffffff 0%, #b4eeff 22%, #a8c8ff 44%, #e2b8ff 66%, #ffd2f0 84%, #ffffff 100%);
+    filter: brightness(1.06) saturate(1.24);
+  }
+
+  body.anniv-special .back-strip {
+    background: linear-gradient(102deg, #aebed4 0%, #e4eef9 24%, #9bb1cc 48%, #ebf2fc 74%, #a8bcd4 100%);
+  }
+
+  body.anniv-special .anniv-badge {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(208, 228, 255, 0.52));
+    border-color: rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 2px 12px -4px rgba(24, 52, 128, 0.3),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.96);
+    color: #162a5c;
+    text-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  body.anniv-special .anniv-watermark__text {
+    font-size: clamp(54px, 23cqw, 124px);
+    background-image: linear-gradient(118deg, rgba(58, 102, 198, 0.28) 0%, rgba(255, 255, 255, 0.98) calc(var(--gx, 50%)), rgba(132, 92, 206, 0.28) 100%);
+  }
+
+  /* ---------- TIER 3: MAJOR MILESTONES ("Obsidian Velvet & 24K Molten Rose-Gold" — 6 Months, 1 Year, 2 Years...) ---------- */
+  body.anniv-major {
+    --bg-base: #090509;
+    --card-base: #150c13;
+    --ink-primary: #fae5be;
+    --ink-secondary: rgba(246, 222, 182, 0.76);
+    --ink-mono: rgba(242, 214, 168, 0.68);
+    --ink-etch-hi: rgba(0, 0, 0, 0.56);
+    --ink-etch-lo: rgba(0, 0, 0, 0.45);
+  }
+
+  body.anniv-major .studio-fallback {
+    background:
+      radial-gradient(ellipse 84% 66% at 50% 42% var(--in-oklab), #28161a, transparent 68%),
+      radial-gradient(ellipse 74% 68% at 76% 80% var(--in-oklab), #22140c, transparent 70%),
+      linear-gradient(180deg var(--in-oklab), #10080d 0%, #090509 55%, #040205 100%);
+  }
+
+  body.anniv-major .card-caustic {
+    background:
+      radial-gradient(ellipse 72% 62% at var(--gx, 50%) var(--gy, 50%), rgba(255, 204, 118, 0.76) 0%, transparent 64%),
+      radial-gradient(ellipse 60% 56% at calc(100% - var(--gx, 50%)) calc(100% - var(--gy, 50%)), rgba(255, 148, 188, 0.52) 0%, transparent 66%),
+      radial-gradient(ellipse 76% 70% at 50% 50%, rgba(232, 174, 92, 0.42) 0%, transparent 72%);
+    opacity: calc(0.72 + var(--off, 0) * 0.34 + var(--tap-flash, 0) * 0.44 + var(--charge, 0) * 0.65);
+  }
+
+  body.anniv-major .card-shadow { background: rgba(0, 0, 0, 0.82); }
+
+  body.anniv-major .card-slice {
+    background: linear-gradient(135deg, #fff5d8 0%, #e6b86e 32%, #9a6c34 52%, #f7da9c 78%, #fff3d2 100%);
+    box-shadow: inset 0 0 0 0.6px rgba(255, 238, 194, 0.85);
+  }
+
+  body.anniv-major .card-face {
+    box-shadow:
+      0 0 0 0.85px rgba(250, 212, 142, 0.68),
+      0 0 0 1.6px rgba(176, 122, 54, 0.36),
+      0 3px 12px rgba(0, 0, 0, 0.72);
+  }
+
+  body.anniv-major .layer-body {
+    background-image:
+      radial-gradient(ellipse 92% 82% at 16% 12% var(--in-oklab), rgba(74, 42, 54, 0.68) 0%, transparent 62%),
+      radial-gradient(ellipse 78% 72% at 88% 88% var(--in-oklab), rgba(78, 48, 26, 0.52) 0%, transparent 64%),
+      linear-gradient(138deg var(--in-oklab), #24141e 0%, #170c14 42%, #10080f 76%, #1b1015 100%);
+  }
+
+  body.anniv-major .layer-guilloche {
+    mix-blend-mode: screen;
+    opacity: calc(0.05 + var(--off, 0) * 0.14 + var(--tap-flash, 0) * 0.16);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cg fill='none' stroke='%23f5cc82' stroke-width='0.75' opacity='0.82'%3E%3Cpath d='M0 30 Q 25 8 50 30 T 100 30 T 150 30 T 200 30'/%3E%3Cpath d='M0 30 Q 25 52 50 30 T 100 30 T 150 30 T 200 30'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-major .layer-iridescence {
+    background-image: conic-gradient(
+      from var(--spin, 24deg) at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 214, 134, 0.52) 0deg,
+      rgba(255, 162, 188, 0.36) 72deg,
+      rgba(244, 192, 108, 0.48) 148deg,
+      rgba(255, 236, 186, 0.54) 220deg,
+      rgba(218, 136, 168, 0.4) 295deg,
+      rgba(255, 214, 134, 0.52) 360deg
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.14 + var(--off, 0) * 0.24 + var(--tap-flash, 0) * 0.24);
+  }
+
+  body.anniv-major .layer-prism {
+    background-image: repeating-linear-gradient(
+      114deg,
+      rgba(255, 212, 132, 0.44) 0%,
+      rgba(255, 242, 206, 0.38) 5%,
+      rgba(255, 166, 196, 0.34) 10%,
+      rgba(222, 164, 88, 0.44) 15%,
+      rgba(255, 212, 132, 0.44) 20%
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.08 + var(--off, 0) * 0.24 + var(--tap-flash, 0) * 0.26 + var(--charge, 0) * 0.3);
+  }
+
+  /* Pure 24K Gold-Leaf Laser-Etched Micro-Hearts gleaming out of obsidian */
+  body.anniv-major .layer-hearts {
+    mix-blend-mode: screen;
+    opacity: calc(var(--heart-reveal, 0) * 0.44);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23f4c878' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-major .layer-hearts--spec {
+    opacity: calc(var(--heart-reveal, 0) * 0.56);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fff2cf' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26c-5.4-6.7-.9-13.8 4.3-12.7 2.5.5 3.9 2.7 4.6 4.1.9-1.5 2.6-3.6 5.4-3.4 5.6.4 7.8 8 1.2 13.4-2.9 2.4-5.7 4.1-7.2 5.4-1.5-1.4-4.9-4.1-8.3-6.8z' transform='rotate(-8 25 22)'/%3E%3Cpath d='M76 18c-4.7-5.9-.5-12.2 4.1-11 2.2.5 3.5 2.4 4 3.7.8-1.3 2.4-3.1 4.8-2.9 5 .5 6.8 7.1.8 11.8-2.7 2.1-5.1 3.6-6.4 4.7-1.3-1.2-4.5-3.6-7.3-6.3z' transform='rotate(12 84 15)'/%3E%3Cpath d='M46 66c-6.2-7.7-1.2-15.8 4.8-14.4 2.8.6 4.5 3 5.2 4.6 1-1.7 2.9-4 6.1-3.8 6.4.4 8.9 9.2 1.4 15.3-3.4 2.8-6.5 4.7-8.1 6.2-1.7-1.5-5.6-4.7-9.4-7.9z' transform='rotate(-4 55 60)'/%3E%3Cpath d='M98 74c-5-6.2-.9-12.7 3.9-11.5 2.3.5 3.6 2.6 4.2 3.9.9-1.4 2.5-3.3 4.9-3 5.2.5 7.1 7.5 1 12.3-2.8 2.1-5.3 3.7-6.5 4.8-1.4-1.2-4.6-3.7-7.5-6.5z' transform='rotate(7 105 70)'/%3E%3Cpath d='M20 96c-5.7-7-1.1-14.5 4.5-13.1 2.6.6 4.1 2.9 4.7 4.3 1-1.5 2.8-3.7 5.5-3.4 5.9.4 8.1 8.4 1.2 14-3.1 2.5-6 4.3-7.5 5.5-1.6-1.4-5.2-4.4-8.4-7.3z' transform='rotate(-12 29 92)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  body.anniv-major .layer-softbox {
+    background: radial-gradient(
+      ellipse 88% 82% at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 224, 168, 0.34) 0%,
+      rgba(255, 192, 134, 0.1) 36%,
+      transparent 74%
+    );
+    mix-blend-mode: screen;
+    opacity: calc(0.72 + var(--tap-flash, 0) * 0.28);
+  }
+
+  body.anniv-major .layer-tap-glare {
+    background: linear-gradient(
+      var(--tap-angle, 122deg),
+      transparent calc(var(--tap-sweep, -0.35) * 100% - 22%),
+      rgba(255, 198, 114, 0.54) calc(var(--tap-sweep, -0.35) * 100% - 10%),
+      rgba(255, 246, 214, 0.98) calc(var(--tap-sweep, -0.35) * 100%),
+      rgba(255, 164, 196, 0.46) calc(var(--tap-sweep, -0.35) * 100% + 10%),
+      transparent calc(var(--tap-sweep, -0.35) * 100% + 22%)
+    );
+    mix-blend-mode: screen;
+    opacity: calc(var(--tap-flash, 0) * 0.84);
+  }
+
+  body.anniv-major .layer-rim {
+    background: conic-gradient(
+      from var(--rim-angle),
+      transparent 0deg,
+      rgba(255, 212, 132, 0.96) 32deg,
+      rgba(255, 252, 236, 1) 62deg,
+      rgba(255, 178, 194, 0.86) 94deg,
+      transparent 146deg,
+      transparent 220deg,
+      rgba(255, 244, 206, 0.98) 264deg,
+      rgba(244, 184, 96, 0.88) 298deg,
+      transparent 334deg
+    );
+    opacity: calc(0.84 + var(--off, 0) * 0.16 + var(--tap-flash, 0) * 0.25);
+  }
+
+  /* Haute-joaillerie double-hairline 24K gold celestial watch-case frame */
+  body.anniv-major .layer-anniv-frame {
+    inset: 2.9%;
+    border: 0.85px solid rgba(248, 206, 132, 0.68);
+    box-shadow:
+      inset 0 0 0 2.5px rgba(18, 9, 15, 0.55),
+      inset 0 0 0 3.2px rgba(248, 206, 132, 0.34);
+    opacity: calc(0.62 + var(--off, 0) * 0.32 + var(--tap-flash, 0) * 0.3);
+  }
+
+  body.anniv-major .layer-chamfer {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 192, calc(0.36 + var(--edge-t, 0) * 0.52 + var(--tap-flash, 0) * 0.24)),
+      inset 0 -1px 0 rgba(255, 224, 168, calc(0.18 + var(--edge-b, 0) * 0.42)),
+      inset 1px 0 0 rgba(255, 228, 178, calc(0.22 + var(--edge-l, 0) * 0.48)),
+      inset -1px 0 0 rgba(255, 228, 178, calc(0.22 + var(--edge-r, 0) * 0.48));
+  }
+
+  body.anniv-major .identity-name {
+    background-image: linear-gradient(
+      112deg,
+      #f6d698 0%,
+      #d89d4e 28%,
+      #fff7e2 calc(var(--gx, 50%)),
+      #e6b668 70%,
+      #f9e2b4 100%
+    );
+    filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.65));
+  }
+
+  body.anniv-major .timer-nums {
+    color: #fff2d6;
+    opacity: 0.94;
+  }
+
+  body.anniv-major .crystal-heart {
+    filter: drop-shadow(0 2px 6px rgba(246, 186, 86, 0.42));
+  }
+
+  body.anniv-major .crystal-heart__shape {
+    background-image: linear-gradient(
+      118deg,
+      #fff8e6 0%,
+      #ffd98e 24%,
+      #f5b262 46%,
+      #ffd0d8 66%,
+      #ffe8ad 86%,
+      #ffffff 100%
+    );
+    filter: brightness(1.06) saturate(1.18);
+  }
+
+  body.anniv-major .portrait-frame {
+    box-shadow:
+      0 0 0 1px rgba(252, 220, 158, 0.88),
+      0 0 0 2px rgba(178, 122, 52, 0.42),
+      calc(var(--etch-x, 0px) * -1.6) calc(var(--etch-y, 0px) * -1.6 + 8px) 22px -4px rgba(0, 0, 0, 0.72),
+      0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  body.anniv-major .portrait-rim {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 184, 0.72),
+      inset 0 2px 10px rgba(255, 206, 134, 0.28);
+  }
+
+  body.anniv-major .back-strip {
+    background: linear-gradient(
+      102deg,
+      #9a6f40 0%,
+      #e2bc7e 24%,
+      #8b6034 48%,
+      #f2d298 74%,
+      #9f7444 100%
+    );
+    box-shadow:
+      inset 0 0.75px 0 rgba(255, 242, 206, 0.65),
+      inset 0 -0.75px 0 rgba(48, 24, 8, 0.65),
+      0 1px 0 rgba(255, 224, 162, 0.26);
+  }
+
+  body.anniv-major .back-title {
+    background-image: linear-gradient(112deg, #f8dca2 0%, #fff7e4 calc(var(--gx, 50%)), #e0aa58 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  }
+
+  body.anniv-major .anniv-badge {
+    background: linear-gradient(135deg, rgba(248, 206, 128, 0.22), rgba(164, 108, 42, 0.18));
+    border-color: rgba(252, 218, 152, 0.58);
+    box-shadow:
+      0 2px 14px -4px rgba(0, 0, 0, 0.65),
+      inset 0 0.5px 0 rgba(255, 240, 204, 0.45);
+    color: #fce5b8;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+
+  body.anniv-major .anniv-watermark__text {
+    background-image: linear-gradient(
+      118deg,
+      rgba(224, 168, 86, 0.28) 0%,
+      rgba(255, 244, 214, 0.88) calc(var(--gx, 50%)),
+      rgba(218, 154, 78, 0.24) 100%
+    );
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1042,6 +1522,7 @@
   <canvas id="gl-studio" aria-hidden="true"></canvas>
   <div class="film-grain" aria-hidden="true"></div>
   <div class="aperture-slit" id="aperture-slit" aria-hidden="true"></div>
+  <div class="aperture-slit aperture-slit--v" id="aperture-slit-v" aria-hidden="true"></div>
   <canvas id="glint-canvas" aria-hidden="true"></canvas>
 
   <main class="stage" id="stage" aria-label="Interactive 3D holographic card for Yvonne">
@@ -1071,12 +1552,15 @@
           <div class="layer-guilloche"></div>
           <div class="layer-iridescence"></div>
           <div class="layer-prism"></div>
+          <div class="layer-anniv-facets"></div>
+          <div class="layer-anniv-watermark"><span class="anniv-watermark__text" id="anniv-wm-front"></span></div>
           <div class="layer-hearts"></div>
           <div class="layer-hearts--spec"></div>
           <div class="layer-softbox"></div>
           <div class="layer-tap-glare"></div>
           <div class="layer-tap-core"></div>
           <div class="layer-tap-spot"></div>
+          <div class="layer-anniv-frame"></div>
           <div class="layer-rim"></div>
           <div class="layer-chamfer"></div>
 
@@ -1116,12 +1600,15 @@
           <div class="layer-guilloche"></div>
           <div class="layer-iridescence"></div>
           <div class="layer-prism"></div>
+          <div class="layer-anniv-facets"></div>
+          <div class="layer-anniv-watermark"><span class="anniv-watermark__text" id="anniv-wm-back"></span></div>
           <div class="layer-hearts"></div>
           <div class="layer-hearts--spec"></div>
           <div class="layer-softbox"></div>
           <div class="layer-tap-glare"></div>
           <div class="layer-tap-core"></div>
           <div class="layer-tap-spot"></div>
+          <div class="layer-anniv-frame"></div>
           <div class="layer-rim"></div>
           <div class="layer-chamfer"></div>
 
@@ -1143,7 +1630,7 @@
                 <div class="crystal-heart crystal-heart--back">
                   <div class="crystal-heart__shape"></div>
                 </div>
-                <span class="back-serial">1/1</span>
+                <span class="back-serial" id="back-serial">1/1</span>
               </div>
             </div>
           </div>
@@ -1205,7 +1692,7 @@
       uniform float uTime;
       uniform vec2 uTilt;
       uniform float uFlash;
-      uniform float uAnniv;
+      uniform vec3 uTierMix;
       uniform float uCharge;
       uniform vec4 uWaves[4];
 
@@ -1233,11 +1720,15 @@
         )) * sign(p.x - p.y);
       }
 
-      // Opalescent crystal-nebula palette (Velvet Rose-Opal-Aqua in twilight, Molten 24K Champagne-Rose-Gold in Anniversary)
+      // Multi-tier opalescent crystal-nebula palette:
+      // Day: Velvet Rose-Opal-Aqua | Monthly: Champagne-Rose | Special: Sapphire-Diamond-Prism | Major: 24K Molten Rose-Gold
       vec3 spectrum(float t) {
         vec3 dayC = vec3(0.76, 0.62, 0.90) + vec3(0.28, 0.24, 0.24) * cos(6.28318 * (t + vec3(0.02, 0.30, 0.58)));
-        vec3 annC = vec3(0.96, 0.74, 0.48) + vec3(0.18, 0.16, 0.20) * cos(6.28318 * (t + vec3(0.0, 0.12, 0.34)));
-        return mix(dayC, annC, uAnniv);
+        vec3 monC = vec3(0.95, 0.76, 0.58) + vec3(0.18, 0.16, 0.20) * cos(6.28318 * (t + vec3(0.00, 0.16, 0.38)));
+        vec3 spcC = vec3(0.66, 0.84, 1.00) + vec3(0.32, 0.24, 0.28) * cos(6.28318 * (t + vec3(0.54, 0.22, 0.04)));
+        vec3 majC = vec3(0.99, 0.76, 0.40) + vec3(0.18, 0.16, 0.18) * cos(6.28318 * (t + vec3(0.00, 0.10, 0.28)));
+        float baseW = max(0.0, 1.0 - (uTierMix.x + uTierMix.y + uTierMix.z));
+        return dayC * baseW + monC * uTierMix.x + spcC * uTierMix.y + majC * uTierMix.z;
       }
 
       // Flowing celestial silk-aurora undercurrent
@@ -1259,7 +1750,7 @@
 
         // True chromatic dispersion: evaluate R, G, B channels slightly offset along radial refraction vector
         float dG = sdHeart(lh);
-        vec2 disp = vec2(0.015, 0.011) * (1.0 + uFlash * 0.7 + uCharge * 0.8 + waveBoost * 0.9);
+        vec2 disp = vec2(0.015, 0.011) * (1.0 + uFlash * 0.7 + uCharge * 0.8 + waveBoost * 0.9 + uTierMix.y * 0.55 + uTierMix.z * 0.3);
         float dR = sdHeart(lh + disp);
         float dB = sdHeart(lh - disp);
 
@@ -1315,27 +1806,34 @@
             refractShift += (d / dist) * ring * 0.028;
             waveExcite += ring * 0.35;
 
-            vec3 wCol = mix(vec3(0.92, 0.84, 1.0), vec3(1.0, 0.88, 0.68), uAnniv);
-            tapGlow += wCol * ring * 0.14;
+            vec3 wCol =
+              vec3(0.92, 0.84, 1.0) * max(0.0, 1.0 - (uTierMix.x + uTierMix.y + uTierMix.z)) +
+              vec3(1.0, 0.90, 0.74) * uTierMix.x +
+              vec3(0.74, 0.94, 1.0) * uTierMix.y +
+              vec3(1.0, 0.84, 0.52) * uTierMix.z;
+            tapGlow += wCol * ring * (0.14 + uTierMix.y * 0.06 + uTierMix.z * 0.08);
           }
         }
 
         vec2 sp = p + refractShift;
-        float t = uTime * (0.52 + uCharge * 0.32);
+        float t = uTime * (0.52 + uCharge * 0.32 + uTierMix.z * 0.06);
 
         // Gentle liquid wobble (keeps every single crystal heart crisp & unmistakably recognizable)
         vec2 wobble = vec2(sin(sp.y * 4.0 + t * 0.55), cos(sp.x * 4.0 - t * 0.48)) * 0.01;
 
-        // 1. Deep Celestial Velvet-Silk Aurora Base (calm, soothing, rich depth)
+        // 1. Deep Celestial Velvet-Silk Aurora Base (tier-specific atmosphere)
         vec2 qFar = sp - uTilt * 0.05;
         float silk = auroraSilk(qFar, t);
+        float baseW = max(0.0, 1.0 - (uTierMix.x + uTierMix.y + uTierMix.z));
         vec3 dayAbyss = mix(vec3(0.036, 0.020, 0.058), vec3(0.115, 0.058, 0.158), silk);
-        vec3 annAbyss = mix(vec3(0.042, 0.020, 0.032), vec3(0.165, 0.082, 0.068), silk);
-        vec3 col = mix(dayAbyss, annAbyss, uAnniv);
+        vec3 monAbyss = mix(vec3(0.044, 0.022, 0.034), vec3(0.165, 0.084, 0.072), silk);
+        vec3 spcAbyss = mix(vec3(0.018, 0.032, 0.082), vec3(0.058, 0.115, 0.220), silk);
+        vec3 majAbyss = mix(vec3(0.024, 0.012, 0.020), vec3(0.138, 0.074, 0.036), silk);
+        vec3 col = dayAbyss * baseW + monAbyss * uTierMix.x + spcAbyss * uTierMix.y + majAbyss * uTierMix.z;
 
         // Soft drifting iridescent nebula veil across deep space
         vec3 nebSpec = spectrum(silk * 0.55 + length(qFar) * 0.28 - uTime * 0.04);
-        col += nebSpec * smoothstep(0.42, 0.95, silk) * (0.095 + uCharge * 0.08);
+        col += nebSpec * smoothstep(0.42, 0.95, silk) * (0.095 + uCharge * 0.08 + uTierMix.y * 0.04 + uTierMix.z * 0.05);
 
         // 2. Volumetric Celestial God-Rays radiating softly from behind Yvonne's card!
         vec2 qRay = sp - uTilt * 0.075;
@@ -1345,8 +1843,19 @@
           0.5 + 0.5 * sin(rayA * 6.0 + uTime * 0.22 + silk * 1.4) *
           (0.65 + 0.35 * cos(rayA * 12.0 - uTime * 0.34));
         float rayMask = pow(max(shafts, 0.0), 3.0) * exp(-rayR * 1.65) * smoothstep(0.05, 0.34, rayR);
-        vec3 rayCol = mix(vec3(0.76, 0.52, 0.92), vec3(1.0, 0.78, 0.48), uAnniv);
-        col += rayCol * rayMask * (0.18 + uFlash * 0.20 + uCharge * 0.44 + hb * 0.32);
+        vec3 rayCol =
+          vec3(0.76, 0.52, 0.92) * baseW +
+          vec3(1.00, 0.80, 0.56) * uTierMix.x +
+          vec3(0.56, 0.84, 1.00) * uTierMix.y +
+          vec3(1.00, 0.78, 0.38) * uTierMix.z;
+        col += rayCol * rayMask * (0.18 + uFlash * 0.20 + uCharge * 0.44 + hb * 0.32 + uTierMix.x * 0.05 + uTierMix.y * 0.09 + uTierMix.z * 0.16);
+
+        // Sovereign Celestial Halo Ring behind the card (Major Milestone signature)
+        if (uTierMix.z > 0.01) {
+          float haloRing = exp(-pow((rayR - (0.49 + 0.015 * sin(uTime * 0.9))) * 22.0, 2.0));
+          float haloInner = exp(-pow((rayR - 0.43) * 32.0, 2.0)) * 0.45;
+          col += vec3(1.0, 0.82, 0.46) * (haloRing + haloInner) * uTierMix.z * (0.32 + uFlash * 0.28 + uCharge * 0.36);
+        }
 
         // 3. Concentric Exact-Geometry Heart Ripples (multiplicatively scaled so EVERY ring stays a crisp heart — never a circle!)
         vec2 qMid = sp - uTilt * 0.11 + wobble;
@@ -1449,16 +1958,23 @@
         // Composite translucent crystal hearts over the silk aurora (soft filmic highlight rolloff)
         col += crystalAcc * (0.86 + uFlash * 0.28 + uCharge * 0.32);
 
-        // 6. Delicate Twinkling Celestial Starfield (multi-scale micro-stars)
+        // 6. Delicate Twinkling Celestial Starfield (multi-scale micro-stars; sharper 4-point diamond flares on special/major)
         vec2 sc1 = floor(uv * uRes * 0.052);
         vec2 sl1 = fract(uv * uRes * 0.052) - 0.5;
         float rnd1 = hash21(sc1);
-        if (rnd1 > 0.984) {
+        float starThresh = 0.984 - uTierMix.y * 0.008 - uTierMix.z * 0.010;
+        if (rnd1 > starThresh) {
           float tw = 0.3 + 0.7 * sin(uTime * (1.2 + fract(rnd1 * 17.3) * 2.0) + rnd1 * 62.8);
           float starDot = smoothstep(0.24, 0.0, length(sl1));
-          float starCross = exp(-abs(sl1.x) * 26.0) * exp(-abs(sl1.y) * 5.0) + exp(-abs(sl1.y) * 26.0) * exp(-abs(sl1.x) * 5.0);
-          vec3 starCol = mix(vec3(0.95, 0.90, 1.0), vec3(1.0, 0.88, 0.66), uAnniv);
-          col += starCol * (starDot * 0.7 + starCross * 0.55) * tw * mix(0.42, 0.85, uAnniv);
+          float crossSharp = mix(5.0, 3.1, clamp(uTierMix.y + uTierMix.z, 0.0, 1.0));
+          float starCross = exp(-abs(sl1.x) * 26.0) * exp(-abs(sl1.y) * crossSharp) + exp(-abs(sl1.y) * 26.0) * exp(-abs(sl1.x) * crossSharp);
+          vec3 starCol =
+            vec3(0.95, 0.90, 1.00) * baseW +
+            vec3(1.00, 0.90, 0.74) * uTierMix.x +
+            vec3(0.84, 0.96, 1.00) * uTierMix.y +
+            vec3(1.00, 0.86, 0.54) * uTierMix.z;
+          float starBoost = 0.42 + uTierMix.x * 0.25 + uTierMix.y * 0.52 + uTierMix.z * 0.62;
+          col += starCol * (starDot * 0.7 + starCross * (0.55 + (uTierMix.y + uTierMix.z) * 0.45)) * tw * starBoost;
         }
 
         // Expanding heart-shaped chromatic shockwaves
@@ -1466,8 +1982,12 @@
 
         // Luminous ethereal halo behind center card (dramatic 3D lift + warm supernova bloom on hold!)
         float centerHalo = exp(-dot(p, p) * (1.95 - uCharge * 0.55));
-        vec3 haloTint = mix(vec3(0.42, 0.20, 0.44), vec3(0.56, 0.34, 0.18), uAnniv);
-        col += haloTint * centerHalo * (0.34 + uFlash * 0.26 + uCharge * 0.58 + hb * 0.38);
+        vec3 haloTint =
+          vec3(0.42, 0.20, 0.44) * baseW +
+          vec3(0.56, 0.36, 0.22) * uTierMix.x +
+          vec3(0.20, 0.42, 0.68) * uTierMix.y +
+          vec3(0.68, 0.42, 0.14) * uTierMix.z;
+        col += haloTint * centerHalo * (0.34 + uFlash * 0.26 + uCharge * 0.58 + hb * 0.38 + uTierMix.z * 0.16);
 
         // Gentle cinematic framing vignette + subtle filmic highlight rolloff
         float vig = 1.0 - dot(p, p) * 0.14;
@@ -1512,7 +2032,7 @@
       uTime: gl.getUniformLocation(glProg, "uTime"),
       uTilt: gl.getUniformLocation(glProg, "uTilt"),
       uFlash: gl.getUniformLocation(glProg, "uFlash"),
-      uAnniv: gl.getUniformLocation(glProg, "uAnniv"),
+      uTierMix: gl.getUniformLocation(glProg, "uTierMix"),
       uCharge: gl.getUniformLocation(glProg, "uCharge"),
       uWaves: gl.getUniformLocation(glProg, "uWaves"),
     };
@@ -1539,14 +2059,14 @@
     waveIdx = (waveIdx + 1) % MAX_WAVES;
   }
 
-  function renderStudioGL(tiltX, tiltY, flashVal, annivVal, chargeVal) {
+  function renderStudioGL(tiltX, tiltY, flashVal, tm, chargeVal) {
     if (!gl || !glProg) return;
     gl.useProgram(glProg);
     gl.uniform2f(glUni.uRes, glCanvas.width, glCanvas.height);
     gl.uniform1f(glUni.uTime, simTime);
     gl.uniform2f(glUni.uTilt, tiltX, tiltY);
     gl.uniform1f(glUni.uFlash, flashVal);
-    gl.uniform1f(glUni.uAnniv, annivVal);
+    gl.uniform3f(glUni.uTierMix, tm.monthly, tm.special, tm.major);
     gl.uniform1f(glUni.uCharge, chargeVal);
 
     const flat = new Float32Array(MAX_WAVES * 4);
@@ -1596,16 +2116,67 @@
   }
 
   const DAY_GLINTS = ["#ffffff", "#f6d9eb", "#d8ecff"];
-  const ANNIV_GLINTS = ["#fff9eb", "#ffd896", "#ffffff"];
+  const MONTHLY_GLINTS = ["#fff9ee", "#ffdca6", "#ffd4e8", "#ffffff"];
+  const SPECIAL_GLINTS = ["#ffffff", "#a8e6ff", "#d4b8ff", "#ffcef0"];
+  const MAJOR_GLINTS = ["#fff8e2", "#ffd47e", "#f6b458", "#ffffff"];
 
-  // Restrained, ultra-fine specular dust (zero cheap confetti or cartoon shapes)
-  function spawnOpticalFlare() {}
+  const shootingStars = [];
+  let nextStarTime = 1.6;
+
+  function getGlintPalette() {
+    if (annivTier === "major") return MAJOR_GLINTS;
+    if (annivTier === "special") return SPECIAL_GLINTS;
+    if (annivTier === "monthly") return MONTHLY_GLINTS;
+    return DAY_GLINTS;
+  }
+
+  function drawStarCross(ctx, x, y, r, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(0.7, r * 0.24);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x - r * 3.1, y);
+    ctx.lineTo(x + r * 3.1, y);
+    ctx.moveTo(x, y - r * 3.1);
+    ctx.lineTo(x, y + r * 3.1);
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.68, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Restrained, ultra-fine specular sparks (zero cheap confetti or cartoon shapes)
+  function spawnOpticalFlare(x, y, power = 1) {
+    if (reducedMotion || (annivTier !== "special" && annivTier !== "major")) return;
+    const colors = getGlintPalette();
+    const count = annivTier === "major" ? 7 : 6;
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = (0.75 + Math.random() * 1.45) * (0.75 + power * 0.35);
+      glints.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.15,
+        size: 1.0 + Math.random() * 1.2,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.008,
+        color: colors[i % colors.length],
+        star: true,
+      });
+    }
+  }
   function spawnDragGlint() {}
 
   function spawnSupernovaBurst(x, y, power = 1) {
     if (reducedMotion) return;
-    const colors = isAnniversary ? ANNIV_GLINTS : DAY_GLINTS;
-    const count = Math.round(12 * (0.65 + power * 0.45));
+    const colors = getGlintPalette();
+    const base = annivTier === "major" ? 18 : (annivTier === "special" ? 16 : 12);
+    const count = Math.round(base * (0.65 + power * 0.45));
+    const useStars = annivTier === "special" || annivTier === "major";
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
       const spd = (1.1 + Math.random() * 2.4) * (0.7 + power * 0.4);
@@ -1613,29 +2184,51 @@
         x, y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd - 0.25,
-        size: 1.0 + Math.random() * 1.4,
+        size: 1.0 + Math.random() * 1.5,
         life: 1,
         decay: 0.011 + Math.random() * 0.008,
         color: colors[i % colors.length],
+        star: useStars && i % 2 === 0,
       });
     }
   }
 
-  function spawnAnniversaryShower() {
-    if (reducedMotion) return;
-    const count = window.innerWidth < 640 ? 14 : 20;
+  function spawnAnniversaryShower(tier = annivTier) {
+    if (reducedMotion || !tier) return;
+    const colors = getGlintPalette();
+    const isSmall = window.innerWidth < 640;
+    const count = tier === "major" ? (isSmall ? 20 : 28) : (tier === "special" ? (isSmall ? 18 : 24) : (isSmall ? 14 : 20));
+    const useStars = tier === "special" || tier === "major";
     for (let i = 0; i < count; i++) {
       glints.push({
         x: Math.random() * gW,
-        y: gH * (0.25 + Math.random() * 0.65),
+        y: gH * (0.2 + Math.random() * 0.7),
         vx: (Math.random() - 0.5) * 0.45,
-        vy: -0.45 - Math.random() * 0.9,
+        vy: -0.42 - Math.random() * 0.92,
         size: 1.0 + Math.random() * 1.5,
         life: 1,
-        decay: 0.007 + Math.random() * 0.006,
-        color: ANNIV_GLINTS[i % ANNIV_GLINTS.length],
+        decay: 0.0065 + Math.random() * 0.0055,
+        color: colors[i % colors.length],
+        star: useStars && i % 3 === 0,
       });
     }
+  }
+
+  function spawnShootingStar() {
+    const fromLeft = Math.random() > 0.45;
+    const startX = fromLeft ? gW * (0.05 + Math.random() * 0.45) : gW * (0.5 + Math.random() * 0.45);
+    const startY = gH * (0.06 + Math.random() * 0.34);
+    const ang = fromLeft ? (0.28 + Math.random() * 0.24) : (Math.PI - 0.28 - Math.random() * 0.24);
+    const spd = 7.5 + Math.random() * 4.5;
+    shootingStars.push({
+      x: startX,
+      y: startY,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      len: 46 + Math.random() * 44,
+      life: 1,
+      decay: 0.022 + Math.random() * 0.01,
+    });
   }
 
   function renderGlints(tiltX, tiltY, dt) {
@@ -1643,6 +2236,15 @@
     if (reducedMotion) return;
 
     const dt60 = dt * 60;
+    const dustColor =
+      annivTier === "major" ? "rgba(255, 224, 152, 0.92)" :
+      annivTier === "special" ? "rgba(208, 238, 255, 0.92)" :
+      annivTier === "monthly" ? "rgba(255, 228, 178, 0.9)" :
+      "rgba(255, 238, 248, 0.85)";
+    const dustAlphaScale =
+      annivTier === "major" ? 0.56 :
+      annivTier === "special" ? 0.52 :
+      annivTier === "monthly" ? 0.48 : 0.34;
 
     for (const m of dust) {
       m.x += m.vx * dt60;
@@ -1654,11 +2256,59 @@
       const px = m.x - tiltX * 16 * m.z;
       const py = m.y - tiltY * 12 * m.z;
       const tw = 0.22 + 0.48 * (0.5 + 0.5 * Math.sin(simTime * 1.15 + m.phase));
-      gCtx.globalAlpha = tw * (isAnniversary ? 0.52 : 0.34) * m.z;
-      gCtx.fillStyle = isAnniversary ? "rgba(255, 226, 172, 0.9)" : "rgba(255, 238, 248, 0.85)";
+      gCtx.globalAlpha = tw * dustAlphaScale * m.z;
+      gCtx.fillStyle = dustColor;
       gCtx.beginPath();
       gCtx.arc(px, py, m.r, 0, Math.PI * 2);
       gCtx.fill();
+    }
+
+    // Special Day Collector's Edition: 2 whisper-delicate sapphire-diamond star sparks orbiting gracefully around the card
+    if (annivTier === "special") {
+      const r = cardRig.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5;
+      const cy = r.top + r.height * 0.5;
+      const rx = r.width * 0.64;
+      const ry = r.height * 0.72;
+      for (let i = 0; i < 2; i++) {
+        const ang = simTime * (i === 0 ? 0.42 : -0.34) + i * Math.PI;
+        const ox = cx + Math.cos(ang) * rx - tiltX * 10;
+        const oy = cy + Math.sin(ang) * ry - tiltY * 8;
+        const pulse = 0.5 + 0.5 * Math.sin(simTime * 2.4 + i * 2.1);
+        drawStarCross(gCtx, ox, oy, 1.55 + pulse * 0.65, i === 0 ? "#a8e6ff" : "#dcc4ff", 0.36 + pulse * 0.34);
+      }
+    }
+
+    // Major Milestone Sovereign Edition: rare, silky 24K golden shooting stars across the velvet sky
+    if (annivTier === "major") {
+      if (simTime >= nextStarTime) {
+        spawnShootingStar();
+        nextStarTime = simTime + 3.4 + Math.random() * 2.8;
+      }
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx * dt60;
+        st.y += st.vy * dt60;
+        st.life -= st.decay * dt60;
+        if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
+        const mag = Math.hypot(st.vx, st.vy) || 1;
+        const tx = st.x - (st.vx / mag) * st.len * Math.min(1, st.life * 1.4);
+        const ty = st.y - (st.vy / mag) * st.len * Math.min(1, st.life * 1.4);
+        const a = Math.sin(Math.min(1, st.life) * Math.PI) * 0.72;
+        const grad = gCtx.createLinearGradient(st.x, st.y, tx, ty);
+        grad.addColorStop(0, `rgba(255, 248, 224, ${a.toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(255, 206, 120, ${(a * 0.58).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(255, 184, 96, 0)");
+        gCtx.save();
+        gCtx.strokeStyle = grad;
+        gCtx.lineWidth = 1.25;
+        gCtx.lineCap = "round";
+        gCtx.beginPath();
+        gCtx.moveTo(st.x, st.y);
+        gCtx.lineTo(tx, ty);
+        gCtx.stroke();
+        gCtx.restore();
+      }
     }
 
     for (let i = glints.length - 1; i >= 0; i--) {
@@ -1670,11 +2320,15 @@
       p.life -= p.decay * dt60;
       if (p.life <= 0) { glints.splice(i, 1); continue; }
       const alpha = Math.pow(p.life, 1.4);
-      gCtx.globalAlpha = alpha * 0.65;
-      gCtx.fillStyle = p.color;
-      gCtx.beginPath();
-      gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      gCtx.fill();
+      if (p.star) {
+        drawStarCross(gCtx, p.x, p.y, p.size, p.color, alpha * 0.74);
+      } else {
+        gCtx.globalAlpha = alpha * 0.65;
+        gCtx.fillStyle = p.color;
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        gCtx.fill();
+      }
     }
 
     gCtx.globalAlpha = 1;
@@ -1693,9 +2347,18 @@
   let annivChordPlayed = false;
   let lastDragNoteTs = 0;
 
-  // Lush concert-tuned Lydian Maj9 palettes (warm mid-register body + sparkling crystal top)
+  // Lush concert-tuned Lydian Maj9 palettes per tier
   const DAY_NOTES = [349.23, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51]; // F Lydian Maj9
-  const ANNIV_NOTES = [440.0, 554.37, 659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51, 1479.98, 1661.22]; // A Lydian Maj9
+  const MONTHLY_NOTES = [392.0, 493.88, 587.33, 659.25, 739.99, 880.0, 987.77, 1174.66, 1318.51, 1479.98]; // G Lydian Maj9
+  const SPECIAL_NOTES = [587.33, 739.99, 880.0, 987.77, 1108.73, 1318.51, 1479.98, 1760.0, 1975.53, 2217.46]; // D Lydian Crystal Bell
+  const MAJOR_NOTES = [440.0, 554.37, 659.25, 739.99, 830.61, 987.77, 1108.73, 1318.51, 1479.98, 1661.22]; // A Lydian Grand Harp
+
+  function getActiveScale() {
+    if (annivTier === "major") return MAJOR_NOTES;
+    if (annivTier === "special") return SPECIAL_NOTES;
+    if (annivTier === "monthly") return MONTHLY_NOTES;
+    return DAY_NOTES;
+  }
 
   function buildStudioBuffers(ctx) {
     const sr = ctx.sampleRate;
@@ -1962,26 +2625,70 @@
   }
 
   function playCrystalTap(nx, ny = 0) {
-    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const scale = getActiveScale();
     const norm = clamp((nx + 1) * 0.5, 0, 0.999);
     const idx = Math.floor(norm * scale.length);
     const baseFreq = scale[idx];
-    const bright = map(-ny, -1, 1, 0.78, 1.18);
+    const bright = map(-ny, -1, 1, 0.78, 1.18) * (annivTier === "special" ? 1.12 : 1.0);
     const pan = clamp(nx * 0.58, -0.65, 0.65);
 
-    // Regal Golden Harp Swell on first gesture in Anniversary Mode
-    if (isAnniversary && !annivChordPlayed) {
+    // Tier-specific signature celebration chord on first gesture on anniversary days
+    if (annivTier && !annivChordPlayed) {
       annivChordPlayed = true;
-      const chord = [scale[0], scale[2], scale[4], scale[5], scale[7], scale[9]];
+      if (annivTier === "major") {
+        // Grand Royal Cathedral Harp + grounding velvet bass root
+        playCrystalVoice({
+          freq: scale[0] * 0.5,
+          delay: 0,
+          gain: 0.072,
+          decay: 2.7,
+          pan: 0,
+          bright: 0.75,
+          dryMix: 0.65,
+          wetMix: 0.92,
+          tactile: false,
+        });
+        const chord = [scale[0], scale[2], scale[4], scale[5], scale[6], scale[7], scale[9]];
+        chord.forEach((f, i) => {
+          playCrystalVoice({
+            freq: f,
+            delay: 0.03 + i * 0.062,
+            gain: 0.058 - i * 0.004,
+            decay: 2.3 + i * 0.14,
+            pan: map(i, 0, chord.length - 1, -0.68, 0.68),
+            bright: 1.06 + i * 0.04,
+            wetMix: 0.95,
+          });
+        });
+        return;
+      }
+      if (annivTier === "special") {
+        // Shimmering 6-note prismatic diamond-celesta cascade
+        const chord = [scale[0], scale[2], scale[4], scale[6], scale[7], scale[9]];
+        chord.forEach((f, i) => {
+          playCrystalVoice({
+            freq: f,
+            delay: i * 0.052,
+            gain: 0.048 - i * 0.003,
+            decay: 1.9 + i * 0.12,
+            pan: map(i, 0, chord.length - 1, -0.62, 0.62),
+            bright: 1.18,
+            wetMix: 0.94,
+          });
+        });
+        return;
+      }
+      // Monthly: delicate 4-note ascending silk-celesta blessing
+      const chord = [scale[0], scale[2], scale[4], scale[7]];
       chord.forEach((f, i) => {
         playCrystalVoice({
           freq: f,
           delay: i * 0.068,
-          gain: 0.056 - i * 0.004,
-          decay: 2.1 + i * 0.14,
-          pan: map(i, 0, chord.length - 1, -0.55, 0.55),
-          bright: 1.05,
-          wetMix: 0.92,
+          gain: 0.054 - i * 0.005,
+          decay: 1.85 + i * 0.14,
+          pan: map(i, 0, chord.length - 1, -0.45, 0.45),
+          bright: 1.0,
+          wetMix: 0.9,
         });
       });
       return;
@@ -2022,7 +2729,7 @@
     if (now - lastDragNoteTs < 140) return;
     lastDragNoteTs = now;
 
-    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const scale = getActiveScale();
     const hiStart = 4;
     const idx = hiStart + Math.floor(clamp((nx + 1) * 0.5, 0, 0.999) * (scale.length - hiStart));
     playCrystalVoice({
@@ -2039,7 +2746,7 @@
   }
 
   function playFlipChime(direction = 1) {
-    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const scale = getActiveScale();
     playSilkWhoosh(direction, 0.34, 0.044, 340, 1520);
     const seq = direction > 0 ? [scale[1], scale[4], scale[6]] : [scale[6], scale[4], scale[2]];
     seq.forEach((f, i) => {
@@ -2079,7 +2786,7 @@
         o.stop(t0 + dt + 0.25);
       }
 
-      const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+      const scale = getActiveScale();
       playCrystalVoice({
         freq: scale[0],
         delay: 0.01,
@@ -2101,7 +2808,7 @@
 
     if (charge > 0.03 && !chargePad) {
       try {
-        const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+        const scale = getActiveScale();
         const padGain = audioCtx.createGain();
         padGain.gain.setValueAtTime(0.0001, now);
 
@@ -2151,7 +2858,7 @@
 
   // Wide-Stereo Cascading Crystal-Harp Supernova Arpeggio + Velvet Air Bloom
   function playSupernovaChord(power = 1) {
-    const scale = isAnniversary ? ANNIV_NOTES : DAY_NOTES;
+    const scale = getActiveScale();
     playSilkWhoosh(1, 0.58, 0.048 * (0.7 + power * 0.4), 520, 2600);
 
     // Warm grounding velvet bass root (octave below)
@@ -2192,29 +2899,91 @@
   const cardRig = document.getElementById("card-rig");
   const card = document.getElementById("card");
   const apertureSlit = document.getElementById("aperture-slit");
+  const apertureSlitV = document.getElementById("aperture-slit-v");
 
-  /* Live counter + Anniversary Mode Easter Egg (Iceland time = Atlantic/Reykjavik = UTC+0 year-round) */
+  /* Live counter + 3-Tier Couture Anniversary System (Iceland time = Atlantic/Reykjavik = UTC+0 year-round) */
   const SINCE_MS = Date.UTC(2026, 7, 18, 14, 0, 0);
   const elD = document.getElementById("t-d");
   const elH = document.getElementById("t-h");
   const elM = document.getElementById("t-m");
   const elS = document.getElementById("t-s");
   const annivLabelEl = document.getElementById("anniv-label");
+  const annivWmFront = document.getElementById("anniv-wm-front");
+  const annivWmBack = document.getElementById("anniv-wm-back");
+  const backSerialEl = document.getElementById("back-serial");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   let lastSec = -1;
   let isAnniversary = false;
-  let annivMix = 0;
+  let annivTier = null; // null | "monthly" | "special" | "major"
+  const tierMix = { monthly: 0, special: 0, major: 0 };
 
+  const SPECIAL_DAYS = new Set([111, 222, 333, 444, 555, 777, 888, 999, 1111, 2222, 365, 520]);
   const annivPreviewParam = new URLSearchParams(window.location.search).get("anniversary");
 
-  function getAnniversaryLabel(nowMs, days) {
-    // Secret preview override: ?anniversary=1, ?anniversary=150d, ?anniversary=6m, ?anniversary=1y
+  function toRoman(num) {
+    const mapR = [
+      [100, "C"], [90, "XC"], [50, "L"], [40, "XL"],
+      [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
+    ];
+    let n = Math.max(1, Math.min(399, Math.floor(num)));
+    let out = "";
+    for (const [val, sym] of mapR) {
+      while (n >= val) { out += sym; n -= val; }
+    }
+    return out;
+  }
+
+  function makeMonthlyInfo(months) {
+    if (months >= 6 && months % 6 === 0) {
+      if (months % 12 === 0) return makeYearlyInfo(months / 12);
+      const halfLabel = months === 6 ? "HALF YEAR" : `${months}M EDITION`;
+      return {
+        tier: "major",
+        label: `${months} Months`,
+        watermark: toRoman(months),
+        serial: `${halfLabel} · 1/1`,
+      };
+    }
+    return {
+      tier: "monthly",
+      label: `${months} ${months === 1 ? "Month" : "Months"}`,
+      watermark: toRoman(months),
+      serial: `NO. ${String(months).padStart(2, "0")} · 1/1`,
+    };
+  }
+
+  function makeYearlyInfo(yrs) {
+    return {
+      tier: "major",
+      label: `${yrs} ${yrs === 1 ? "Year" : "Years"}`,
+      watermark: toRoman(yrs),
+      serial: `YEAR ${toRoman(yrs)} · 1/1`,
+    };
+  }
+
+  function makeSpecialDayInfo(days) {
+    return {
+      tier: "special",
+      label: `${days} Days`,
+      watermark: String(days),
+      serial: `DAY ${days} · 1/1`,
+    };
+  }
+
+  function getAnniversaryInfo(nowMs, days) {
+    // Secret preview overrides:
+    // Monthly: ?anniversary=4m, ?anniversary=5m, ?anniversary=monthly
+    // Special: ?anniversary=150d, ?anniversary=200d, ?anniversary=222d, ?anniversary=520d, ?anniversary=special
+    // Major:   ?anniversary=6m, ?anniversary=1y, ?anniversary=2y, ?anniversary=major, ?anniversary=1
     if (annivPreviewParam && annivPreviewParam !== "0" && annivPreviewParam !== "false") {
       const p = annivPreviewParam.trim().toLowerCase();
-      if (/^\d+y$/.test(p)) { const n = Number(p.slice(0, -1)); return `${n} ${n === 1 ? "Year" : "Years"}`; }
-      if (/^\d+m$/.test(p)) { const n = Number(p.slice(0, -1)); return `${n} ${n === 1 ? "Month" : "Months"}`; }
-      if (/^\d+d$/.test(p)) { return `${Number(p.slice(0, -1))} Days`; }
-      return "Anniversary";
+      if (p === "monthly") return makeMonthlyInfo(4);
+      if (p === "special") return makeSpecialDayInfo(222);
+      if (p === "major" || p === "1" || p === "true") return makeYearlyInfo(1);
+      if (/^\d+y$/.test(p)) return makeYearlyInfo(Math.max(1, Number(p.slice(0, -1))));
+      if (/^\d+m$/.test(p)) return makeMonthlyInfo(Math.max(1, Number(p.slice(0, -1))));
+      if (/^\d+d$/.test(p)) return makeSpecialDayInfo(Math.max(1, Number(p.slice(0, -1))));
+      return makeYearlyInfo(1);
     }
 
     if (nowMs < SINCE_MS) return null;
@@ -2223,39 +2992,64 @@
     const utcM = d.getUTCMonth(); // 7 = August
     const utcDay = d.getUTCDate();
 
-    // Yearly anniversary (August 18 in Iceland time)
+    // 1. Major Yearly Anniversary (August 18 in Iceland time)
     if (utcM === 7 && utcDay === 18 && utcY > 2026) {
-      const yrs = utcY - 2026;
-      return `${yrs} ${yrs === 1 ? "Year" : "Years"}`;
+      return makeYearlyInfo(utcY - 2026);
     }
 
-    // Monthly anniversary (18th of every month in Iceland time)
+    // 2. Major Half-Year Anniversary (6 Months, 18 Months, ...)
     const months = (utcY - 2026) * 12 + (utcM - 7);
-    if (utcDay === 18 && months >= 1) {
-      return `${months} ${months === 1 ? "Month" : "Months"}`;
+    if (utcDay === 18 && months >= 6 && months % 6 === 0) {
+      return makeMonthlyInfo(months);
     }
 
-    // Milestone day anniversaries: 50, 100, 150, 200, 250, 300, 350, 400, ...
-    if (days > 0 && days % 50 === 0) {
-      return `${days} Days`;
+    // 3. Special Number Day Milestones (multiples of 50, angel/repdigit days 111/222/333/..., 365, 520)
+    if (days > 0 && (days % 50 === 0 || SPECIAL_DAYS.has(days))) {
+      return makeSpecialDayInfo(days);
+    }
+
+    // 4. Monthly Anniversaries (18th of every other month: 1m, 2m, 3m, 4m, 5m, 7m, ...)
+    if (utcDay === 18 && months >= 1) {
+      return makeMonthlyInfo(months);
     }
 
     return null;
   }
 
   function syncAnniversary(nowMs, days, celebrateOnEnter = false) {
-    const label = getAnniversaryLabel(nowMs, days);
-    const active = Boolean(label);
-    if (active) {
-      annivLabelEl.textContent = label;
+    const info = getAnniversaryInfo(nowMs, days);
+    const active = Boolean(info);
+    const nextTier = info ? info.tier : null;
+
+    if (info) {
+      annivLabelEl.textContent = info.label;
+      if (annivWmFront) annivWmFront.textContent = info.watermark;
+      if (annivWmBack) annivWmBack.textContent = info.watermark;
+      if (backSerialEl) backSerialEl.textContent = info.serial;
+    } else {
+      if (annivWmFront) annivWmFront.textContent = "";
+      if (annivWmBack) annivWmBack.textContent = "";
+      if (backSerialEl) backSerialEl.textContent = "1/1";
     }
-    if (active !== isAnniversary) {
+
+    if (active !== isAnniversary || nextTier !== annivTier) {
       isAnniversary = active;
+      annivTier = nextTier;
       document.body.classList.toggle("is-anniversary", active);
-      if (themeMeta) themeMeta.setAttribute("content", active ? "#120911" : "#120b15");
+      document.body.classList.toggle("anniv-monthly", nextTier === "monthly");
+      document.body.classList.toggle("anniv-special", nextTier === "special");
+      document.body.classList.toggle("anniv-major", nextTier === "major");
+
+      const themeHex =
+        nextTier === "major" ? "#090509" :
+        nextTier === "special" ? "#070b18" :
+        nextTier === "monthly" ? "#130a12" : "#120b15";
+      if (themeMeta) themeMeta.setAttribute("content", themeHex);
+
       if (active && celebrateOnEnter) {
-        spawnAnniversaryShower();
-        const r = card.getBoundingClientRect();
+        annivChordPlayed = false;
+        spawnAnniversaryShower(nextTier);
+        const r = cardRig.getBoundingClientRect();
         triggerTapGlare(0.75, -0.45, {
           duration: 1.5,
           strength: 1.0,
@@ -2284,7 +3078,9 @@
     syncAnniversary(nowMs, days, hadPrev);
   }
   updateTimer();
-  annivMix = isAnniversary ? 1 : 0;
+  tierMix.monthly = annivTier === "monthly" ? 1 : 0;
+  tierMix.special = annivTier === "special" ? 1 : 0;
+  tierMix.major = annivTier === "major" ? 1 : 0;
 
   const MAX_TILT = 11.2;
   let hidden = false;
@@ -2491,7 +3287,7 @@
         triggerTapGlare(nx, ny, {
           clientX: e.clientX,
           clientY: e.clientY,
-          flare: false,
+          flare: annivTier === "special" || annivTier === "major",
           haptic: true,
           sound: true,
         });
@@ -2764,9 +3560,11 @@
     rig.setProperty("--charge", chargeVal.toFixed(3));
     rig.setProperty("--hb", hbPulse.toFixed(3));
 
-    const annivTarget = isAnniversary ? 1 : 0;
-    annivMix += (annivTarget - annivMix) * (1 - Math.exp(-3.2 * dt));
-    renderStudioGL(x, y, tapFlash, annivMix, chargeVal);
+    const mixRate = 1 - Math.exp(-3.2 * dt);
+    tierMix.monthly += ((annivTier === "monthly" ? 1 : 0) - tierMix.monthly) * mixRate;
+    tierMix.special += ((annivTier === "special" ? 1 : 0) - tierMix.special) * mixRate;
+    tierMix.major += ((annivTier === "major" ? 1 : 0) - tierMix.major) * mixRate;
+    renderStudioGL(x, y, tapFlash, tierMix, chargeVal);
     renderGlints(x, y, dt);
   }
 
@@ -2784,24 +3582,56 @@
     seedDust();
   });
 
+  // Major Milestones begin with a poised 360deg ceremonial unveiling spin into 0deg
+  if (annivTier === "major" && !reducedMotion) {
+    flipAngle = -360;
+    flipTargetDeg = 0;
+  }
+
   requestAnimationFrame(render);
 
   requestAnimationFrame(() => {
     apertureSlit.classList.add("play");
+    if (apertureSlitV && (annivTier === "special" || annivTier === "major")) {
+      apertureSlitV.classList.add("play");
+    }
     cardRig.classList.add("entered");
 
     if (!reducedMotion) {
       setTimeout(() => {
-        const r = card.getBoundingClientRect();
+        const r = cardRig.getBoundingClientRect();
+        const cx = r.left + r.width * 0.56;
+        const cy = r.top + r.height * 0.44;
         triggerTapGlare(0.78, -0.46, {
-          duration: 1.5,
-          strength: isAnniversary ? 1.0 : 0.85,
-          clientX: r.left + r.width * 0.56,
-          clientY: r.top + r.height * 0.44,
+          duration: annivTier === "major" ? 1.75 : 1.5,
+          strength: isAnniversary ? 1.05 : 0.85,
+          clientX: cx,
+          clientY: cy,
           flare: isAnniversary,
         });
-        if (isAnniversary) spawnAnniversaryShower();
-      }, 480);
+        if (isAnniversary) spawnAnniversaryShower(annivTier);
+
+        // Special Days: second opposite-angle prismatic sweep to illuminate the hidden foil numeral
+        if (annivTier === "special") {
+          setTimeout(() => {
+            triggerTapGlare(-0.74, 0.36, {
+              duration: 1.4,
+              strength: 0.92,
+              clientX: r.left + r.width * 0.44,
+              clientY: r.top + r.height * 0.54,
+              flare: true,
+            });
+          }, 950);
+        }
+
+        // Major Milestones: extra golden shockwave & initial shooting star on ceremonial settle
+        if (annivTier === "major") {
+          setTimeout(() => {
+            pushWave(r.left + r.width * 0.5, r.top + r.height * 0.5, 1.2);
+            spawnShootingStar();
+          }, 720);
+        }
+      }, annivTier === "major" ? 640 : 480);
     }
   });
 })();
