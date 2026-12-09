@@ -1104,6 +1104,15 @@
       radial-gradient(ellipse 90% 80% at 14% 12% var(--in-oklab), rgba(255, 251, 240, 0.92) 0%, transparent 60%),
       radial-gradient(ellipse 75% 70% at 88% 88% var(--in-oklab), rgba(246, 180, 202, 0.44) 0%, transparent 64%),
       linear-gradient(138deg var(--in-oklab), #fff9ee 0%, #f5dec0 38%, #e9c39c 72%, #e6bca8 100%);
+    box-shadow: inset 0 0 22px rgba(146, 94, 52, 0.14);
+  }
+
+  /* Tactile 3D-lit woven champagne silk-vellum cotton-rag grain (Cartier / Hermès invitation feel) */
+  body.anniv-monthly .layer-grain {
+    opacity: 0.44;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.58 0.24' numOctaves='3' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='1.7' lighting-color='%23fff8ea'%3E%3CfeDistantLight azimuth='52' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23s)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
   }
 
   body.anniv-monthly .layer-hearts {
@@ -1187,6 +1196,14 @@
       linear-gradient(138deg var(--in-oklab), #f7fbff 0%, #e4effb 36%, #d9e4f7 70%, #e5ddf7 100%);
   }
 
+  /* Directional anisotropic brushed platinum-titanium micro-grain */
+  body.anniv-special .layer-grain {
+    opacity: 0.46;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.92' numOctaves='3' seed='19' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='1.95' lighting-color='%23edf7ff'%3E%3CfeDistantLight azimuth='30' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='110' filter='url(%23t)'/%3E%3C/svg%3E");
+    background-size: 220px 110px;
+  }
+
   body.anniv-special .layer-prism {
     filter: saturate(1.62) contrast(1.36);
     opacity: calc(0.24 + var(--off, 0) * 0.54 + var(--tap-flash, 0) * 0.46 + var(--charge, 0) * 0.44);
@@ -1238,6 +1255,10 @@
 
   body.anniv-special .anniv-watermark__text {
     background-image: linear-gradient(118deg, rgba(48, 86, 178, 0.34) 0%, rgba(255, 255, 255, 0.96) calc(var(--gx, 50%)), rgba(112, 78, 194, 0.34) 100%);
+    /* Subtle 1-2px optical RGB chromatic hologram split revealed strictly on tilt */
+    filter:
+      drop-shadow(calc(var(--etch-x, 0px) * -1.45) 0 0 rgba(72, 208, 255, 0.42))
+      drop-shadow(calc(var(--etch-x, 0px) * 1.45) 0 0 rgba(192, 126, 255, 0.42));
   }
 
   /* ---------- TIER 3: MAJOR MILESTONES ("Haute-Maison Noir Calfskin Leather & 24K Hot-Stamped Gold" — 6 Months, 1 Year, 2 Years...) ---------- */
@@ -1833,17 +1854,35 @@
           vec3(1.00, 0.78, 0.38) * uTierMix.z;
         col += rayCol * rayMask * (0.18 + uFlash * 0.20 + uCharge * 0.44 + hb * 0.32 + uTierMix.x * 0.05 + uTierMix.y * 0.09 + uTierMix.z * 0.16);
 
-        // Sovereign Celestial Solar Eclipse Corona (Major), 3D Sapphire Astrolabe (Special), & Iceland Aurora Curtains (Monthly)
-        // TIER 1 — MONTHLY: Flowing Iceland Northern Lights Aurora Curtains + Rising Dreamy Heart Bokeh
+        // Sovereign Celestial Orrery Vault (Major), 3D Sapphire Astrolabe & Ice Halo (Special), & Icelandic Vertical Aurora (Monthly)
+        // TIER 1 — MONTHLY: Shimmering Icelandic Vertical Northern Lights Curtains + Moonlit Halo + Rising Pearl Bokeh
         if (uTierMix.x > 0.01) {
           vec2 qa = sp - uTilt * 0.06;
-          float cur1 = sin(qa.x * 3.1 + uTime * 0.36 + sin(qa.y * 1.9 - uTime * 0.22) * 0.85);
-          float cur2 = cos(qa.x * 4.8 - uTime * 0.28 + sin(qa.y * 2.4 + uTime * 0.18) * 0.7);
-          float ribbon = pow(max(0.0001, 0.52 + 0.48 * cur1), 2.8) * exp(-sq1((qa.y - 0.14 * sin(qa.x * 2.2 + uTime * 0.24)) * 1.55));
-          float ribbon2 = pow(max(0.0001, 0.5 + 0.5 * cur2), 3.4) * exp(-sq1((qa.y + 0.24 - 0.12 * cos(qa.x * 2.6 - uTime * 0.2)) * 1.9));
-          vec3 aurCol1 = mix(vec3(1.00, 0.78, 0.56), vec3(0.98, 0.66, 0.82), 0.5 + 0.5 * sin(qa.x * 2.2 + uTime * 0.2));
-          vec3 aurCol2 = mix(vec3(1.00, 0.90, 0.72), vec3(0.84, 0.62, 0.96), 0.5 + 0.5 * cos(qa.x * 1.8 - uTime * 0.16));
-          col += (aurCol1 * ribbon * 0.34 + aurCol2 * ribbon2 * 0.22) * uTierMix.x * (1.0 + uFlash * 0.35);
+          float surge = 1.0 + uFlash * 0.55 + waveExcite * 0.45;
+
+          // True vertical undulating aurora light pillars rising out of two sweeping silk curtain spines
+          float spine1 = 0.06 + 0.16 * sin(qa.x * 2.1 + uTime * 0.24) + 0.06 * cos(qa.x * 4.3 - uTime * 0.19);
+          float dy1 = qa.y - spine1;
+          float vertFade1 = smoothstep(-0.22, 0.08, dy1) * exp(-max(0.0, dy1) * 2.45);
+          float rays1 = pow(max(0.0001, 0.5 + 0.5 * sin(qa.x * 11.5 + sin(qa.y * 1.8 - uTime * 0.25) * 1.1 + uTime * 0.42)), 2.2);
+          float curtain1 = vertFade1 * (0.42 + 0.58 * rays1);
+
+          float spine2 = -0.26 + 0.13 * cos(qa.x * 2.5 - uTime * 0.21) + 0.05 * sin(qa.x * 5.0 + uTime * 0.16);
+          float dy2 = qa.y - spine2;
+          float vertFade2 = smoothstep(-0.18, 0.06, dy2) * exp(-max(0.0, dy2) * 3.1);
+          float rays2 = pow(max(0.0001, 0.5 + 0.5 * cos(qa.x * 14.0 - uTime * 0.36 + sin(qa.y * 2.1) * 0.8)), 2.6);
+          float curtain2 = vertFade2 * (0.38 + 0.62 * rays2);
+
+          vec3 aurCol1 = mix(vec3(1.00, 0.80, 0.58), vec3(0.98, 0.66, 0.84), smoothstep(-0.08, 0.55, dy1));
+          vec3 aurCol2 = mix(vec3(1.00, 0.90, 0.72), vec3(0.82, 0.60, 0.96), smoothstep(-0.06, 0.45, dy2));
+          col += (aurCol1 * curtain1 * 0.34 + aurCol2 * curtain2 * 0.22) * uTierMix.x * surge;
+
+          // Soft moonlit pearl-ivory halo bloom in the upper corner shifting gently in 3D parallax
+          vec2 moonPos = vec2(0.68, 0.44) + uTilt * 0.055;
+          float mDist = length(sp - moonPos);
+          float moonGlow = exp(-mDist * mDist * 6.5) * 0.22 + exp(-mDist * 2.8) * 0.09;
+          float moonRing = exp(-sq1((mDist - 0.30) * 34.0)) * 0.14;
+          col += vec3(1.00, 0.93, 0.82) * (moonGlow + moonRing) * uTierMix.x;
 
           // Gently rising warm pearl-rose bokeh orbs drifting upward across the aurora sky
           for (int mb = 0; mb < 6; mb++) {
@@ -1858,7 +1897,7 @@
           }
         }
 
-        // TIER 2 — SPECIAL DAYS: 3D Tilted Sapphire-Diamond Astrolabe Rings + Orbiting Diamond Nodes + Prismatic Beams
+        // TIER 2 — SPECIAL DAYS: 3D Tilted Sapphire-Diamond Astrolabe Rings + 22deg Ice-Crystal Prism Halo + Sundogs
         if (uTierMix.y > 0.01) {
           vec2 qp = sp - uTilt * 0.12;
           for (int r = 0; r < 3; r++) {
@@ -1883,9 +1922,20 @@
             float nCross = exp(-abs(nd.x) * 44.0) * exp(-abs(nd.y) * 14.0) + exp(-abs(nd.y) * 44.0) * exp(-abs(nd.x) * 14.0);
             col += vec3(0.92, 0.97, 1.0) * (nDot * 0.95 + nCross * 0.52) * uTierMix.y;
           }
+
+          // Prismatic 22-degree Ice-Crystal Halo & opposing diamond sundog parhelia flares
+          float qLen = length(qp);
+          float haloRad = 0.72 + 0.015 * sin(uTime * 0.6);
+          float hR = exp(-sq1((qLen - (haloRad - 0.014)) * 32.0));
+          float hG = exp(-sq1((qLen - haloRad) * 32.0));
+          float hB = exp(-sq1((qLen - (haloRad + 0.014)) * 32.0));
+          float parhelia = pow(max(0.0001, abs(qp.x) / (qLen + 0.0001)), 4.0);
+          vec3 iceHalo = vec3(hR * 0.95, hG * 0.92, hB * 1.12) * (0.12 + parhelia * 0.26);
+          col += iceHalo * uTierMix.y * (1.0 + uFlash * 0.48 + length(uTilt) * 0.35);
+
           // Subtle diagonal diamond-caustic light shafts across the midnight sapphire sky
           float diag = qp.x * 0.72 + qp.y * 0.68;
-          float beam = pow(max(0.0001, 0.5 + 0.5 * sin(diag * 7.5 - uTime * 0.42 + uTilt.x * 1.8)), 6.0) * exp(-length(qp) * 1.1);
+          float beam = pow(max(0.0001, 0.5 + 0.5 * sin(diag * 7.5 - uTime * 0.42 + uTilt.x * 1.8)), 6.0) * exp(-qLen * 1.1);
           col += vec3(0.58, 0.86, 1.0) * beam * 0.16 * uTierMix.y;
         }
 
@@ -2273,13 +2323,14 @@
     glints.push({
       x: x + (Math.random() - 0.5) * 6,
       y: y + (Math.random() - 0.5) * 6,
-      vx: (Math.random() - 0.5) * 0.38,
-      vy: -0.22 - Math.random() * 0.35,
+      vx: (Math.random() - 0.5) * 0.34,
+      vy: -0.18 - Math.random() * 0.3,
       size: 0.9 + Math.random() * 0.85,
       life: 1,
-      decay: 0.022 + Math.random() * 0.01,
+      decay: 0.017 + Math.random() * 0.008,
       color: colors[Math.floor(Math.random() * colors.length)],
       star: true,
+      constellation: true,
     });
   }
 
@@ -2431,6 +2482,35 @@
       p.vy = p.vy * 0.955 - 0.006;
       p.life -= p.decay * dt60;
       if (p.life <= 0) { glints.splice(i, 1); continue; }
+    }
+
+    // Special Days: whisper-thin sapphire-white constellation threads linking nearby trail stars
+    if (annivTier === "special") {
+      gCtx.save();
+      gCtx.lineWidth = 0.65;
+      gCtx.lineCap = "round";
+      for (let i = 0; i < glints.length; i++) {
+        const a = glints[i];
+        if (!a.constellation) continue;
+        for (let j = i + 1; j < glints.length; j++) {
+          const b = glints[j];
+          if (!b.constellation) continue;
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 105 && dist > 10) {
+            const linkAlpha = (1 - dist / 105) * Math.min(a.life, b.life) * 0.34;
+            gCtx.strokeStyle = `rgba(196, 234, 255, ${linkAlpha.toFixed(3)})`;
+            gCtx.beginPath();
+            gCtx.moveTo(a.x, a.y);
+            gCtx.lineTo(b.x, b.y);
+            gCtx.stroke();
+          }
+        }
+      }
+      gCtx.restore();
+    }
+
+    for (let i = 0; i < glints.length; i++) {
+      const p = glints[i];
       const alpha = Math.pow(p.life, 1.4);
       if (p.star) {
         drawStarCross(gCtx, p.x, p.y, p.size, p.color, alpha * 0.74);
@@ -2832,6 +2912,33 @@
       wetMix: 0.95,
       tactile: false,
     });
+
+    // Angel / Iconic Day Numbers (111, 222, 333, 520, ...): delicate twin crystal-bell harmonic echo
+    if (annivIsAngel) {
+      const echoIdx = Math.min(scale.length - 1, idx + 4);
+      playCrystalVoice({
+        freq: scale[echoIdx],
+        delay: 0.115,
+        gain: 0.017,
+        decay: 1.45,
+        pan: clamp(pan * 0.75, -0.75, 0.75),
+        bright: bright * 1.15,
+        dryMix: 0.28,
+        wetMix: 0.96,
+        tactile: false,
+      });
+      playCrystalVoice({
+        freq: scale[sympIdx],
+        delay: 0.22,
+        gain: 0.012,
+        decay: 1.65,
+        pan: clamp(-pan * 0.75, -0.75, 0.75),
+        bright: bright * 1.05,
+        dryMix: 0.2,
+        wetMix: 0.98,
+        tactile: false,
+      });
+    }
   }
 
   // Whisper-delicate crystal-dust harp notes while dragging across the holographic foil
@@ -3027,9 +3134,11 @@
   let lastSec = -1;
   let isAnniversary = false;
   let annivTier = null; // null | "monthly" | "special" | "major"
+  let annivIsAngel = false;
   const tierMix = { monthly: 0, special: 0, major: 0 };
 
-  const SPECIAL_DAYS = new Set([111, 222, 333, 444, 555, 777, 888, 999, 1111, 2222, 365, 520, 730]);
+  const ANGEL_DAYS = new Set([111, 222, 333, 444, 555, 777, 888, 999, 1111, 2222, 520]);
+  const SPECIAL_DAYS = new Set([...ANGEL_DAYS, 365, 730]);
   const annivPreviewParam = new URLSearchParams(window.location.search).get("anniversary");
 
   function toRoman(num) {
@@ -3079,6 +3188,7 @@
       label: `${days} Days`,
       watermark: String(days),
       serial: `DAY ${days} · 1/1`,
+      angel: ANGEL_DAYS.has(days),
     };
   }
 
@@ -3132,6 +3242,7 @@
     const info = getAnniversaryInfo(nowMs, days);
     const active = Boolean(info);
     const nextTier = info ? info.tier : null;
+    annivIsAngel = Boolean(info && info.angel);
 
     if (info) {
       annivLabelEl.textContent = info.label;
