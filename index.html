@@ -1838,6 +1838,7 @@
   let gl = null;
   let glProg = null;
   let glUni = null;
+  let glHoist = false;
 
   const MAX_WAVES = 4;
   const waves = Array.from({ length: MAX_WAVES }, () => ({ x: 0.5, y: 0.5, t: -99, amp: 0 }));
@@ -1878,6 +1879,13 @@
       uniform vec3 uTierMix;
       uniform float uCharge;
       uniform vec4 uWaves[4];
+      #ifdef STUDIO_HOIST
+      // (perf) Pixel-invariant per-frame values, computed once per frame in JS (computeStudioHoist)
+      uniform vec4 uEcho[4];      // rgb = echo colour * fade, a = ring scale
+      uniform vec4 uBokeh[8];     // xy = centre, zw = direction
+      uniform vec3 uBokehCol[8];
+      uniform vec4 uHearts[24];   // 0-5 inner crown, 6-13 outer ring, 14-23 framing ring; xy = centre, zw = direction
+      #endif
 
       mat2 rot(float a) {
         float c = cos(a), s = sin(a);
@@ -1906,13 +1914,15 @@
 
       // Multi-tier opalescent crystal-nebula palette:
       // Day: Velvet Rose-Opal-Aqua | Monthly: Champagne-Rose | Special: Sapphire-Diamond-Prism | Major: 24K Molten Rose-Gold
+      // (perf) palettes whose tier weight is exactly 0 are skipped: same result, a quarter of the cos() work on normal days
       vec3 spectrum(float t) {
-        vec3 dayC = vec3(0.76, 0.62, 0.90) + vec3(0.28, 0.24, 0.24) * cos(6.28318 * (t + vec3(0.02, 0.30, 0.58)));
-        vec3 monC = vec3(0.95, 0.76, 0.58) + vec3(0.18, 0.16, 0.20) * cos(6.28318 * (t + vec3(0.00, 0.16, 0.38)));
-        vec3 spcC = vec3(0.66, 0.84, 1.00) + vec3(0.32, 0.24, 0.28) * cos(6.28318 * (t + vec3(0.54, 0.22, 0.04)));
-        vec3 majC = vec3(0.99, 0.76, 0.40) + vec3(0.18, 0.16, 0.18) * cos(6.28318 * (t + vec3(0.00, 0.10, 0.28)));
         float baseW = max(0.0, 1.0 - (uTierMix.x + uTierMix.y + uTierMix.z));
-        return dayC * baseW + monC * uTierMix.x + spcC * uTierMix.y + majC * uTierMix.z;
+        vec3 c = vec3(0.0);
+        if (baseW > 0.0) c += (vec3(0.76, 0.62, 0.90) + vec3(0.28, 0.24, 0.24) * cos(6.28318 * (t + vec3(0.02, 0.30, 0.58)))) * baseW;
+        if (uTierMix.x > 0.0) c += (vec3(0.95, 0.76, 0.58) + vec3(0.18, 0.16, 0.20) * cos(6.28318 * (t + vec3(0.00, 0.16, 0.38)))) * uTierMix.x;
+        if (uTierMix.y > 0.0) c += (vec3(0.66, 0.84, 1.00) + vec3(0.32, 0.24, 0.28) * cos(6.28318 * (t + vec3(0.54, 0.22, 0.04)))) * uTierMix.y;
+        if (uTierMix.z > 0.0) c += (vec3(0.99, 0.76, 0.40) + vec3(0.18, 0.16, 0.18) * cos(6.28318 * (t + vec3(0.00, 0.10, 0.28)))) * uTierMix.z;
+        return c;
       }
 
       // Flowing celestial silk-aurora undercurrent
@@ -1941,12 +1951,12 @@
         // Soft convex glass interior + luminous jewel edge caustics
         float body = smoothstep(0.05, -0.26, dG);
         float innerCore = smoothstep(-0.04, -0.34, dG);
-        float rimR = exp(-pow(dR * 15.5, 2.0));
-        float rimG = exp(-pow(dG * 15.5, 2.0));
-        float rimB = exp(-pow(dB * 15.5, 2.0));
+        float rimR = exp(-sq1(dR * 15.5));
+        float rimG = exp(-sq1(dG * 15.5));
+        float rimB = exp(-sq1(dB * 15.5));
 
         // Gossamer outer liquid-light halo echoing around the crystal heart
-        float echo = exp(-pow((dG - 0.15 - 0.035 * sin(phase)) * 14.0, 2.0)) * 0.32;
+        float echo = exp(-sq1((dG - 0.15 - 0.035 * sin(phase)) * 14.0)) * 0.32;
 
         // Faceted inner sparkle glint near the upper-left crystal lobe
         float lobeGlint = exp(-dot2((lh - vec2(-0.24, 0.74)) * 5.2)) * body;
@@ -1955,7 +1965,7 @@
         vec3 prismRim = vec3(rimR * 1.15, rimG * 0.96, rimB * 1.18) * mix(baseTint, vec3(1.0, 0.96, 1.0), 0.38);
 
         // Translucent gem body: glowing near edges, deep jewel tint at center, lit by waves & charge
-        vec3 gemFill = baseTint * (body * 0.24 - innerCore * 0.09 + pow(1.0 - innerCore, 2.0) * body * 0.36);
+        vec3 gemFill = baseTint * (body * 0.24 - innerCore * 0.09 + sq1(1.0 - innerCore) * body * 0.36);
         vec3 col = (gemFill + prismRim * (0.58 + waveBoost * 0.55) + baseTint * echo + vec3(1.0, 0.97, 1.0) * lobeGlint * 0.48) * depthFade;
 
         float h = (body * 0.42 + rimG * 0.16) * depthFade;
@@ -1987,7 +1997,7 @@
             float rad = age * 0.95;
             float fade = exp(-age * 1.85) * w.w;
 
-            float ring = exp(-pow((dist - rad) * 6.5, 2.0)) * fade;
+            float ring = exp(-sq1((dist - rad) * 6.5)) * fade;
             refractShift += (d / dist) * ring * 0.028;
             waveExcite += ring * 0.35;
 
@@ -2184,97 +2194,151 @@
         // 3. Concentric Exact-Geometry Heart Ripples (multiplicatively scaled so EVERY ring stays a crisp heart — never a circle!)
         vec2 qMid = sp - uTilt * 0.11 + wobble;
         vec3 echoAcc = vec3(0.0);
-        float echoLine = 0.0;
+        #ifdef STUDIO_HOIST
+        for (int e = 0; e < 4; e++) {
+          vec4 ec = uEcho[e];
+          vec2 hp = (qMid / ec.w) * (1.0 - hb * 0.045) + vec2(0.0, 0.54);
+          float dE = sdHeart(hp);
+          float lineR = exp(-sq1((dE + 0.012) * 30.0));
+          float lineG = exp(-sq1(dE * 30.0));
+          float lineB = exp(-sq1((dE - 0.012) * 30.0));
+          echoAcc += ec.rgb * vec3(lineR * 1.08, lineG, lineB * 1.12);
+        }
+        #else
         for (int e = 0; e < 4; e++) {
           float ePhase = fract(float(e) * 0.25 + t * 0.13);
           float ringScale = 0.26 + ePhase * 1.24;
           vec2 hp = (qMid / ringScale) * (1.0 - hb * 0.045) + vec2(0.0, 0.54);
           float dE = sdHeart(hp);
           // Chromatic prism edge on each expanding exact-heart contour
-          float lineR = exp(-pow((dE + 0.012) * 30.0, 2.0));
-          float lineG = exp(-pow(dE * 30.0, 2.0));
-          float lineB = exp(-pow((dE - 0.012) * 30.0, 2.0));
+          float lineR = exp(-sq1((dE + 0.012) * 30.0));
+          float lineG = exp(-sq1(dE * 30.0));
+          float lineB = exp(-sq1((dE - 0.012) * 30.0));
           float eFade = smoothstep(0.0, 0.15, ePhase) * pow(1.0 - ePhase, 1.3);
           vec3 eCol = spectrum(ePhase * 0.65 - uTime * 0.06) * vec3(lineR * 1.08, lineG, lineB * 1.12);
           echoAcc += eCol * eFade;
-          echoLine += lineG * eFade;
         }
+        #endif
         col += echoAcc * (0.34 + uCharge * 0.32 + hb * 0.26);
 
         // 4. FAR Z-DEPTH LAYER: Dreamy Bokeh-Soft Distant Constellation Hearts (vast 3D depth!)
         vec2 qBokeh = sp - uTilt * 0.045;
         float rBokeh = length(qBokeh);
         if (rBokeh > 0.22 && rBokeh < 1.15) {
+          #ifdef STUDIO_HOIST
+          for (int b = 0; b < 8; b++) {
+            vec4 bk = uBokeh[b];
+            vec2 rel = qBokeh - bk.xy;
+            if (dot(rel, rel) < 0.0227) {
+              vec2 dir = bk.zw;
+              vec2 tanv = vec2(-dir.y, dir.x);
+              vec2 lh = vec2(dot(rel, tanv), dot(rel, dir)) * 9.5 + vec2(0.0, 0.54);
+              float db = sdHeart(lh);
+              float bokehGlow = smoothstep(0.28, -0.18, db) * 0.22 + exp(-sq1(db * 6.5)) * 0.16;
+              col += uBokehCol[b] * bokehGlow * (0.58 + uCharge * 0.35);
+            }
+          }
+          #else
           for (int b = 0; b < 8; b++) {
             float fb = float(b);
             float ang = fb * 0.78539816 + uTime * 0.025 + 0.22;
             float rad = 0.48 + 0.26 * fract(fb * 0.618034) + 0.025 * sin(t * 0.4 + fb);
             vec2 dir = vec2(cos(ang), sin(ang));
             vec2 rel = qBokeh - dir * rad;
-            if (dot(rel, rel) < 0.045) {
+            if (dot(rel, rel) < 0.0227) {
               vec2 tanv = vec2(-dir.y, dir.x);
               vec2 lh = vec2(dot(rel, tanv), dot(rel, dir)) * 9.5 + vec2(0.0, 0.54);
               float db = sdHeart(lh);
-              float bokehGlow = smoothstep(0.28, -0.18, db) * 0.22 + exp(-pow(db * 6.5, 2.0)) * 0.16;
+              float bokehGlow = smoothstep(0.28, -0.18, db) * 0.22 + exp(-sq1(db * 6.5)) * 0.16;
               col += spectrum(fb * 0.19 - uTime * 0.04) * bokehGlow * (0.58 + uCharge * 0.35);
             }
           }
+          #endif
         }
 
         // 5. MID & NEAR Z-DEPTH CRYSTAL HEART KALEIDOSCOPE (Multi-Ring Translucent Prismatic Hearts!)
-        float totalH = silk * 0.28 + echoLine * 0.18;
         vec3 crystalAcc = vec3(0.0);
 
         float qr = length(qMid);
 
         // Inner 6-fold luminous crystal heart crown orbiting closely around the card
         if (qr > 0.10 && qr < 0.68) {
+          #ifdef STUDIO_HOIST
+          for (int i = 0; i < 6; i++) {
+            vec4 hd = uHearts[i];
+            vec2 rel = qMid - hd.xy;
+            if (dot(rel, rel) < 0.0420) {
+              vec4 ch = evalCrystalHeart(rel, hd.zw, 6.25, t * 0.85 + float(i), 0.96, waveExcite + uCharge * 0.6);
+              crystalAcc += ch.rgb;
+            }
+          }
+          #else
           for (int i = 0; i < 6; i++) {
             float fi = float(i);
             float ang = fi * 1.04719755 + t * 0.095 + uTilt.x * 0.18 + uCharge * 0.55;
             float rad = (0.37 + 0.026 * sin(t * 0.56 + fi * 2.094395)) * pull;
             vec2 dir = vec2(cos(ang), sin(ang));
             vec2 rel = qMid - dir * rad;
-            if (dot(rel, rel) < 0.085) {
+            if (dot(rel, rel) < 0.0420) {
               vec4 ch = evalCrystalHeart(rel, dir, 6.25, t * 0.85 + fi, 0.96, waveExcite + uCharge * 0.6);
               crystalAcc += ch.rgb;
-              totalH += ch.w;
             }
           }
+          #endif
         }
 
         // Outer 8-fold counter-rotating crystal heart kaleidoscope (stronger near-plane parallax!)
         vec2 qNear = sp - uTilt * 0.18 + wobble * 1.15;
         float qrNear = length(qNear);
         if (qrNear > 0.32 && qrNear < 0.98) {
+          #ifdef STUDIO_HOIST
+          for (int j = 0; j < 8; j++) {
+            vec4 hd = uHearts[6 + j];
+            vec2 rel = qNear - hd.xy;
+            if (dot(rel, rel) < 0.0595) {
+              vec4 ch = evalCrystalHeart(rel, hd.zw, 5.25, t * 0.72 + float(j) * 1.3, 0.88, waveExcite + uCharge * 0.45);
+              crystalAcc += ch.rgb;
+            }
+          }
+          #else
           for (int j = 0; j < 8; j++) {
             float fj = float(j);
             float ang = fj * 0.78539816 - t * 0.072 + 0.392699 - uTilt.y * 0.16 - uCharge * 0.45;
             float rad = (0.62 + 0.032 * cos(t * 0.44 + fj * 1.570796)) * mix(1.0, pull, 0.75);
             vec2 dir = vec2(cos(ang), sin(ang));
             vec2 rel = qNear - dir * rad;
-            if (dot(rel, rel) < 0.105) {
+            if (dot(rel, rel) < 0.0595) {
               vec4 ch = evalCrystalHeart(rel, dir, 5.25, t * 0.72 + fj * 1.3, 0.88, waveExcite + uCharge * 0.45);
               crystalAcc += ch.rgb;
-              totalH += ch.w;
             }
           }
+          #endif
         }
 
         // Wide-screen 10-fold celestial framing ring (lush full-bleed mandala on desktop & OG card)
         if (qrNear > 0.60) {
+          #ifdef STUDIO_HOIST
+          for (int k = 0; k < 10; k++) {
+            vec4 hd = uHearts[14 + k];
+            vec2 rel = qNear - hd.xy;
+            if (dot(rel, rel) < 0.0792) {
+              vec4 ch = evalCrystalHeart(rel, hd.zw, 4.55, t * 0.65 + float(k), 0.76, waveExcite);
+              crystalAcc += ch.rgb;
+            }
+          }
+          #else
           for (int k = 0; k < 10; k++) {
             float fk = float(k);
             float ang = fk * 0.62831853 + t * 0.048 + uTilt.x * 0.12 + uCharge * 0.3;
             float rad = 0.92 + 0.034 * sin(t * 0.38 + fk * 1.256637);
             vec2 dir = vec2(cos(ang), sin(ang));
             vec2 rel = qNear - dir * rad;
-            if (dot(rel, rel) < 0.125) {
+            if (dot(rel, rel) < 0.0792) {
               vec4 ch = evalCrystalHeart(rel, dir, 4.55, t * 0.65 + fk, 0.76, waveExcite);
               crystalAcc += ch.rgb;
-              totalH += ch.w;
             }
           }
+          #endif
         }
 
         // Composite translucent crystal hearts over the silk aurora (balanced per tier & surging with heartbeat!)
@@ -2333,15 +2397,23 @@
       return sh;
     }
 
-    const vs = compile(gl.VERTEX_SHADER, vert);
-    const fs = compile(gl.FRAGMENT_SHADER, frag);
-    if (!vs || !fs) { gl = null; return; }
+    function link(fsrc) {
+      const vs = compile(gl.VERTEX_SHADER, vert);
+      const fs = compile(gl.FRAGMENT_SHADER, fsrc);
+      if (!vs || !fs) return null;
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      return gl.getProgramParameter(prog, gl.LINK_STATUS) ? prog : null;
+    }
 
-    glProg = gl.createProgram();
-    gl.attachShader(glProg, vs);
-    gl.attachShader(glProg, fs);
-    gl.linkProgram(glProg);
-    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) { gl = null; return; }
+    // (perf) Prefer the variant whose per-frame constants are computed once in JS; fall back to the
+    // fully self-contained shader if this GPU rejects it (e.g. too few uniform slots). Same image either way.
+    glProg = link("#define STUDIO_HOIST 1\n" + frag);
+    glHoist = Boolean(glProg);
+    if (!glProg) glProg = link(frag);
+    if (!glProg) { gl = null; return; }
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -2358,6 +2430,10 @@
       uTierMix: gl.getUniformLocation(glProg, "uTierMix"),
       uCharge: gl.getUniformLocation(glProg, "uCharge"),
       uWaves: gl.getUniformLocation(glProg, "uWaves"),
+      uEcho: gl.getUniformLocation(glProg, "uEcho"),
+      uBokeh: gl.getUniformLocation(glProg, "uBokeh"),
+      uBokehCol: gl.getUniformLocation(glProg, "uBokehCol"),
+      uHearts: gl.getUniformLocation(glProg, "uHearts"),
     };
 
     glCanvas.classList.add("ready");
@@ -2382,6 +2458,79 @@
     waveIdx = (waveIdx + 1) % MAX_WAVES;
   }
 
+  // (perf) Per-frame values the background shader used to recompute identically for every pixel
+  // (heart positions, echo/bokeh colours). Same formulas as the shader, evaluated once per frame.
+  const STUDIO_HOIST = {
+    echo: new Float32Array(4 * 4),
+    bokeh: new Float32Array(8 * 4),
+    bokehCol: new Float32Array(8 * 3),
+    hearts: new Float32Array(24 * 4),
+  };
+
+  function computeStudioHoist(time, tiltX, tiltY, charge, tm) {
+    const f = Math.fround;
+    const T = f(time), C = f(charge), TX = f(tiltX), TY = f(tiltY);
+    const mx = f(tm.monthly), my = f(tm.special), mz = f(tm.major);
+    const sq = (v) => v * v;
+    const fract = (v) => v - Math.floor(v);
+    const smooth = (e0, e1, v) => { const k = Math.min(1, Math.max(0, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    const baseW = Math.max(0, 1 - (mx + my + mz));
+    const TAU = 6.28318;
+    const spec = (out, o, x) => {
+      let r = 0, g = 0, b = 0;
+      if (baseW > 0) { r += (0.76 + 0.28 * Math.cos(TAU * (x + 0.02))) * baseW; g += (0.62 + 0.24 * Math.cos(TAU * (x + 0.30))) * baseW; b += (0.90 + 0.24 * Math.cos(TAU * (x + 0.58))) * baseW; }
+      if (mx > 0) { r += (0.95 + 0.18 * Math.cos(TAU * x)) * mx; g += (0.76 + 0.16 * Math.cos(TAU * (x + 0.16))) * mx; b += (0.58 + 0.20 * Math.cos(TAU * (x + 0.38))) * mx; }
+      if (my > 0) { r += (0.66 + 0.32 * Math.cos(TAU * (x + 0.54))) * my; g += (0.84 + 0.24 * Math.cos(TAU * (x + 0.22))) * my; b += (1.00 + 0.28 * Math.cos(TAU * (x + 0.04))) * my; }
+      if (mz > 0) { r += (0.99 + 0.18 * Math.cos(TAU * x)) * mz; g += (0.76 + 0.16 * Math.cos(TAU * (x + 0.10))) * mz; b += (0.40 + 0.18 * Math.cos(TAU * (x + 0.28))) * mz; }
+      out[o] = r; out[o + 1] = g; out[o + 2] = b;
+    };
+
+    const hbPhase = fract(f(T * 1.18));
+    const hb = (Math.exp(-sq((hbPhase - 0.14) * 14.0)) + 0.65 * Math.exp(-sq((hbPhase - 0.30) * 16.0))) * C;
+    const pull = 1.0 - C * 0.13 - hb * 0.035;
+    const t = f(T * (0.52 + C * 0.32 + mz * 0.06));
+
+    const E = STUDIO_HOIST.echo;
+    for (let e = 0; e < 4; e++) {
+      const ePhase = fract(e * 0.25 + t * 0.13);
+      const eFade = smooth(0.0, 0.15, ePhase) * Math.pow(1.0 - ePhase, 1.3);
+      spec(E, e * 4, ePhase * 0.65 - T * 0.06);
+      E[e * 4] *= eFade; E[e * 4 + 1] *= eFade; E[e * 4 + 2] *= eFade;
+      E[e * 4 + 3] = 0.26 + ePhase * 1.24;
+    }
+
+    const B = STUDIO_HOIST.bokeh, BC = STUDIO_HOIST.bokehCol;
+    for (let b = 0; b < 8; b++) {
+      const ang = b * 0.78539816 + T * 0.025 + 0.22;
+      const rad = 0.48 + 0.26 * fract(b * 0.618034) + 0.025 * Math.sin(t * 0.4 + b);
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      B[b * 4] = dx * rad; B[b * 4 + 1] = dy * rad; B[b * 4 + 2] = dx; B[b * 4 + 3] = dy;
+      spec(BC, b * 3, b * 0.19 - T * 0.04);
+    }
+
+    const H = STUDIO_HOIST.hearts;
+    const put = (i, ang, rad) => {
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      H[i * 4] = dx * rad; H[i * 4 + 1] = dy * rad; H[i * 4 + 2] = dx; H[i * 4 + 3] = dy;
+    };
+    for (let i = 0; i < 6; i++) {
+      put(i, i * 1.04719755 + t * 0.095 + TX * 0.18 + C * 0.55,
+        (0.37 + 0.026 * Math.sin(t * 0.56 + i * 2.094395)) * pull);
+    }
+    const pullOuter = 1.0 * (1 - 0.75) + pull * 0.75;
+    for (let j = 0; j < 8; j++) {
+      put(6 + j, j * 0.78539816 - t * 0.072 + 0.392699 - TY * 0.16 - C * 0.45,
+        (0.62 + 0.032 * Math.cos(t * 0.44 + j * 1.570796)) * pullOuter);
+    }
+    for (let k = 0; k < 10; k++) {
+      put(14 + k, k * 0.62831853 + t * 0.048 + TX * 0.12 + C * 0.3,
+        0.92 + 0.034 * Math.sin(t * 0.38 + k * 1.256637));
+    }
+    return STUDIO_HOIST;
+  }
+
+  const waveFlat = new Float32Array(MAX_WAVES * 4);
+
   function renderStudioGL(tiltX, tiltY, flashVal, tm, chargeVal) {
     if (!gl || !glProg) return;
     gl.useProgram(glProg);
@@ -2392,7 +2541,7 @@
     gl.uniform3f(glUni.uTierMix, tm.monthly, tm.special, tm.major);
     gl.uniform1f(glUni.uCharge, chargeVal);
 
-    const flat = new Float32Array(MAX_WAVES * 4);
+    const flat = waveFlat;
     for (let i = 0; i < MAX_WAVES; i++) {
       flat[i * 4] = waves[i].x;
       flat[i * 4 + 1] = waves[i].y;
@@ -2400,6 +2549,13 @@
       flat[i * 4 + 3] = waves[i].amp;
     }
     gl.uniform4fv(glUni.uWaves, flat);
+    if (glHoist) {
+      const h = computeStudioHoist(simTime, tiltX, tiltY, chargeVal, tm);
+      gl.uniform4fv(glUni.uEcho, h.echo);
+      gl.uniform4fv(glUni.uBokeh, h.bokeh);
+      gl.uniform3fv(glUni.uBokehCol, h.bokehCol);
+      gl.uniform4fv(glUni.uHearts, h.hearts);
+    }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
@@ -3311,6 +3467,11 @@
   const backSerialEl = document.getElementById("back-serial");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   let lastSec = -1;
+  // (perf) Write text/attributes only when they change: rewriting identical text still replaces the
+  // text node and forces layout + repaint of the card face every second.
+  const setText = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
+  const setAttr = (el, n, v) => { if (el.getAttribute(n) !== v) el.setAttribute(n, v); };
+  let monthlyPatternNum = null;
   let isAnniversary = false;
   let annivTier = null; // null | "monthly" | "special" | "major"
   let annivIsAngel = false;
@@ -3446,18 +3607,19 @@
     annivIsAngel = Boolean(info && info.angel);
 
     if (info) {
-      annivLabelEl.textContent = info.label;
-      if (annivWmBack) annivWmBack.textContent = info.watermark;
-      if (backSerialEl) backSerialEl.textContent = info.serial;
-      card.setAttribute("aria-label", `Yvonne — ${info.label} Anniversary. Tap to catch the light, drag to tilt, swipe or double-tap to flip.`);
-      if (info.tier === "monthly" && info.monthNum != null) {
+      setText(annivLabelEl, info.label);
+      setText(annivWmBack, info.watermark);
+      setText(backSerialEl, info.serial);
+      setAttr(card, "aria-label", `Yvonne — ${info.label} Anniversary. Tap to catch the light, drag to tilt, swipe or double-tap to flip.`);
+      if (info.tier === "monthly" && info.monthNum != null && info.monthNum !== monthlyPatternNum) {
+        monthlyPatternNum = info.monthNum;
         document.body.style.setProperty("--monthly-pattern-deboss", buildMonthlyEngravingUrl(info.monthNum, "#12030a", false));
         document.body.style.setProperty("--monthly-pattern-spec", buildMonthlyEngravingUrl(info.monthNum, "#fad0be", true));
       }
     } else {
-      if (annivWmBack) annivWmBack.textContent = "";
-      if (backSerialEl) backSerialEl.textContent = "1/1";
-      card.setAttribute("aria-label", "Yvonne, GF since August 2026. Tap to catch the light, drag to tilt, swipe or double-tap to flip.");
+      setText(annivWmBack, "");
+      setText(backSerialEl, "1/1");
+      setAttr(card, "aria-label", "Yvonne, GF since August 2026. Tap to catch the light, drag to tilt, swipe or double-tap to flip.");
     }
 
     if (active !== isAnniversary || nextTier !== annivTier) {
@@ -3499,10 +3661,10 @@
     const hrs = Math.floor((totalSec % 86400) / 3600);
     const mins = Math.floor((totalSec % 3600) / 60);
     const secs = totalSec % 60;
-    elD.textContent = String(days);
-    elH.textContent = String(hrs).padStart(2, "0");
-    elM.textContent = String(mins).padStart(2, "0");
-    elS.textContent = String(secs).padStart(2, "0");
+    setText(elD, String(days));
+    setText(elH, String(hrs).padStart(2, "0"));
+    setText(elM, String(mins).padStart(2, "0"));
+    setText(elS, String(secs).padStart(2, "0"));
     syncAnniversary(nowMs, days, hadPrev);
   }
   updateTimer();
@@ -3833,6 +3995,42 @@
   ================================================================ */
   let idlePhase = 0;
 
+  // (perf) Setting a custom property re-styles the whole card subtree even when the value is unchanged,
+  // so only write values that actually changed since the last frame.
+  function cachedStyle(el) {
+    const last = Object.create(null);
+    const st = el.style;
+    return {
+      setProperty(name, value) {
+        if (last[name] !== value) {
+          last[name] = value;
+          st.setProperty(name, value);
+        }
+      },
+    };
+  }
+  const cardVars = cachedStyle(card);
+  const rigVars = cachedStyle(cardRig);
+
+  // (perf) Each face is a stack of ~12 blend-mode layers that is repainted every frame (light tracking,
+  // rim animation). backface-visibility already hides the face turned away, but browsers still repaint it.
+  // Mark that face visibility:hidden so it is skipped. The switch happens only once the face is turned more
+  // than 60deg past edge-on (perspective/tilt shift the true edge by well under that), so it is never seen.
+  // Under reduced motion the CSS transition can lag the JS angle, so this is left off there.
+  const faceFront = card.querySelector(".card-face--front");
+  const faceBack = card.querySelector(".card-face--back");
+  const DEG = Math.PI / 180;
+  let faceShown = 0; // 0 = both painted, 1 = front only, -1 = back only
+  function updateFacePaint(rxDeg, ryDeg) {
+    if (reducedMotion) return;
+    const facing = Math.cos(rxDeg * DEG) * Math.cos(ryDeg * DEG);
+    const next = facing > 0.5 ? 1 : (facing < -0.5 ? -1 : 0);
+    if (next === faceShown) return;
+    faceShown = next;
+    faceFront.style.visibility = next === -1 ? "hidden" : "";
+    faceBack.style.visibility = next === 1 ? "hidden" : "";
+  }
+
   function render(now) {
     requestAnimationFrame(render);
     if (hidden) return;
@@ -3947,10 +4145,11 @@
     const gx = map(lx, -1, 1, 10, 90);
     const gy = map(y, -1, 1, 10, 90);
 
-    const s = card.style;
+    const s = cardVars;
     s.setProperty("--rx", `${(-y * MAX_TILT).toFixed(2)}deg`);
     s.setProperty("--ry", `${(x * MAX_TILT).toFixed(2)}deg`);
     s.setProperty("--flip", `${flipAngle.toFixed(2)}deg`);
+    updateFacePaint(-y * MAX_TILT, x * MAX_TILT + flipAngle);
     s.setProperty("--lift-z", `${flipLift.toFixed(1)}px`);
     s.setProperty("--float-y", `${floatY.toFixed(2)}px`);
     s.setProperty("--press", pressVal.toFixed(3));
@@ -3986,7 +4185,7 @@
     s.setProperty("--charge", chargeVal.toFixed(3));
     s.setProperty("--hb", hbPulse.toFixed(3));
 
-    const rig = cardRig.style;
+    const rig = rigVars;
     rig.setProperty("--tx", x.toFixed(3));
     rig.setProperty("--ty", y.toFixed(3));
     rig.setProperty("--gx", `${gx.toFixed(1)}%`);
