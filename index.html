@@ -3478,7 +3478,7 @@
   const tierMix = { monthly: 0, special: 0, major: 0 };
 
   const ANGEL_DAYS = new Set([111, 222, 333, 444, 555, 777, 888, 999, 1111, 2222, 520]);
-  const SPECIAL_DAYS = new Set([...ANGEL_DAYS, 365, 730]);
+  const SPECIAL_DAYS = new Set([...ANGEL_DAYS, 120, 365, 730]);
   const annivPreviewParam = new URLSearchParams(window.location.search).get("anniversary");
 
   function toRoman(num) {
@@ -3587,7 +3587,7 @@
       return makeMonthlyInfo(months);
     }
 
-    // 3. Special Number Day Milestones (multiples of 50, angel/repdigit days 111/222/333/..., 365, 520)
+    // 3. Special Number Day Milestones (multiples of 50, angel/repdigit days 111/222/333/..., 120, 365, 520)
     if (days > 0 && (days % 50 === 0 || SPECIAL_DAYS.has(days))) {
       return makeSpecialDayInfo(days);
     }
